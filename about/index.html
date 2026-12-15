@@ -101,9 +101,10 @@ nav a[aria-current="page"]{color:var(--wine);border-bottom-color:var(--wine)}
 .figures{background:var(--panel);border-radius:var(--r);margin:0 20px;padding:40px 0}
 .figures ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .figures li{text-align:center;border-block:1px solid var(--line);padding:26px 10px}
-.figures .n{display:block;font-weight:600;font-size:clamp(56px,5vw,88px);line-height:1.1;color:var(--wine);font-variant-numeric:tabular-nums}
+.figures .n{display:block;direction:ltr;font-weight:600;font-size:clamp(56px,5vw,88px);line-height:1.1;color:var(--wine);font-variant-numeric:tabular-nums}
 .figures .l{display:block;margin-top:8px;color:var(--ink);font-weight:600;font-size:18px}
-.figures .s{display:block;margin-top:2px;font-size:16px;color:var(--mute)}
+.figures .s{display:block;margin-top:2px;font-size:16px;color:var(--mute);text-wrap:balance}
+.figures .nw{white-space:nowrap}
 
 /* the chief executive's word: a portrait and his letter on a white card */
 .word{padding:72px 0 40px}
@@ -209,10 +210,10 @@ footer{margin-top:56px;border-top:1px solid var(--line)}
   <section class="figures" aria-label="بارا فارما في لمحة">
     <div class="wrap">
       <ul>
-        <li><span class="n">١</span><span class="l">شركة سعودية</span><span class="s">بارا فارما، ومقرّها الرياض.</span></li>
-        <li><span class="n">٣</span><span class="l">زيوت طبيعية</span><span class="s">الروزماري والأرجان واللوز الحلو.</span></li>
-        <li><span class="n">٢</span><span class="l">لغتان</span><span class="s">العربية والإنجليزية على كل عبوة.</span></li>
-        <li><span class="n">٠</span><span class="l">زيوت معدنية أو بارابين</span><span class="s">في زيوتنا، وكلٌّ منها مدعّم بفيتامين E.</span></li>
+        <li><span class="n">1</span><span class="l">شركة سعودية</span><span class="s">بارا فارما، ومقرّها الرياض.</span></li>
+        <li><span class="n">3</span><span class="l">زيوت طبيعية</span><span class="s">الروزماري والأرجان واللوز الحلو.</span></li>
+        <li><span class="n">2</span><span class="l">لغتان</span><span class="s">العربية والإنجليزية على كل عبوة.</span></li>
+        <li><span class="n">0</span><span class="l">زيوت معدنية أو بارابين</span><span class="s">في زيوتنا، وكلٌّ منها مدعّم <span class="nw">بفيتامين&nbsp;<bdi>E</bdi></span>.</span></li>
       </ul>
     </div>
   </section>
