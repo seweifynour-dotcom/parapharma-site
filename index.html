@@ -83,6 +83,7 @@ a{cursor:pointer}
 <header class="fx">
   <nav aria-label="القائمة الرئيسية">
     <ul>
+      <li><a href="/about/">من نحن</a></li>
       <li><a href="https://salla.sa/eloriacare" target="_blank" rel="noopener">منتجاتنا</a></li>
       <li><a href="mailto:dr.khalid@parapharma.sa">تواصل معنا</a></li>
     </ul>
@@ -184,8 +185,8 @@ const LW = 1, LH = 1, PAD = 0, IW = 1, IH = 1;
 const logoTex = dataTex(new Uint8Array(4), 1, 1, false), hgtTex = dataTex(new Uint8Array(4), 1, 1, false);
 await document.fonts.load('700 200px Alexandria').catch(() => {});
 // The headline sits on the wall behind her: drawn at the screen's own resolution so it stays crisp, with a relief so it catches the light.
-const TR = [.40, .20, .58, .66];             // where it may live, in plate space
-const HEAD = { right: num('hr', .95), base1: num('hb1', .47), size: num('hs', .19), lead: num('hl', 1.2), clear: num('hc', .455) };
+const TR = [.40, .06, .58, .84];             // where it may live, in plate space
+const HEAD = { right: num('hr', .95), top: num('ht', .135), size: num('hs', .19), big: num('hbig', .40), gap: num('hg', .30), clear: num('hc', .455) };
 let typeTex = null, typeHgt = null, typeInfo = {};
 function buildType(m) {
   const pw = innerWidth / m.z, ph = innerHeight / m.w;
@@ -196,25 +197,31 @@ function buildType(m) {
   const R = px(HEAD.r);
   { const t = document.createElement('canvas').getContext('2d'); t.font = `700 ${F}px Alexandria`; t.direction = 'rtl';
     const w = t.measureText('على راسنا.').width, room = R - px(HEAD.clear); if (w > room) F *= room / w; }   // never closer to the P than HEAD.clear
+  // "your beauty" is the hero: جمالك grows until it fills the wall from the P to the margin.
+  let F1 = F;
+  { const t = document.createElement('canvas').getContext('2d'); t.font = `700 ${F}px Alexandria`; t.direction = 'rtl';
+    const room = R - px(HEAD.clear); F1 = Math.min(F * room / t.measureText('جمالك').width, HEAD.big * ph * DPR * k); }
   const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true });
     g.font = `700 ${F}px Alexandria`; g.direction = 'rtl'; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; return g; };
   const gc = mk(), gg = mk();
-  const b1 = py(HEAD.base1), b2 = b1 + F * HEAD.lead;
-  gc.fillText('جمالك', R, b1); gc.fillText('على', R, b2);
+  gc.font = `700 ${F1}px Alexandria`; const m1 = gc.measureText('جمالك'); gc.font = `700 ${F}px Alexandria`; const m2 = gc.measureText('على راسنا.');
+  const b1 = py(HEAD.top) + m1.actualBoundingBoxAscent, b2 = b1 + m1.actualBoundingBoxDescent + F * HEAD.gap + m2.actualBoundingBoxAscent;
+  gc.font = `700 ${F1}px Alexandria`; gc.fillText('جمالك', R, b1); gc.font = `700 ${F}px Alexandria`; gc.fillText('على', R, b2);
   const wAla = gc.measureText('على ').width; gg.fillText('راسنا.', R - wAla, b2);
-  const w1 = gc.measureText('جمالك').width, w2 = wAla + gg.measureText('راسنا.').width;
-  typeInfo = { line1Left: TR[0] + (R - w1) / W * TR[2], line2Left: TR[0] + (R - w2) / W * TR[2], bottom: TR[1] + (b2 + F * .32) / H * TR[3], F };
+  const w1 = m1.width, w2 = wAla + gg.measureText('راسنا.').width;
+  typeInfo = { line1Left: TR[0] + (R - w1) / W * TR[2], line2Left: TR[0] + (R - w2) / W * TR[2], bottom: TR[1] + (b2 + F * .32) / H * TR[3], F, F1 };
+  const Fr = (F + F1) / 2;
   const dc = gc.getImageData(0, 0, W, H).data, dg = gg.getImageData(0, 0, W, H).data, n = W * H;
   const c = new Float32Array(n), g = new Float32Array(n), u = new Float32Array(n);
   for (let i = 0; i < n; i++) { c[i] = dc[i * 4 + 3] / 255; g[i] = dg[i * 4 + 3] / 255; u[i] = Math.max(c[i], g[i]); }
-  const sr = Math.max(2, Math.round(F * .045)), sx = Math.round(F * .035), sy = Math.round(F * .06);
+  const sr = Math.max(2, Math.round(Fr * .045)), sx = Math.round(Fr * .035), sy = Math.round(Fr * .06);
   const sh0 = boxBlur(u.slice(), W, H, sr), sh = new Float32Array(n);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const X = x - sx, Y = y - sy; sh[y * W + x] = (X >= 0 && Y >= 0) ? sh0[Y * W + X] : 0; }
   const glow = boxBlur(g.slice(), W, H, Math.max(3, Math.round(F * .22)));
   const u8 = new Uint8Array(n * 4);
   for (let i = 0; i < n; i++) { u8[i * 4] = c[i] * 255; u8[i * 4 + 1] = g[i] * 255; u8[i * 4 + 2] = sh[i] * 255; u8[i * 4 + 3] = glow[i] * 255; }
   typeTex && typeTex.dispose(); typeHgt && typeHgt.dispose();
-  typeTex = dataTex(u8, W, H, false); typeHgt = heightTex(u, W, H, Math.max(2, F * .05), Math.max(1, Math.round(F * .006)));
+  typeTex = dataTex(u8, W, H, false); typeHgt = heightTex(u, W, H, Math.max(2, Fr * .05), Math.max(1, Math.round(Fr * .006)));
   typeTex.flipY = false;
 }
 __m.p = performance.now();
@@ -245,6 +252,10 @@ void main(){
   gl_FragColor=vec4(nh,h,0.,1.);
 }`;
 const FRAG = `
+#define WT ${num('wt', .15).toFixed(4)}
+#define HZ ${num('hz', .872).toFixed(4)}
+#define SA ${num('sa', .438).toFixed(4)}
+#define WM ${num('wm', 1).toFixed(4)}
 precision highp float; varying vec2 vUv;
 uniform sampler2D uPlate,uSub,uSim,uLogo,uHgt,uSh,uType,uTypeH,uClean,uArm;
 uniform vec2 uPivot; uniform float uTheta,uFlood,uFloodA;
@@ -297,6 +308,36 @@ void main(){
   vec2 pq=vec2(uPtr.x*uIA,uPtr.y);
   float pl=exp(-dot(q-pq,q-pq)/.045)*uPtrOn;
   vec3 col=plate*(1.+vec3(.55,.36,.20)*pl);
+
+  // the wall: lacquered wine (7421) on a seamless studio sweep. Three softboxes mirror in the gloss, brighter at the top,
+  // drift a little as if the camera breathes, and slide with the visitor's light; now and then a slow sheen crosses the lacquer.
+  float wm=1.-sub;
+  float tw=dot(plate,vec3(.40,.45,.15))/WT;
+  vec3 wc=mix(vec3(.012,.002,.006),vec3(.135,.016,.048),smoothstep(0.,.55,tw));
+  wc=mix(wc,vec3(.320,.046,.110),smoothstep(.55,1.15,tw));
+  wc=mix(wc,vec3(.540,.160,.240),smoothstep(1.15,2.2,tw));
+  wc*=mix(.62,1.,smoothstep(.0,.42,iu.y));                               // the light falls off toward the top of the set
+  float hz=HZ, brth=sin(uTime*.21)*.004;
+  float sx=iu.x+(uPtr.x-.5)*.03*uPtrOn+brth;
+  float vA=smoothstep(.02,.18,iu.y)*smoothstep(hz-.005,hz-.30,iu.y)*mix(1.,.55,smoothstep(.15,hz,iu.y));
+  float dA=abs(sx-SA), dB=abs(sx-.986), dC=abs(sx-.020);
+  float sA=(smoothstep(.013,.009,dA)*.85+smoothstep(.009,.002,dA)*.35)*vA, hA=exp(-pow(dA/.06,2.))*vA;
+  float sB=(smoothstep(.020,.013,dB)*.80+smoothstep(.013,.004,dB)*.35)*vA, hB=exp(-pow(dB/.08,2.))*vA;
+  float sC=smoothstep(.010,.004,dC)*vA;
+  float cove=exp(-pow((iu.y-hz)/.006,2.))+.35*exp(-pow((iu.y-hz-.012)/.018,2.));
+  float flr=smoothstep(hz,hz+.02,iu.y), fd=exp(-(iu.y-hz)*8.);
+  float fA=exp(-pow(dA/.022,2.))*flr*fd, fB=exp(-pow(dB/.03,2.))*flr*fd;
+  float sw=fract(uTime/11.)*2.6-.8, sweep=exp(-pow((iu.x+(1.-iu.y)*.35-sw)/.09,2.))*smoothstep(.0,.3,iu.y)*(1.-flr);
+  vec3 RO=vec3(1.,.82,.86);
+  vec3 wallC=wc*(1.-.22*flr)+RO*(sA*.26+hA*.06+sB*.22+hB*.06+sC*.12+cove*.06+fA*.13+fB*.11)+vec3(1.,.86,.88)*sweep*.035;
+  col=mix(col,wallC*(1.+vec3(.55,.36,.20)*pl),wm*WM);
+  // the lacquered floor mirrors the gold base, and the base sits in a soft contact shadow
+  float yb=.9605, ry=2.*yb-iu.y;
+  if(iu.y>yb){ vec2 ru=vec2(iu.x,ry); float rs=texture2D(uSub,ru).r;
+    float fade=exp(-(iu.y-yb)*38.);
+    col=mix(col,texture2D(uClean,ru).rgb*1.05,rs*fade*.55*wm); }
+  float cs=exp(-pow((iu.x-.2034)/.036,2.))*exp(-pow((iu.y-yb)/.006,2.));
+  col*=1.-.55*cs*wm;
 
   // the P
   vec2 lu=(iu-uLogoRect.xy)/uLogoRect.zw;
