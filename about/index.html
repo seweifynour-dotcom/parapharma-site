@@ -99,7 +99,7 @@ nav a[aria-current="page"]{color:var(--wine);border-bottom-color:var(--wine)}
 
 /* figures: four true numbers from the profile */
 .figures{background:var(--panel);border-radius:var(--r);margin:0 20px;padding:40px 0}
-.figures ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.figures ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
 .figures li{text-align:center;border-block:1px solid var(--line);padding:26px 10px}
 .figures .n{display:block;direction:ltr;font-weight:600;font-size:clamp(56px,5vw,88px);line-height:1.1;color:var(--wine);font-variant-numeric:tabular-nums}
 .figures .l{display:block;margin-top:8px;color:var(--ink);font-weight:600;font-size:18px}
@@ -134,7 +134,8 @@ footer{margin-top:56px;border-top:1px solid var(--line)}
 .legal{border-top:1px solid var(--line);padding:20px 0 28px;font-size:16px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 32px}
 
 @media (max-width:1000px){
-  .cards,.figures ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figures ul{grid-template-columns:repeat(3,minmax(0,1fr))}
   .leader{grid-template-columns:minmax(0,1fr);padding:28px}
   .foot{grid-template-columns:minmax(0,1fr)}
 }
@@ -211,6 +212,7 @@ footer{margin-top:56px;border-top:1px solid var(--line)}
     <div class="wrap">
       <ul>
         <li><span class="n">1</span><span class="l">شركة سعودية</span><span class="s">بارا فارما، ومقرّها الرياض.</span></li>
+        <li><span class="n">9</span><span class="l">منتجات أساسية</span><span class="s">للشعر والعينين والبشرة والجسم.</span></li>
         <li><span class="n">3</span><span class="l">زيوت طبيعية</span><span class="s">الروزماري والأرجان واللوز الحلو.</span></li>
         <li><span class="n">2</span><span class="l">لغتان</span><span class="s">العربية والإنجليزية على كل عبوة.</span></li>
         <li><span class="n">0</span><span class="l">زيوت معدنية أو بارابين</span><span class="s">في زيوتنا، وكلٌّ منها مدعّم <span class="nw">بفيتامين&nbsp;<bdi>E</bdi></span>.</span></li>
