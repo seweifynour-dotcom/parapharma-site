@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="منتجات eloria من بارا فارما: العناية بالشعر، والعناية بالوجه والجسم، وأجهزة إزالة الشعر.">
+<meta property="og:title" content="منتجاتنا | بارا فارما">
+<meta property="og:description" content="منتجات eloria من بارا فارما: العناية بالشعر، والعناية بالوجه والجسم، وأجهزة إزالة الشعر.">
+<meta property="og:image" content="https://www.parapharma.sa/img/share.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../a/Alexandria.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="film/f001.webp" as="image">
+<title>منتجاتنا | بارا فارما</title>
+<style>
+/* Hallmark: products opener | one filmed scene played by the scroll: the almond bottle, one drop, the oil rises like a strand of glossy hair | theme: house (wine, blush, gold), by request */
+/* critique: the product is the hero and moves only when the visitor scrolls; two short lines of words on the clean right side, nothing else on the screen */
+@font-face{font-family:"Alexandria";src:url(../a/Alexandria.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --paper:#FFFFFF;
+  --line:#E4DEE1;
+  --ink:#1C040D;
+  --wine:#651D32;
+  --studio:#EDEAE6;
+  --soft-text:#5C4A51;
+  --text:#4A3A40;
+  --mute:#7C6A71;
+  --gold:#B98A35;
+  --ar:"Alexandria",system-ui,sans-serif;
+  --head:78px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--studio);overflow-x:clip}
+body{font-family:var(--ar);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.8}
+h1,h2,p{margin:0}
+h1,h2{overflow-wrap:break-word;min-width:0;text-wrap:balance}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+
+header{position:fixed;inset:0 0 auto 0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:var(--head);width:min(1360px,100% - 48px);margin-inline:auto}
+.lockup{display:flex;align-items:center;gap:14px;direction:ltr}
+.brand{display:block;line-height:0}
+.brand.pp img{height:38px;width:auto}
+.lockup .sep{width:1px;height:26px;background:var(--gold)}
+.brand.el img{height:30px;width:auto}
+nav ul{list-style:none;display:flex;gap:40px;padding:0;margin:0}
+nav a{text-decoration:none;color:var(--ink);font-size:17px;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--wine)}
+nav a:active{opacity:.7}
+nav a[aria-current="page"]{color:var(--wine);border-bottom-color:var(--wine)}
+
+/* the film: pinned under the header while the page scrolls past it */
+#opener{position:relative;height:640vh}
+.stage{position:sticky;top:var(--head);height:calc(100vh - var(--head));overflow:hidden;background:var(--studio)}
+.stage img.poster,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%}
+.stage canvas{opacity:0}
+.js .stage canvas.on{opacity:1}
+.say{position:absolute;inset-inline-start:max(48px,calc((100vw - 1360px)/2));max-width:30rem;pointer-events:none}
+.say h1,.say h2{font-weight:600;color:var(--ink);font-size:clamp(40px,4.4vw,68px);line-height:1.2}
+.say p{margin-top:16px;color:var(--soft-text);font-size:19px}
+#say-open{top:30%}
+#say-hair{top:30%;opacity:0}
+.hint{position:absolute;bottom:24px;inset-inline:0;text-align:center;color:var(--soft-text);font-size:16px}
+.loading{position:absolute;inset:auto 0 24px 0;text-align:center;color:var(--soft-text);font-size:16px;display:none}
+.js .loading{display:block}
+.loading.done{display:none}
+/* footer: the open door, as on the about page */
+footer{position:relative;background:var(--paper);border-top:1px solid var(--line);color:var(--text)}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding:48px 0 40px}
+.foot h2{font-weight:600;font-size:28px;color:var(--ink)}
+.foot .door p{margin-top:8px}
+.foot h3{font-size:17px;font-weight:600;color:var(--ink);margin:0}
+.foot ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--wine)}
+.foot address{font-style:normal;margin-top:10px}
+.legal{border-top:1px solid var(--line);padding:20px 0 28px;font-size:16px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 32px}
+@media (max-width:1000px){.foot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="../v/lenis.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <nav aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="/about/">من نحن</a></li>
+        <li><a href="/products/" aria-current="page">منتجاتنا</a></li>
+        <li><a href="mailto:dr.khalid@parapharma.sa">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <div class="lockup">
+      <a class="brand pp" href="/" lang="en"><img src="../img/parapharma-en.svg" alt="Para Pharma, الصفحة الرئيسية"></a>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="brand el" href="https://salla.sa/eloriacare" target="_blank" rel="noopener" lang="en"><img src="../img/eloria-header-colour.png" alt="eloria"></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="opener" aria-label="زيت اللوز الحلو من eloria">
+    <div class="stage">
+      <img class="poster" id="poster" src="film/f001.webp" alt="زجاجة زيت اللوز الحلو من eloria على أرضية بيضاء لامعة">
+      <canvas id="c" aria-hidden="true"></canvas>
+      <div class="say" id="say-open">
+        <h1>منتجاتنا</h1>
+        <p>تسعة منتجات من <span lang="en">eloria</span>، للشعر والوجه والجسم.</p>
+      </div>
+      <div class="say" id="say-hair">
+        <h2>العناية بالشعر</h2>
+        <p>زيت الروزماري، زيت الأرغان، زيت اللوز الحلو.</p>
+      </div>
+      <p class="hint" id="hint">مرّري للأسفل</p>
+      <p class="loading" id="loading" role="status">جارٍ التحميل <span id="pct">0</span>٪</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="door">
+      <h2>بابنا مفتوح.</h2>
+      <p>الصيدليات والسلاسل والموزّعون والمتاجر: يسعدنا أن نسمع منكم.</p>
+    </div>
+    <div>
+      <h3>تواصل معنا</h3>
+      <ul>
+        <li><a href="mailto:dr.khalid@parapharma.sa">د. خالد الشمري، الرئيس التنفيذي</a></li>
+        <li><a href="mailto:hany@parapharma.sa">د. هاني م. فؤاد، الرئيس التنفيذي للعمليات</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>العنوان</h3>
+      <address>طريق الأمير سلطان بن عبدالعزيز<br>حي السليمانية، الرياض 12232<br>المملكة العربية السعودية</address>
+    </div>
+  </div>
+  <div class="wrap legal"><span>بارا فارما</span><span>السجل التجاري 7054747923</span><span>الرقم الضريبي 314891384500003</span></div>
+</footer>
+
+<script src="../v/gsap/gsap.min.js"></script>
+<script src="../v/gsap/ScrollTrigger.min.js"></script>
+<script src="../v/lenis.min.js"></script>
+<script>
+(() => {
+  const N = 192, src = (i) => `film/f${String(i + 1).padStart(3, '0')}.webp`;
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  const poster = document.getElementById('poster');
+  const say1 = document.getElementById('say-open'), say2 = document.getElementById('say-hair'), hint = document.getElementById('hint');
+  const loading = document.getElementById('loading'), pct = document.getElementById('pct');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frames = new Array(N); let loaded = 0, want = 0, drawn = -1;
+
+  // draw a frame like object-fit: cover, at device pixels
+  function size() {
+    const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); drawn = -1; draw();
+  }
+  function nearest(i) {             // the closest frame already loaded
+    for (let k = 0; k < N; k++) { if (frames[i - k]?.done) return i - k; if (frames[i + k]?.done) return i + k; }
+    return -1;
+  }
+  function draw() {
+    const i = nearest(want); if (i < 0 || i === drawn) return;
+    const im = frames[i].img, cw = canvas.width, ch = canvas.height;
+    const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h); drawn = i;
+    canvas.classList.add('on');
+  }
+  // load the first frame, then the rest in order
+  function load(i) {
+    const img = new Image(); frames[i] = { img, done: false };
+    img.decoding = 'async'; img.src = src(i);
+    return img.decode().catch(() => {}).then(() => {
+      frames[i].done = true; loaded++; pct.textContent = Math.round(loaded / N * 100);
+      if (Math.abs(i - want) < 3 || drawn < 0) { drawn = -1; draw(); }
+    });
+  }
+  const ready = load(reduce ? N - 1 : 0).then(async () => {
+    size();
+    if (reduce) return;
+    const order = [...Array(N).keys()].slice(1);
+    for (let b = 0; b < order.length; b += 8) await Promise.all(order.slice(b, b + 8).map(load));
+  }).then(() => loading.classList.add('done'));
+  addEventListener('resize', size);
+
+  if (reduce) {               // no movement: the last frame and its words
+    want = N - 1; say1.style.opacity = 0; say2.style.opacity = 1; hint.style.opacity = 0; return;
+  }
+  const lenis = new Lenis({ lerp: .085, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  gsap.registerPlugin(ScrollTrigger);
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  ScrollTrigger.create({
+    trigger: '#opener', start: 'top top', end: 'bottom bottom', scrub: true,
+    onUpdate: (st) => {
+      const f = st.progress * (N - 1);
+      want = Math.round(f); draw();
+      say1.style.opacity = 1 - clamp(f / 30);
+      hint.style.opacity = 1 - clamp(f / 10);
+      say2.style.opacity = clamp((f - 150) / 24);
+    }
+  });
+  window.__frame = (i) => { want = i; drawn = -1; draw(); };   // for checking frames
+})();
+</script>
+</body>
+</html>
