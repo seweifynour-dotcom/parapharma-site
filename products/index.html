@@ -21,7 +21,8 @@
   --line:#E4DEE1;
   --ink:#1C040D;
   --wine:#651D32;
-  --studio:#EDEAE6;
+  --studio:#FFFFFF;
+  --frame:#000000;
   --soft-text:#5C4A51;
   --text:#4A3A40;
   --mute:#7C6A71;
@@ -37,7 +38,7 @@ h1,h2{overflow-wrap:break-word;min-width:0;text-wrap:balance}
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
 
-header{position:fixed;inset:0 0 auto 0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+header{position:fixed;inset:0 0 auto 0;z-index:20;background:var(--paper)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:var(--head);width:min(1360px,100% - 48px);margin-inline:auto}
 .lockup{display:flex;align-items:center;gap:14px;direction:ltr}
 .brand{display:block;line-height:0}
@@ -66,14 +67,21 @@ nav a[aria-current="page"]{color:var(--wine);border-bottom-color:var(--wine)}
 .js .loading{display:block}
 .loading.done{display:none}
 /* the nine: one shelf per line, every product at its true size inside its line */
-.range{background:var(--paper);padding:112px 0 128px}
+.range{background:var(--paper);padding:40px 0 128px}
 .line+.line{margin-top:120px}
 .line-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .line-head h2{font-weight:600;color:var(--ink);font-size:clamp(32px,3vw,44px);line-height:1.25}
 .line-head p{color:var(--soft-text);font-size:19px}
 .shelf{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.shelf img{display:block;width:100%;height:auto;aspect-ratio:4/5;background:var(--studio)}
-.shelf h3{margin:20px 0 0;font-size:20px;font-weight:600;color:var(--ink);line-height:1.5}
+.shelf li{border:1px solid var(--frame);background:var(--paper)}
+.shelf img{display:block;width:100%;height:auto;aspect-ratio:1/1;background:var(--paper)}
+.shelf li h3,.shelf li p{padding-inline:24px}
+.shelf li p{padding-bottom:24px}
+/* the products reveal after the film: rise and fade in as each comes into view (visible without script) */
+.js .rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+.shelf h3{margin:4px 0 0;font-size:20px;font-weight:600;color:var(--ink);line-height:1.5}
 .shelf p{margin-top:6px;color:var(--text);font-size:17px;line-height:1.7}
 @media (max-width:860px){.shelf{grid-template-columns:minmax(0,1fr)}.range{padding:72px 0 88px}.line+.line{margin-top:80px}}
 /* footer: the open door, as on the about page */
@@ -114,7 +122,7 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
 <main>
   <section id="opener" aria-label="زيت اللوز الحلو من eloria">
     <div class="stage">
-      <img class="poster" id="poster" src="film/f001.webp" alt="زجاجة زيت اللوز الحلو من eloria على أرضية بيضاء لامعة">
+      <img class="poster" id="poster" src="film/f001.webp" alt="زجاجة زيت اللوز الحلو من eloria على خلفية بيضاء">
       <canvas id="c" aria-hidden="true"></canvas>
       <div class="say" id="say-open">
         <h1>منتجاتنا</h1>
@@ -132,27 +140,27 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
   <section class="range" aria-label="منتجات eloria التسعة">
     <div class="wrap">
       <section class="line" aria-labelledby="l-hair">
-        <div class="line-head"><h2 id="l-hair">العناية بالشعر</h2><p>لمسة من النعومة والجمال.</p></div>
+        <div class="line-head rv"><h2 id="l-hair">العناية بالشعر</h2><p>لمسة من النعومة والجمال.</p></div>
         <ul class="shelf">
-          <li><img src="shots/rosemary-800.webp" srcset="shots/rosemary-800.webp 800w, shots/rosemary-1200.webp 1200w, shots/rosemary-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="1000" loading="lazy" decoding="async" alt="زجاجة زيت الروزماري من eloria بقطّارة سوداء"><h3>زيت الروزماري</h3><p>لشعر أكثر كثافة وحيوية.</p></li>
-          <li><img src="shots/argan-800.webp" srcset="shots/argan-800.webp 800w, shots/argan-1200.webp 1200w, shots/argan-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="1000" loading="lazy" decoding="async" alt="زجاجة زيت الأرغان من eloria بقطّارة سوداء"><h3>زيت الأرغان</h3><p>للعناية بالشعر وترطيبه.</p></li>
-          <li><img src="shots/almond-800.webp" srcset="shots/almond-800.webp 800w, shots/almond-1200.webp 1200w, shots/almond-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="1000" loading="lazy" decoding="async" alt="زجاجة زيت اللوز الحلو من eloria بقطّارة سوداء"><h3>زيت اللوز الحلو</h3><p>اللمعان في كل قطرة.</p></li>
+          <li class="rv"><img src="shots/rosemary-800.webp" srcset="shots/rosemary-800.webp 800w, shots/rosemary-1200.webp 1200w, shots/rosemary-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="زجاجة زيت الروزماري من eloria بقطّارة سوداء"><h3>زيت الروزماري</h3><p>لشعر أكثر كثافة وحيوية.</p></li>
+          <li class="rv"><img src="shots/argan-800.webp" srcset="shots/argan-800.webp 800w, shots/argan-1200.webp 1200w, shots/argan-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="زجاجة زيت الأرغان من eloria بقطّارة سوداء"><h3>زيت الأرغان</h3><p>للعناية بالشعر وترطيبه.</p></li>
+          <li class="rv"><img src="shots/almond-800.webp" srcset="shots/almond-800.webp 800w, shots/almond-1200.webp 1200w, shots/almond-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="زجاجة زيت اللوز الحلو من eloria بقطّارة سوداء"><h3>زيت اللوز الحلو</h3><p>اللمعان في كل قطرة.</p></li>
         </ul>
       </section>
       <section class="line" aria-labelledby="l-face">
-        <div class="line-head"><h2 id="l-face">العناية بالوجه والجسم</h2><p>بشرةٌ أكثر نعومة. عيونٌ أكثر إشراقاً.</p></div>
+        <div class="line-head rv"><h2 id="l-face">العناية بالوجه والجسم</h2><p>بشرةٌ أكثر نعومة. عيونٌ أكثر إشراقاً.</p></div>
         <ul class="shelf">
-          <li><img src="shots/eyegel-800.webp" srcset="shots/eyegel-800.webp 800w, shots/eyegel-1200.webp 1200w, shots/eyegel-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="1000" loading="lazy" decoding="async" alt="أنبوب جل تفتيح محيط العين من eloria، ٢٠ مل"><h3>جل لتفتيح محيط العين</h3><p>إشراقة ونضارة فورية لمحيط العين.</p></li>
-          <li><img src="shots/cream-800.webp" srcset="shots/cream-800.webp 800w, shots/cream-1200.webp 1200w, shots/cream-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="1000" loading="lazy" decoding="async" alt="أنبوب كريم الترطيب والتجديد من eloria برأس تدليك دوّار"><h3>كريم الترطيب والتجديد</h3><p>يتغلغل في بشرتك بفضل رأس التدليك الدوّار.</p></li>
-          <li><img src="shots/turmeric-800.webp" srcset="shots/turmeric-800.webp 800w, shots/turmeric-1200.webp 1200w, shots/turmeric-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="1000" loading="lazy" decoding="async" alt="عبوة كريم الكركم من eloria بمضخة، ٢٥٠ مل"><h3>كريم الكركم للترطيب</h3><p>ترطيب ونعومة بدون ملمس دهني.</p></li>
+          <li class="rv"><img src="shots/eyegel-800.webp" srcset="shots/eyegel-800.webp 800w, shots/eyegel-1200.webp 1200w, shots/eyegel-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="أنبوب جل تفتيح محيط العين من eloria، ٢٠ مل"><h3>جل لتفتيح محيط العين</h3><p>إشراقة ونضارة فورية لمحيط العين.</p></li>
+          <li class="rv"><img src="shots/cream-800.webp" srcset="shots/cream-800.webp 800w, shots/cream-1200.webp 1200w, shots/cream-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="أنبوب كريم الترطيب والتجديد من eloria برأس تدليك دوّار"><h3>كريم الترطيب والتجديد</h3><p>يتغلغل في بشرتك بفضل رأس التدليك الدوّار.</p></li>
+          <li class="rv"><img src="shots/turmeric-800.webp" srcset="shots/turmeric-800.webp 800w, shots/turmeric-1200.webp 1200w, shots/turmeric-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="عبوة كريم الكركم من eloria بمضخة، ٢٥٠ مل"><h3>كريم الكركم للترطيب</h3><p>ترطيب ونعومة بدون ملمس دهني.</p></li>
         </ul>
       </section>
       <section class="line" aria-labelledby="l-trim">
-        <div class="line-head"><h2 id="l-trim">أجهزة التشذيب للعناية بالجسم</h2><p>ولا شعرة في غير مكانها.</p></div>
+        <div class="line-head rv"><h2 id="l-trim">أجهزة التشذيب للعناية بالجسم</h2><p>ولا شعرة في غير مكانها.</p></div>
         <ul class="shelf">
-          <li><img src="shots/lady-800.webp" srcset="shots/lady-800.webp 800w, shots/lady-1200.webp 1200w, shots/lady-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="1000" loading="lazy" decoding="async" alt="جهاز التشذيب النسائي من eloria باللون الوردي"><h3>جهاز التشذيب النسائي للجسم</h3><p>٢ في ١: تشذيبٌ بلا ألم، ونعومةٌ فائقة.</p></li>
-          <li><img src="shots/sensitive-800.webp" srcset="shots/sensitive-800.webp 800w, shots/sensitive-1200.webp 1200w, shots/sensitive-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="1000" loading="lazy" decoding="async" alt="جهاز تشذيب المناطق الحساسة من eloria باللون الأسود"><h3>جهاز تشذيب المناطق الحساسة</h3><p>تشذيب آمن، بدون جروح.</p></li>
-          <li><img src="shots/noseear-800.webp" srcset="shots/noseear-800.webp 800w, shots/noseear-1200.webp 1200w, shots/noseear-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="1000" loading="lazy" decoding="async" alt="ماكينة الأنف والأذن من eloria بغطاء شفاف"><h3>ماكينة إزالة شعر الأنف والأذن</h3><p>حلاقة آمنة، بدون ألم.</p></li>
+          <li class="rv"><img src="shots/lady-800.webp" srcset="shots/lady-800.webp 800w, shots/lady-1200.webp 1200w, shots/lady-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="جهاز التشذيب النسائي من eloria باللون الوردي"><h3>جهاز التشذيب النسائي للجسم</h3><p>٢ في ١: تشذيبٌ بلا ألم، ونعومةٌ فائقة.</p></li>
+          <li class="rv"><img src="shots/sensitive-800.webp" srcset="shots/sensitive-800.webp 800w, shots/sensitive-1200.webp 1200w, shots/sensitive-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="جهاز تشذيب المناطق الحساسة من eloria باللون الأسود"><h3>جهاز تشذيب المناطق الحساسة</h3><p>تشذيب آمن، بدون جروح.</p></li>
+          <li class="rv"><img src="shots/noseear-800.webp" srcset="shots/noseear-800.webp 800w, shots/noseear-1200.webp 1200w, shots/noseear-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="ماكينة الأنف والأذن من eloria بغطاء شفاف"><h3>ماكينة إزالة شعر الأنف والأذن</h3><p>حلاقة آمنة، بدون ألم.</p></li>
         </ul>
       </section>
     </div>
@@ -250,6 +258,14 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
       say2.style.opacity = clamp((f - 150) / 24);
     }
   });
+  // the products reveal: each line's heading, then its three products in turn
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target, k = [...el.parentNode.children].indexOf(el);
+    el.style.transitionDelay = el.tagName === 'LI' ? (k * 0.14) + 's' : '0s';
+    el.classList.add('in'); io.unobserve(el);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
   window.__frame = (i) => { want = i; drawn = -1; draw(); };   // for checking frames
 })();
 </script>
