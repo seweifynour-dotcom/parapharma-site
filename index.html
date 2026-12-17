@@ -8,79 +8,84 @@
 <meta property="og:description" content="بارا فارما، شركة سعودية لمستحضرات التجميل.">
 <meta property="og:image" content="https://www.parapharma.sa/img/share.jpg">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#C9BEDF">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="a/ThmanyahSerifDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <title>بارا فارما | جمالك على راسنا</title>
 <style>
-@font-face{font-family:"Alexandria";src:url(a/Alexandria.woff2) format("woff2");font-weight:100 900;font-display:block}
-@font-face{font-family:"Inter";src:url(a/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Inter";src:url(a/Inter-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Display";src:url(a/ThmanyahSerifDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"Alexandria";src:url(a/Alexandria.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --deep:#12030A;
-  --wine:#5E1A2E;
-  --cream:#FBF4F2;
-  --lav:#E2CDF0;
-  --pink:#F2B8C6;
-  --gold:linear-gradient(100deg,#A9761F 0%,#E6BF5C 24%,#FFF3CF 40%,#E6BF5C 55%,#A9761F 80%,#DDB65A 100%);
+  --wine:#661B32;
+  --gold:#B98A35;
+  --sky:#C9BEDF;
   --ar:"Alexandria",system-ui,sans-serif;
-  --en:"Inter",system-ui,sans-serif;
+  --display:"Thmanyah Serif Display","Alexandria",serif;
+  --pad:3.4vw;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--deep);overflow:clip}
-body{font-family:var(--ar);color:var(--cream);-webkit-font-smoothing:antialiased}
-#stage{position:fixed;inset:0;overflow:hidden;cursor:none}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 50%;display:none}
+html,body{margin:0;height:100%;background:var(--sky);overflow:clip}
+body{font-family:var(--ar);color:var(--wine);-webkit-font-smoothing:antialiased}
 
-header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:flex-start;justify-content:space-between;padding:2.6vh 3.4vw 0}
-.lockup{--e:clamp(30px,2.2vw,42px);display:flex;align-items:flex-start;gap:calc(var(--e)*.34);direction:ltr}
+/* the picture: she on the summit at first light, the P spring below, open sky for the words */
+#scene{position:fixed;inset:0;overflow:hidden}
+#scene picture,#scene img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene img{object-fit:cover;object-position:50% 40%;transform-origin:62% 70%;
+  opacity:0;transform:scale(1.07);transition:opacity 1.6s ease,transform 3.2s cubic-bezier(.16,.8,.2,1)}
+.on #scene img{opacity:1;transform:scale(1.02) translate3d(var(--mx,0px),var(--my,0px),0)}
+.moving #scene img{transition:opacity 1.6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:max(22px,2.3vw) var(--pad) 0}
+.lockup{--e:clamp(26px,1.78vw,40px);display:flex;align-items:center;gap:calc(var(--e)*.62);direction:ltr}
 .brand{display:block;line-height:0}
-.brand img{display:block;width:auto;filter:drop-shadow(0 2px 14px rgba(10,0,5,.55))}
-.brand.pp img{height:calc(var(--e)*1.333)}
-.lockup .sep{width:1px;height:calc(var(--e)*.69);margin-top:calc(var(--e)*.471);background:linear-gradient(#F2D891,#B9852C)}
-.brand.el img{height:var(--e);margin-top:calc(var(--e)*.181)}
-nav ul{list-style:none;display:flex;gap:2.4vw;margin:0;padding:0;align-items:center}
-nav a{color:var(--cream);text-decoration:none;font-size:clamp(16px,1vw,19px);font-weight:400;opacity:.86;transition:opacity .25s ease,color .25s ease}
-nav a:hover{opacity:1;color:#F4DC98}
-nav a.en{font-family:var(--en);color:var(--lav);opacity:1}
-nav a:focus-visible,.btn:focus-visible,.brand:focus-visible{outline:2px solid var(--lav);outline-offset:6px;border-radius:6px}
+.brand img{display:block;width:auto}
+.brand.pp img{height:calc(var(--e)*.88)}
+.brand.el img{height:var(--e)}
+.lockup .sep{width:1px;height:var(--e);background:var(--gold)}
+nav ul{list-style:none;display:flex;gap:clamp(26px,2.8vw,58px);margin:0;padding:0}
+nav a{color:var(--wine);text-decoration:none;font-size:clamp(16px,1vw,19px);padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .25s ease}
+nav a:hover{border-bottom-color:var(--wine)}
+nav a:focus-visible,.brand:focus-visible{outline:2px solid var(--wine);outline-offset:6px;border-radius:4px}
 
-#copy{position:fixed;z-index:5;right:var(--cr,4.5vw);top:var(--ct,80vh);text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u,1px)*22)}
-h1{font-weight:700;font-size:clamp(46px,5.2vw,108px);line-height:1.12;margin:0 0 .32em;letter-spacing:0}
-h1 .g{color:#E6BF5C}
-.gl h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
-.nogl #copy{top:44vh;display:block;width:min(34vw,620px)}
-#copy p{font-size:max(17px,calc(var(--u,1px)*23));line-height:1.5;font-weight:300;color:var(--lav);margin:0;white-space:nowrap}
-.acts{display:flex;gap:calc(var(--u,1px)*14);justify-content:flex-start}
-.btn{position:relative;display:inline-block;overflow:hidden;text-decoration:none;font-weight:500;font-size:max(16px,calc(var(--u,1px)*19));padding:.8em 1.8em;border-radius:999px;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,background-color .3s ease}
-.btn.p{color:var(--wine);background:linear-gradient(180deg,#F6EAFC 0%,#E2CDF0 50%,#CDB0E2 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 14px 34px -14px rgba(206,172,238,.7)}
-.btn.s{color:var(--cream);border:1px solid rgba(251,244,242,.55);background:rgba(18,3,10,.2)}
-.btn:hover{transform:translateY(-2px)}
-.btn.s:hover{background:rgba(251,244,242,.1)}
+/* the words sit in the sky; the script places them on the picture so they never touch the ridge */
+#copy{position:fixed;z-index:4;right:var(--pad);top:var(--ct,15vh);text-align:right;
+  transform:translate3d(var(--cx,0px),var(--cy,0px),0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+h1{margin:0;font-family:var(--display);font-weight:700;font-size:var(--fs,5.83vw);line-height:1.08;letter-spacing:0;white-space:nowrap}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
+h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.4s cubic-bezier(.16,.8,.2,1)}
+.on h1 .w>span{transform:none}
+#copy p{margin:calc(var(--fs,5.83vw)*.32) 0 0;font-size:max(17px,calc(var(--fs,5.83vw)*.223));line-height:1.5;font-weight:400;
+  opacity:0;transform:translateY(10px);transition:opacity 1.2s ease 1.15s,transform 1.4s cubic-bezier(.2,.7,.2,1) 1.15s}
+.on #copy p{opacity:1;transform:none}
+header{opacity:0;transition:opacity 1.2s ease .5s}
+.on header{opacity:1}
 
-.fx{opacity:0;transform:translateY(14px);transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
-.on .fx{opacity:1;transform:none}
-.on .fx.d2{transition-delay:.15s}.on .fx.d3{transition-delay:.3s}.on .fx.d4{transition-delay:.45s}
-header.fx{transform:none}
-
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;padding:0}
-.sr:focus-visible{width:auto;height:auto;clip-path:none;left:50%;bottom:6vh;transform:translateX(-50%);z-index:7;padding:.8em 1.8em;border-radius:999px;background:var(--lav);color:var(--wine);font:500 18px var(--ar);outline:2px solid var(--cream);outline-offset:4px}
-#veil{position:fixed;inset:0;z-index:4;background:var(--deep);pointer-events:none;transition:opacity 1.2s ease .1s}
-.ready #veil,.nogl #veil{opacity:0}
-#cur{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:1.5px solid #F3DC9A;border-radius:50%;pointer-events:none;z-index:6;opacity:0;transition:opacity .3s ease,width .2s ease,height .2s ease,margin .2s ease}
-#cur.dn{width:16px;height:16px;margin:-8px 0 0 -8px}
-a{cursor:pointer}
-@media (hover:none){ #cur{display:none} #stage{cursor:auto} }
-@media (prefers-reduced-motion: reduce){ #cur{display:none} #stage{cursor:auto} .fx{transition:none} }
+/* phones: the picture crops to the P spring under the sky, the headline breaks over two lines */
+@media (max-aspect-ratio:1/1){
+  :root{--pad:6vw}
+  #scene img{object-position:74% 50%}
+  nav ul{gap:18px}
+  h1 .br{display:block;height:0}
+}
+@media (max-width:560px){
+  header{flex-direction:column-reverse;align-items:flex-start;gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  #scene img,h1 .w>span,#copy p,header,#copy{transition:none!important}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
-<div id="stage">
-  <canvas id="gl" role="img" aria-label="امرأة سعودية تضحك وهي جالسة فوق منحوتة ذهبية كبيرة لحرف P من شعار بارا فارما، ويدها على الذهب."></canvas>
-  <img id="still" src="img/still-1920.jpg" alt="">
+<div id="scene">
+  <picture>
+    <source type="image/webp" srcset="img/source/hero-1280.webp 1280w, img/source/hero-1920.webp 1920w, img/source/hero-2560.webp 2560w, img/source/hero-3840.webp 3840w" sizes="(max-aspect-ratio:1/1) 180vh, max(100vw, 178vh)">
+    <img id="plate" src="img/source/hero-1920.jpg" srcset="img/source/hero-1280.jpg 1280w, img/source/hero-1920.jpg 1920w, img/source/hero-2560.jpg 2560w, img/source/hero-3840.jpg 3840w" sizes="(max-aspect-ratio:1/1) 180vh, max(100vw, 178vh)" width="3840" height="2160"
+      alt="امرأة سعودية بعباءة وشيلة نبيذية تقف على صخرة في جبال عسير عند الشروق وتضحك، وتحتها في الوادي ينبوع ماء على شكل حرف P من شعار بارا فارما بين المدرجات وأشجار اللوز المزهرة.">
+  </picture>
 </div>
-<div id="veil"></div>
 
-<header class="fx">
+<header>
   <nav aria-label="القائمة الرئيسية">
     <ul>
       <li><a href="/about/">من نحن</a></li>
@@ -91,551 +96,63 @@ a{cursor:pointer}
   <div class="lockup">
     <a class="brand pp" href="/" lang="en"><img src="img/parapharma-en.svg" alt="Para Pharma"></a>
     <span class="sep" aria-hidden="true"></span>
-    <a class="brand el" href="https://salla.sa/eloriacare" target="_blank" rel="noopener" lang="en"><img src="img/eloria-header.png" alt="eloria"></a>
+    <a class="brand el" href="https://salla.sa/eloriacare" target="_blank" rel="noopener" lang="en"><img src="img/eloria-header-colour.png" alt="eloria"></a>
   </div>
 </header>
 
-<div id="copy">
-  <h1>جمالك<br>على <span class="g">راسنا.</span></h1>
-  <p class="fx d2">شركة سعودية لمستحضرات التجميل.</p>
-  <div class="acts fx d3">
-    <a class="btn p" href="/products/">منتجاتنا</a>
-    <a class="btn s" href="mailto:dr.khalid@parapharma.sa?subject=%D8%B4%D8%B1%D8%A7%D9%83%D8%A9%20%D9%85%D8%B9%20%D8%A8%D8%A7%D8%B1%D8%A7%20%D9%81%D8%A7%D8%B1%D9%85%D8%A7">كن شريكنا</a>
-  </div>
-</div>
-<div id="cur"></div>
+<main id="copy">
+  <h1 aria-label="جمالك على راسنا."><span aria-hidden="true"><span class="w"><span>جمالك</span></span> <span class="br"></span><span class="w"><span style="transition-delay:.13s">على</span></span> <span class="w"><span style="transition-delay:.26s">راسنا.</span></span></span></h1>
+  <p>شركة سعودية لمستحضرات التجميل.</p>
+</main>
 
-<script type="module">
-import * as THREE from './v/three.module.min.js';
+<script>
+(() => {
+  const root = document.documentElement, img = document.getElementById('plate');
+  const IW = 3840, IH = 2160;
+  // the sky in the plate, as fractions of its height: words start at 0.15, the right-hand ridge begins near 0.335
+  const SKY = {top: 0.15, ridge: 0.335};
 
-const Q = new URLSearchParams(location.search);
-const num = (k, d) => Q.has(k) ? parseFloat(Q.get(k)) : d;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('still');
-
-// The plate is 16:9. Everything below is in its own space: x and y as fractions of its width and height.
-const IMG_AR = 16 / 9;
-const CFG = {
-  tip:   [num('tx', .178), num('ty', .456)],      // her fingertips, resting on the gold
-  glow:  [.56, .36]                              // the amber light falling across the wall
-};
-
-const loadImg = async src => { const i = new Image(); i.src = src; await i.decode(); return i; };
-function boxBlur(src, w, h, r, passes = 3) {
-  const a = src, b = new Float32Array(w * h), k = 1 / (2 * r + 1);
-  for (let p = 0; p < passes; p++) {
-    for (let y = 0; y < h; y++) { const row = y * w; let s = 0;
-      for (let x = -r; x <= r; x++) s += a[row + Math.min(w - 1, Math.max(0, x))];
-      for (let x = 0; x < w; x++) { b[row + x] = s * k; s += a[row + Math.min(w - 1, x + r + 1)] - a[row + Math.max(0, x - r)]; } }
-    for (let x = 0; x < w; x++) { let s = 0;
-      for (let y = -r; y <= r; y++) s += b[Math.min(h - 1, Math.max(0, y)) * w + x];
-      for (let y = 0; y < h; y++) { a[y * w + x] = s * k; s += b[Math.min(h - 1, y + r + 1) * w + x] - b[Math.max(0, y - r) * w + x]; } }
+  function place() {
+    const vw = innerWidth, vh = innerHeight, phone = vw / vh <= 1;
+    const s = Math.max(vw / IW, vh / IH), h = IH * s;
+    const top = (vh - h) * (phone ? 0.5 : 0.4);
+    let fs, ct;
+    if (phone) {
+      fs = Math.min(vw * 0.15, 76);
+      ct = Math.max(vh * 0.145, top + h * 0.1);
+    } else {
+      fs = Math.min(h * (112 / 1080), vw * 0.47 / 6.64);   // the line never reaches her half of the frame
+      ct = top + h * SKY.top;
+      const bottom = ct + fs * (1.08 + 0.32 + 0.223 * 1.5);
+      const ridge = top + h * SKY.ridge;
+      if (bottom > ridge) ct -= bottom - ridge;            // lift the words above the ridge
+      const head = document.querySelector('header').getBoundingClientRect().bottom;
+      ct = Math.max(ct, head + fs * 0.55);
+    }
+    root.style.setProperty('--fs', fs.toFixed(1) + 'px');
+    root.style.setProperty('--ct', ct.toFixed(1) + 'px');
   }
-  return a;
-}
-const INF = 1e20;
-function edt1d(g, o, st, n, f, v, z) {
-  v[0] = 0; z[0] = -INF; z[1] = INF; f[0] = g[o];
-  for (let q = 1, k = 0, s = 0; q < n; q++) { f[q] = g[o + q * st]; const q2 = q * q;
-    do { const r = v[k]; s = (f[q] - f[r] + q2 - r * r) / (q - r) / 2; } while (s <= z[k] && --k > -1);
-    k++; v[k] = q; z[k] = s; z[k + 1] = INF; }
-  for (let q = 0, k = 0; q < n; q++) { while (z[k + 1] < q) k++; const r = v[k], qr = q - r; g[o + q * st] = f[r] + qr * qr; }
-}
-function edt(g, w, h) { const n = Math.max(w, h), f = new Float64Array(n), v = new Uint16Array(n), z = new Float64Array(n + 1);
-  for (let x = 0; x < w; x++) edt1d(g, x, w, h, f, v, z); for (let y = 0; y < h; y++) edt1d(g, y * w, 1, w, f, v, z); }
-const dataTex = (arr, w, h, mip, type) => { const t = new THREE.DataTexture(arr, w, h, THREE.RGBAFormat, type);
-  t.magFilter = THREE.LinearFilter; t.minFilter = mip ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
-  t.generateMipmaps = !!mip; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true; return t; };
+  place(); addEventListener('resize', place);
 
-function heightTex(m, W, H, bevel, br) {
-  const n = W * H, go = new Float64Array(n), gi = new Float64Array(n);
-  for (let i = 0; i < n; i++) { const a = m[i];
-    if (a >= .999) { go[i] = 0; gi[i] = INF; } else if (a <= .001) { go[i] = INF; gi[i] = 0; }
-    else { const e = .5 - a; go[i] = e > 0 ? e * e : 0; gi[i] = e < 0 ? e * e : 0; } }
-  edt(go, W, H); edt(gi, W, H);
-  const h = new Float32Array(n);
-  for (let i = 0; i < n; i++) { const din = Math.sqrt(gi[i]) - Math.sqrt(go[i]); const t = Math.min(1, Math.max(0, din / bevel)), u = 1 - t; h[i] = 1 - u * u; }
-  boxBlur(h, W, H, br, 2);
-  const useF = renderer.extensions.has('OES_texture_float_linear');
-  const toH = useF ? (x => x) : THREE.DataUtils.toHalfFloat, hf = useF ? new Float32Array(n * 4) : new Uint16Array(n * 4), one = toH(1);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const i = y * W + x, xl = x > 0 ? i - 1 : i, xr = x < W - 1 ? i + 1 : i, yu = y > 0 ? i - W : i, yd = y < H - 1 ? i + W : i;
-    hf[i * 4] = toH(h[i]); hf[i * 4 + 1] = toH((h[xr] - h[xl]) * .5 * bevel); hf[i * 4 + 2] = toH((h[yd] - h[yu]) * .5 * bevel); hf[i * 4 + 3] = one; }
-  const t = dataTex(hf, W, H, true, useF ? THREE.FloatType : THREE.HalfFloatType); t.anisotropy = 8; return t;
-}
-const canvas = document.getElementById('gl');
-let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); }
-catch (e) { document.getElementById('still').style.display = 'block'; canvas.style.display = 'none'; document.body.classList.add('on', 'nogl'); throw e; }
-document.body.classList.add('gl');
-renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.autoClear = false;
-const DPR = Math.min(devicePixelRatio || 1, num('dpr', 2)); renderer.setPixelRatio(DPR);
-const BIG = Math.max(innerWidth, innerHeight * IMG_AR) * DPR > 2200;
+  let started = false;
+  const go = () => { if (started) return; started = true; void document.body.offsetWidth; root.classList.add('on'); };
+  Promise.all([document.fonts.ready, img.decode ? img.decode().catch(() => {}) : Promise.resolve()]).then(go);
+  setTimeout(go, 2500);
 
-window.__m = { start: performance.now() };
-const R4 = BIG ? '3840' : '1920';
-const [plateImg, subImg] = await Promise.all([loadImg(`img/plate-${R4}.jpg`), loadImg(`img/subject-${R4}.png`)]);
-
-const imgTex = im => { const t = new THREE.Texture(im); t.flipY = false; t.generateMipmaps = true;
-  t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 8; t.needsUpdate = true; return t; };
-__m.imgs = performance.now();
-const plateTex = imgTex(plateImg), subTex = imgTex(subImg), cleanTex = plateTex, armTex = dataTex(new Uint8Array(4), 1, 1, false);
-
-// The P lives in the picture as the sculpture; these stay empty so the shader has nothing drawn on the wall.
-const LW = 1, LH = 1, PAD = 0, IW = 1, IH = 1;
-const logoTex = dataTex(new Uint8Array(4), 1, 1, false), hgtTex = dataTex(new Uint8Array(4), 1, 1, false);
-await document.fonts.load('700 200px Alexandria').catch(() => {});
-// The headline sits on the wall behind her: drawn at the screen's own resolution so it stays crisp, with a relief so it catches the light.
-const TR = [.40, .06, .58, .84];             // where it may live, in plate space
-const HEAD = { right: num('hr', .95), top: num('ht', .135), size: num('hs', .19), big: num('hbig', .40), gap: num('hg', .30), clear: num('hc', .455) };
-let typeTex = null, typeHgt = null, typeInfo = {};
-function buildType(m) {
-  const pw = innerWidth / m.z, ph = innerHeight / m.w;
-  let W = Math.round(TR[2] * pw * DPR), H = Math.round(TR[3] * ph * DPR); const k = Math.min(1, 3600 / W); W = Math.round(W * k); H = Math.round(H * k);
-  let F = HEAD.size * ph * DPR * k;
-  const px = x => (x - TR[0]) / TR[2] * W, py = y => (y - TR[1]) / TR[3] * H;
-  HEAD.r = Math.min(HEAD.right, m.x + m.z * .968);                     // on narrower screens the words keep the same margin from the edge
-  const R = px(HEAD.r);
-  { const t = document.createElement('canvas').getContext('2d'); t.font = `700 ${F}px Alexandria`; t.direction = 'rtl';
-    const w = t.measureText('على راسنا.').width, room = R - px(HEAD.clear); if (w > room) F *= room / w; }   // never closer to the P than HEAD.clear
-  // "your beauty" is the hero: جمالك grows until it fills the wall from the P to the margin.
-  let F1 = F;
-  { const t = document.createElement('canvas').getContext('2d'); t.font = `700 ${F}px Alexandria`; t.direction = 'rtl';
-    const room = R - px(HEAD.clear); F1 = Math.min(F * room / t.measureText('جمالك').width, HEAD.big * ph * DPR * k); }
-  const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true });
-    g.font = `700 ${F}px Alexandria`; g.direction = 'rtl'; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; return g; };
-  const gc = mk(), gg = mk();
-  gc.font = `700 ${F1}px Alexandria`; const m1 = gc.measureText('جمالك'); gc.font = `700 ${F}px Alexandria`; const m2 = gc.measureText('على راسنا.');
-  const b1 = py(HEAD.top) + m1.actualBoundingBoxAscent, b2 = b1 + m1.actualBoundingBoxDescent + F * HEAD.gap + m2.actualBoundingBoxAscent;
-  gc.font = `700 ${F1}px Alexandria`; gc.fillText('جمالك', R, b1); gc.font = `700 ${F}px Alexandria`; gc.fillText('على', R, b2);
-  const wAla = gc.measureText('على ').width; gg.fillText('راسنا.', R - wAla, b2);
-  const w1 = m1.width, w2 = wAla + gg.measureText('راسنا.').width;
-  typeInfo = { line1Left: TR[0] + (R - w1) / W * TR[2], line2Left: TR[0] + (R - w2) / W * TR[2], bottom: TR[1] + (b2 + F * .32) / H * TR[3], F, F1 };
-  const Fr = (F + F1) / 2;
-  const dc = gc.getImageData(0, 0, W, H).data, dg = gg.getImageData(0, 0, W, H).data, n = W * H;
-  const c = new Float32Array(n), g = new Float32Array(n), u = new Float32Array(n);
-  for (let i = 0; i < n; i++) { c[i] = dc[i * 4 + 3] / 255; g[i] = dg[i * 4 + 3] / 255; u[i] = Math.max(c[i], g[i]); }
-  const sr = Math.max(2, Math.round(Fr * .045)), sx = Math.round(Fr * .035), sy = Math.round(Fr * .06);
-  const sh0 = boxBlur(u.slice(), W, H, sr), sh = new Float32Array(n);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const X = x - sx, Y = y - sy; sh[y * W + x] = (X >= 0 && Y >= 0) ? sh0[Y * W + X] : 0; }
-  const glow = boxBlur(g.slice(), W, H, Math.max(3, Math.round(F * .22)));
-  const u8 = new Uint8Array(n * 4);
-  for (let i = 0; i < n; i++) { u8[i * 4] = c[i] * 255; u8[i * 4 + 1] = g[i] * 255; u8[i * 4 + 2] = sh[i] * 255; u8[i * 4 + 3] = glow[i] * 255; }
-  typeTex && typeTex.dispose(); typeHgt && typeHgt.dispose();
-  typeTex = dataTex(u8, W, H, false); typeHgt = heightTex(u, W, H, Math.max(2, Fr * .05), Math.max(1, Math.round(Fr * .006)));
-  typeTex.flipY = false;
-}
-__m.p = performance.now();
-// A soft copy of her outline: her shadow on the gold, and the gold's light on her edge.
-let shTex;
-{
-  const w = 480, h = 270, c = document.createElement('canvas'); c.width = w; c.height = h;
-  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(subImg, 0, 0, w, h);
-  const d = g.getImageData(0, 0, w, h).data, n = w * h, a = new Float32Array(n);
-  for (let i = 0; i < n; i++) a[i] = d[i * 4] / 255;
-  const t = boxBlur(a.slice(), w, h, 3), wd = boxBlur(a.slice(), w, h, 12);
-  const u8 = new Uint8Array(n * 4);
-  for (let i = 0; i < n; i++) { u8[i * 4] = t[i] * 255; u8[i * 4 + 1] = wd[i] * 255; u8[i * 4 + 2] = 0; u8[i * 4 + 3] = 255; }
-  shTex = dataTex(u8, w, h, false);
-}
-
-const VERT = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
-const SIM_FRAG = `
-precision highp float; varying vec2 vUv;
-uniform sampler2D uPrev; uniform vec2 uTexel; uniform float uAspect; uniform vec4 uDrops[4];
-void main(){
-  vec4 s=texture2D(uPrev,vUv); float h=s.r, hp=s.g;
-  float n=texture2D(uPrev,vUv+vec2(0.,uTexel.y)).r, so=texture2D(uPrev,vUv-vec2(0.,uTexel.y)).r;
-  float e=texture2D(uPrev,vUv+vec2(uTexel.x,0.)).r, w=texture2D(uPrev,vUv-vec2(uTexel.x,0.)).r;
-  float nh=((2.*h-hp)+.30*(n+so+e+w-4.*h))*.986;
-  for(int i=0;i<4;i++){ vec4 d=uDrops[i]; vec2 dv=(vUv-d.xy)*vec2(uAspect,1.); nh+=d.w*exp(-dot(dv,dv)/(d.z*d.z+1e-6)); }
-  float edge=min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y)); nh*=smoothstep(0.,.02,edge);
-  gl_FragColor=vec4(nh,h,0.,1.);
-}`;
-const FRAG = `
-#define WT ${num('wt', .15).toFixed(4)}
-#define HZ ${num('hz', .872).toFixed(4)}
-#define SA ${num('sa', .438).toFixed(4)}
-#define WM ${num('wm', 1).toFixed(4)}
-precision highp float; varying vec2 vUv;
-uniform sampler2D uPlate,uSub,uSim,uLogo,uHgt,uSh,uType,uTypeH,uClean,uArm;
-uniform vec2 uPivot; uniform float uTheta,uFlood,uFloodA;
-uniform vec4 uMap,uLogoRect,uLogoPad,uTypeRect;
-uniform vec2 uSimTexel,uTip,uPtr,uEnv,uGlow;
-uniform float uTime,uGild,uPtrOn,uBulge,uSpark,uIA,uHit,uHold,uTypeOn;
-
-float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-vec3 goldRamp(float t){
-  vec3 c=vec3(.070,.036,.010);
-  c=mix(c,vec3(.431,.290,.071),smoothstep(.00,.20,t));
-  c=mix(c,vec3(.620,.424,.122),smoothstep(.20,.36,t));
-  c=mix(c,vec3(.784,.584,.204),smoothstep(.36,.52,t));
-  c=mix(c,vec3(.918,.773,.384),smoothstep(.52,.70,t));
-  c=mix(c,vec3(1.,.945,.761),smoothstep(.70,.90,t));
-  c=mix(c,vec3(1.,.985,.930),smoothstep(.90,1.10,t));
-  return c*(1.+max(t-1.,0.)*1.25);
-}
-// the studio the gold mirrors, as seen from the wall
-float studio(vec2 d, out float lavS){
-  float l=.030;
-  l+=1.05*smoothstep(.19,.26,d.y)*smoothstep(1.04,.72,d.y)*smoothstep(1.15,.30,abs(d.x+.06));
-  l+=2.10*smoothstep(.105,.060,abs(d.x+.63))*smoothstep(-.82,-.42,d.y)*smoothstep(.99,.72,d.y);
-  vec2 f=d-vec2(-.14,.03); l+=.72*exp(-dot(f,f)/.22);
-  l+=.17*smoothstep(-.34,-.72,d.y)*smoothstep(1.05,.45,abs(d.x));
-  lavS=smoothstep(.125,.065,abs(d.x-.66))*smoothstep(-.74,-.34,d.y)*smoothstep(.96,.62,d.y);
-  return l;
-}
-void main(){
-  vec2 p=vec2(vUv.x,1.-vUv.y);                 // screen, y down
-  vec2 iu=uMap.xy+p*uMap.zw;                     // plate space
-  vec2 q=vec2(iu.x*uIA,iu.y);                    // plate space, true proportions
-  const vec3 LAV=vec3(.886,.804,.941);
-
-  // her arm, turned about her shoulder; the turn eases in along the upper arm so the sleeve bends rather than breaks
-  vec2 pv=vec2(uPivot.x*uIA,uPivot.y), rel=q-pv;
-  float wb=smoothstep(.045,.13,length(rel))*step(0.,rel.x);
-  float an=-uTheta*wb, ca=cos(an), sa=sin(an);
-  vec2 sq=pv+vec2(ca*rel.x-sa*rel.y,sa*rel.x+ca*rel.y), su=vec2(sq.x/uIA,sq.y);
-  float armA=texture2D(uArm,su).r;
-  vec3 plate=mix(texture2D(uClean,iu).rgb,texture2D(uPlate,su).rgb,armA);
-  float sub=max(texture2D(uSub,iu).r,armA), gm=texture2D(uSub,iu).g;
-
-  // ripples of light running through the gold
-  float hx=texture2D(uSim,vUv+vec2(uSimTexel.x,0.)).r-texture2D(uSim,vUv-vec2(uSimTexel.x,0.)).r;
-  float hy=texture2D(uSim,vUv+vec2(0.,uSimTexel.y)).r-texture2D(uSim,vUv-vec2(0.,uSimTexel.y)).r;
-  vec2 rg=vec2(hx,-hy);
-
-  // the visitor's light: a warm pool on the wall
-  vec2 pq=vec2(uPtr.x*uIA,uPtr.y);
-  float pl=exp(-dot(q-pq,q-pq)/.045)*uPtrOn;
-  vec3 col=plate*(1.+vec3(.55,.36,.20)*pl);
-
-  // the wall: lacquered wine (7421) on a seamless studio sweep. Three softboxes mirror in the gloss, brighter at the top,
-  // drift a little as if the camera breathes, and slide with the visitor's light; now and then a slow sheen crosses the lacquer.
-  float wm=1.-sub;
-  float tw=dot(plate,vec3(.40,.45,.15))/WT;
-  vec3 wc=mix(vec3(.012,.002,.006),vec3(.135,.016,.048),smoothstep(0.,.55,tw));
-  wc=mix(wc,vec3(.320,.046,.110),smoothstep(.55,1.15,tw));
-  wc=mix(wc,vec3(.540,.160,.240),smoothstep(1.15,2.2,tw));
-  wc*=mix(.62,1.,smoothstep(.0,.42,iu.y));                               // the light falls off toward the top of the set
-  float hz=HZ, brth=sin(uTime*.21)*.004;
-  float sx=iu.x+(uPtr.x-.5)*.03*uPtrOn+brth;
-  float vA=smoothstep(.02,.18,iu.y)*smoothstep(hz-.005,hz-.30,iu.y)*mix(1.,.55,smoothstep(.15,hz,iu.y));
-  float dA=abs(sx-SA), dB=abs(sx-.986), dC=abs(sx-.020);
-  float sA=(smoothstep(.013,.009,dA)*.85+smoothstep(.009,.002,dA)*.35)*vA, hA=exp(-pow(dA/.06,2.))*vA;
-  float sB=(smoothstep(.020,.013,dB)*.80+smoothstep(.013,.004,dB)*.35)*vA, hB=exp(-pow(dB/.08,2.))*vA;
-  float sC=smoothstep(.010,.004,dC)*vA;
-  float cove=exp(-pow((iu.y-hz)/.006,2.))+.35*exp(-pow((iu.y-hz-.012)/.018,2.));
-  float flr=smoothstep(hz,hz+.02,iu.y), fd=exp(-(iu.y-hz)*8.);
-  float fA=exp(-pow(dA/.022,2.))*flr*fd, fB=exp(-pow(dB/.03,2.))*flr*fd;
-  float sw=fract(uTime/11.)*2.6-.8, sweep=exp(-pow((iu.x+(1.-iu.y)*.35-sw)/.09,2.))*smoothstep(.0,.3,iu.y)*(1.-flr);
-  vec3 RO=vec3(1.,.82,.86);
-  vec3 wallC=wc*(1.-.22*flr)+RO*(sA*.26+hA*.06+sB*.22+hB*.06+sC*.12+cove*.06+fA*.13+fB*.11)+vec3(1.,.86,.88)*sweep*.035;
-  col=mix(col,wallC*(1.+vec3(.55,.36,.20)*pl),wm*WM);
-  // the lacquered floor mirrors the gold base, and the base sits in a soft contact shadow
-  float yb=.9605, ry=2.*yb-iu.y;
-  if(iu.y>yb){ vec2 ru=vec2(iu.x,ry); float rs=texture2D(uSub,ru).r;
-    float fade=exp(-(iu.y-yb)*38.);
-    col=mix(col,texture2D(uClean,ru).rgb*1.05,rs*fade*.55*wm); }
-  float cs=exp(-pow((iu.x-.2034)/.036,2.))*exp(-pow((iu.y-yb)/.006,2.));
-  col*=1.-.55*cs*wm;
-
-  // the P
-  vec2 lu=(iu-uLogoRect.xy)/uLogoRect.zw;
-  float inL=step(0.,lu.x)*step(lu.x,1.)*step(0.,lu.y)*step(lu.y,1.);
-  vec4 lg=texture2D(uLogo,lu)*inL, hg=texture2D(uHgt,lu)*inL;
-  float m=lg.r;
-  vec2 lp=(lu-uLogoPad.xy)/uLogoPad.zw;
-
-  // gold flows out from her fingertip
-  vec2 tq=vec2(uTip.x*uIA,uTip.y);
-  float dT=distance(q,tq);
-  float rev=smoothstep(uGild,uGild-.07,dT);
-  float front=exp(-pow((dT-uGild+.02)/.03,2.))*step(uGild,4.);
-
-  // how lit the wall is here (the amber glow behind her, and the visitor's light)
-  vec2 gq=vec2(uGlow.x*uIA,uGlow.y);
-  float key=smoothstep(.95,.05,length((q-gq)*vec2(.55,1.)));
-
-  // the letter stands off the wall: a soft shadow down and to the right
-  float ds=texture2D(uLogo,lu-vec2(.010,.020)).a*inL;
-  col*=1.-(.46*ds+.24*lg.g)*(1.-m)*mix(.55,1.,rev);
-  col+=vec3(.98,.66,.25)*lg.b*(1.-m)*rev*.10*(.35+key+pl);       // gold light spills on the wall
-
-  // before the touch: the P is pressed into the wall, the same wine as the wall
-  vec3 Nw=normalize(vec3(-hg.gb*.55,1.));
-  float sh=dot(Nw,normalize(vec3(-.6,-.5,.62)));
-  vec3 dull=plate*(.86+.55*(sh-.62))+vec3(.05,.025,.012)*key;
-
-  // polished gold, mirroring the studio
-  vec3 Ng=normalize(vec3(-hg.gb*uBulge-rg*2.4,1.));
-  vec3 R=vec3(2.*Ng.z*Ng.xy,2.*Ng.z*Ng.z-1.);
-  vec2 d=vec2(R.x,-R.y)+vec2((lp.x-.5)*.50,(.5-lp.y)*.16)+uEnv;
-  float lavS; float l=studio(d,lavS);
-  vec3 gold=goldRamp(l)+vec3(.84,.70,1.)*lavS*.55;
-  float wall=smoothstep(.05,-.40,R.z);
-  gold=mix(gold,vec3(.180,.040,.046)*(.6+key),wall*.84);
-  gold+=vec3(1.,.90,.70)*pow(1.-Ng.z,3.)*.10*(1.-wall);
-  // her shadow falls on the gold beside her hand
-  vec2 so=vec2(.020,.012);
-  float hs=texture2D(uSh,iu-so).g;
-  gold*=(.62+.55*key+.30*pl)*(1.-.45*hs);
-
-  vec3 dim=mix(dull,gold*.40,.62);
-  col=mix(col,mix(dim,gold,rev),m);
-  col+=vec3(1.,.88,.58)*front*(m*1.6+.04);
-
-  // the headline on the wall: pearl lettering, and a gold word the gold flows into
-  vec2 tu=(iu-uTypeRect.xy)/uTypeRect.zw;
-  float inT=step(0.,tu.x)*step(tu.x,1.)*step(0.,tu.y)*step(tu.y,1.);
-  vec4 ty=texture2D(uType,tu)*inT; vec4 th=texture2D(uTypeH,tu)*inT;
-  float tm=clamp(ty.r+ty.g,0.,1.);
-  col*=1.-.50*ty.b*(1.-tm)*uTypeOn;
-  vec3 Nt=normalize(vec3(-th.gb*.85-rg*1.6,1.));
-  vec3 Rt=vec3(2.*Nt.z*Nt.xy,2.*Nt.z*Nt.z-1.);
-  vec2 dtt=vec2(Rt.x,-Rt.y)+vec2((tu.x-.5)*.55,(.5-tu.y)*.25)+uEnv;
-  float lavT; float lt=studio(dtt,lavT);
-  float twl=smoothstep(.05,-.40,Rt.z);
-  vec3 pearl=vec3(.955,.915,.905)*(.74+.20*key+.20*pl)+vec3(1.,.97,.95)*pow(max(lt-.55,0.),1.4)*.55+LAV*lavT*.30;
-  pearl=mix(pearl,vec3(.36,.17,.20),twl*.45);
-  vec3 tgold=goldRamp(lt)+vec3(.84,.70,1.)*lavT*.5;
-  tgold=mix(tgold,vec3(.18,.04,.046)*(.6+key),twl*.84);
-  tgold*=(.72+.45*key+.30*pl);
-  float revT=smoothstep(uGild,uGild-.07,dT);
-  tgold=mix(goldRamp(.30)*.75,tgold,revT);
-  col=mix(col,pearl,ty.r*uTypeOn);
-  col=mix(col,tgold,ty.g*uTypeOn);
-  col+=vec3(.98,.66,.25)*ty.a*(1.-tm)*revT*.12*uTypeOn;
-  col+=vec3(1.,.88,.58)*front*ty.g*1.4;
-
-  // her, in front of everything
-  float aR=texture2D(uSh,iu+vec2(.010,0.)).r;
-  vec3 her=plate*(1.+vec3(.30,.20,.10)*pl*.5);
-  float nearGold=lg.b*rev;                                   // the gold lights the edge of her hand and sleeve
-  her+=(vec3(1.,.80,.44)-her)*clamp(1.-aR,0.,1.)*nearGold*.22;
-  col=mix(col,her,sub);
-
-  // the sculpture: from her hand a wave of light runs through the gold, then the gold stays alive:
-  // the visitor's light slides a sheen along it and every ripple catches in it
-  vec3 gL=vec3(1.,.86,.56);
-  float ex=dot(q,vec2(.88,-.47))*1.6-uEnv.x*.55;
-  float sheen=exp(-pow(fract(ex)-.5,2.)/.0035);
-  float rip=clamp((rg.x+rg.y)*7.,-.5,1.2);
-  col*=1.+gm*rev*(.10+.22*pl);
-  col+=gL*gm*(front*2.4+rev*(.16*sheen+.30*rip));
-
-  // the touch: a flash at her fingertip, a shockwave through the wall and the gold, and a glow that stays while she touches it
-  float d2=dot(q-tq,q-tq), ht=uHit;
-  vec2 dq=q-tq;
-  float flash=exp(-ht*4.6)*(exp(-d2/.0006)*3.6+exp(-d2/.010)*1.25+exp(-d2/.10)*.34);
-  float streak=exp(-dq.y*dq.y/.000035)*exp(-abs(dq.x)/.34)*exp(-ht*3.6)*1.7;       // a long horizontal flare, like light hitting a lens
-  float t1=ht, t2=max(ht-.10,0.), t3=max(ht-.24,0.);
-  float ring=exp(-pow((dT-(.03+t1*1.05))/(.007+t1*.035),2.))*exp(-t1*1.8)*1.25
-            +exp(-pow((dT-(.02+t2*.75))/(.005+t2*.028),2.))*exp(-t2*2.2)*.85*step(.10,ht)
-            +exp(-pow((dT-(.02+t3*.50))/(.004+t3*.022),2.))*exp(-t3*2.6)*.60*step(.24,ht);
-  col*=1.+vec3(.55,.36,.18)*exp(-ht*2.4)*exp(-dT/.55);                             // the whole wall lights up for a moment
-  col+=vec3(1.,.80,.46)*ring*(1.-(sub-gm)*.85)*(.55+(m+gm+ty.g)*1.8+ty.r*.7);
-  col+=vec3(1.,.90,.66)*(m+gm*.8+ty.g*.6)*exp(-dT/.20)*exp(-ht*2.1)*1.7;                  // the gold flares where she touched it
-  col+=vec3(1.,.86,.62)*streak;
-  float br=.78+.22*sin(uTime*2.1);
-  col+=vec3(1.,.84,.55)*uHold*br*(exp(-d2/.00016)*1.25+exp(-d2/.0022)*.30+exp(-d2/.02)*.07);
-  col+=vec3(1.,.87,.62)*flash;
-  float sp=exp(-d2/.00025)*.9+exp(-d2/.004)*.35;
-  col+=vec3(1.,.86,.55)*sp*uSpark;
-
-  // entering: gold floods out from her touch and becomes the page
-  float fl=smoothstep(uFlood,uFlood-.40,dT);
-  vec3 fc=mix(vec3(1.,.95,.84),vec3(.93,.72,.36),smoothstep(0.,1.6,dT));
-  col=mix(col,fc,fl*uFloodA);
-  gl_FragColor=vec4(col,1.);
-}`;
-const BRIGHT_FRAG = `precision highp float; varying vec2 vUv; uniform sampler2D uTex; uniform vec2 uTexel;
-void main(){ vec3 s=(texture2D(uTex,vUv+uTexel*vec2(-1.,-1.)).rgb+texture2D(uTex,vUv+uTexel*vec2(1.,-1.)).rgb+texture2D(uTex,vUv+uTexel*vec2(-1.,1.)).rgb+texture2D(uTex,vUv+uTexel*vec2(1.,1.)).rgb)*.25;
-  float l=max(s.r,max(s.g,s.b)); gl_FragColor=vec4(s*smoothstep(.92,1.40,l),1.); }`;
-const BLUR_FRAG = `precision highp float; varying vec2 vUv; uniform sampler2D uTex; uniform vec2 uDir;
-void main(){ vec3 c=texture2D(uTex,vUv).rgb*.227027;
-  c+=(texture2D(uTex,vUv+uDir*1.3846).rgb+texture2D(uTex,vUv-uDir*1.3846).rgb)*.316216;
-  c+=(texture2D(uTex,vUv+uDir*3.2308).rgb+texture2D(uTex,vUv-uDir*3.2308).rgb)*.070270; gl_FragColor=vec4(c,1.); }`;
-const POST_FRAG = `precision highp float; varying vec2 vUv; uniform sampler2D uScene,uB1,uB2; uniform vec2 uRes; uniform float uTime,uBloom;
-float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-void main(){ vec3 c=texture2D(uScene,vUv).rgb;
-  c+=(texture2D(uB1,vUv).rgb*.5+texture2D(uB2,vUv).rgb*.7)*uBloom;
-  const float k=.80; c=min(c,vec3(k))+(1.-k)*(1.-exp(-max(c-k,0.)/(1.-k)));
-  vec2 p=vec2(vUv.x,1.-vUv.y); float vig=smoothstep(1.25,.40,length((p-.5)*vec2(1.,1.15))); c*=mix(.70,1.,vig);
-  c+=(hash(p*uRes+fract(uTime)*91.7)-.5)*.012; gl_FragColor=vec4(c,1.); }`;
-const DUST_VERT = `attribute vec4 aSeed; uniform float uTime,uDpr; uniform vec4 uMap; uniform vec2 uGlow; uniform float uIA; varying float vA; varying float vK; varying float vS;
-void main(){ float t=uTime*(.004+.009*aSeed.w);
-  vec2 ip=vec2(aSeed.x+sin(uTime*.10+aSeed.w*40.)*.010, fract(aSeed.y-t));
-  vec2 sp=(ip-uMap.xy)/uMap.zw;
-  float key=smoothstep(.75,.05,length((vec2(ip.x*uIA,ip.y)-vec2(uGlow.x*uIA,uGlow.y))*vec2(.55,1.)));
-  float tw=.55+.45*sin(uTime*(.5+aSeed.w*1.6)+aSeed.w*90.);
-  vA=tw*(.05+.95*key); vK=aSeed.w; vS=aSeed.z;
-  gl_Position=vec4(sp.x*2.-1.,1.-sp.y*2.,0.,1.); gl_PointSize=aSeed.z*uDpr; }`;
-const BURST_VERT = `attribute vec4 aSeed; uniform float uHit,uDpr,uIA; uniform vec4 uMap; uniform vec2 uTip; varying float vA; varying float vH;
-void main(){ float t=uHit, life=.7+aSeed.w*1.4;
-  float a=aSeed.x*6.2832; vec2 dir=vec2(cos(a),sin(a)); if(aSeed.w<.72) dir.x=-abs(dir.x);   // most sparks fly back off the gold
-  float sp=.16+aSeed.y*aSeed.y*.95;
-  vec2 o=dir*sp*(1.-exp(-t*3.2))/3.2+vec2(0.,.10*t*t);
-  vec2 ip=uTip+vec2(o.x/uIA,o.y);
-  vec2 s=(ip-uMap.xy)/uMap.zw;
-  float k=clamp(t/life,0.,1.); vA=step(0.,t)*(1.-k)*(1.-k); vH=aSeed.w;
-  gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.); gl_PointSize=(1.8+aSeed.z*aSeed.z*7.)*(1.-.55*k)*uDpr; }`;
-const BURST_FRAG = `precision highp float; varying float vA; varying float vH;
-void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.0,d);
-  vec3 c=mix(vec3(1.,.78,.40),vec3(1.,.95,.82),vH); gl_FragColor=vec4(c*a*a*vA*3.2,1.); }`;
-const DUST_FRAG = `precision highp float; varying float vA; varying float vK; varying float vS;
-void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.10,d);
-  vec3 c=mix(vec3(1.,.83,.50),vec3(.886,.804,.941),step(.78,vK)); gl_FragColor=vec4(c*a*vA*(vS<7.?.50:.04),1.); }`;
-
-const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
-const scene = new THREE.Scene(); scene.add(quad);
-const SW = 640, SH = 360;
-const rt = (w, h) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
-let rtA = rt(SW, SH), rtB = rt(SW, SH);
-const rtScene = rt(4, 4), rtQa = rt(4, 4), rtQb = rt(4, 4), rtEa = rt(4, 4), rtEb = rt(4, 4);
-const drops = [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 1, 0));
-const shader = (fragmentShader, uniforms) => new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader, uniforms, depthTest: false, depthWrite: false });
-const simMat = shader(SIM_FRAG, { uPrev: { value: null }, uTexel: { value: new THREE.Vector2(1 / SW, 1 / SH) }, uAspect: { value: 1 }, uDrops: { value: drops } });
-const U = {
-  uPlate: { value: plateTex }, uSub: { value: subTex }, uClean: { value: cleanTex }, uArm: { value: armTex }, uPivot: { value: new THREE.Vector2(.5026, .287) }, uTheta: { value: 0 }, uFlood: { value: 0 }, uFloodA: { value: 0 }, uSim: { value: null }, uLogo: { value: logoTex }, uHgt: { value: hgtTex }, uSh: { value: shTex },
-  uMap: { value: new THREE.Vector4(0, 0, 1, 1) }, uLogoRect: { value: new THREE.Vector4() }, uLogoPad: { value: new THREE.Vector4(PAD / LW, PAD / LH, IW / LW, IH / LH) },
-  uSimTexel: { value: new THREE.Vector2(1 / SW, 1 / SH) }, uTip: { value: new THREE.Vector2(...CFG.tip) }, uPtr: { value: new THREE.Vector2(.5, .4) },
-  uEnv: { value: new THREE.Vector2() }, uGlow: { value: new THREE.Vector2(...CFG.glow) },
-  uTime: { value: 0 }, uGild: { value: reduce ? 99 : 0 }, uPtrOn: { value: 0 }, uBulge: { value: num('bulge', .60) }, uSpark: { value: 0 }, uIA: { value: IMG_AR }, uHit: { value: 99 }, uHold: { value: reduce ? 1 : 0 }, uType: { value: null }, uTypeH: { value: null }, uTypeRect: { value: new THREE.Vector4(...TR) }, uTypeOn: { value: reduce ? 1 : 0 }
-};
-const mat = shader(FRAG, U);
-const brightMat = shader(BRIGHT_FRAG, { uTex: { value: null }, uTexel: { value: new THREE.Vector2() } });
-const blurMat = shader(BLUR_FRAG, { uTex: { value: null }, uDir: { value: new THREE.Vector2() } });
-const postMat = shader(POST_FRAG, { uScene: { value: rtScene.texture }, uB1: { value: rtQa.texture }, uB2: { value: rtEb.texture }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: U.uTime, uBloom: { value: num('bloom', .55) } });
-
-const ND = 110, seed = new Float32Array(ND * 4);
-for (let i = 0; i < ND; i++) { const big = Math.random() < .12;
-  seed[i * 4] = .05 + Math.random() * .7; seed[i * 4 + 1] = Math.random(); seed[i * 4 + 2] = big ? 12 + Math.random() * 14 : 1.5 + Math.random() * 3; seed[i * 4 + 3] = Math.random(); }
-const dg = new THREE.BufferGeometry();
-dg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ND * 3), 3));
-dg.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
-const dustMat = new THREE.ShaderMaterial({ vertexShader: DUST_VERT, fragmentShader: DUST_FRAG, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
-  uniforms: { uTime: U.uTime, uDpr: { value: DPR }, uMap: U.uMap, uGlow: U.uGlow, uIA: U.uIA } });
-const dust = new THREE.Points(dg, dustMat); dust.frustumCulled = false;
-const dustScene = new THREE.Scene(); dustScene.add(dust);
-const NB = 260, bseed = new Float32Array(NB * 4);
-for (let i = 0; i < NB * 4; i++) bseed[i] = Math.random();
-const bg = new THREE.BufferGeometry();
-bg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NB * 3), 3));
-bg.setAttribute('aSeed', new THREE.BufferAttribute(bseed, 4));
-const burstMat = new THREE.ShaderMaterial({ vertexShader: BURST_VERT, fragmentShader: BURST_FRAG, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
-  uniforms: { uHit: U.uHit, uDpr: { value: DPR }, uIA: U.uIA, uMap: U.uMap, uTip: U.uTip } });
-const burst = new THREE.Points(bg, burstMat); burst.frustumCulled = false; dustScene.add(burst);
-
-// Layout: the plate covers the screen and keeps her; the P is placed so its bowl only just meets her fingertip.
-let PW = 4, PH = 4, gildMax = 2;
-function layout() {
-  const W = innerWidth, H = innerHeight, asp = W / H;
-  renderer.setSize(W, H, false); PW = Math.round(W * DPR); PH = Math.round(H * DPR);
-  rtScene.setSize(PW, PH);
-  const qw = Math.max(2, PW >> 2), qh = Math.max(2, PH >> 2), ew = Math.max(2, PW >> 3), eh = Math.max(2, PH >> 3);
-  rtQa.setSize(qw, qh); rtQb.setSize(qw, qh); rtEa.setSize(ew, eh); rtEb.setSize(ew, eh);
-  postMat.uniforms.uRes.value.set(PW, PH); simMat.uniforms.uAspect.value = asp;
-  let sx = 1, sy = 1, ox = 0, oy = 0;
-  if (asp > IMG_AR) { sy = IMG_AR / asp; oy = (1 - sy) * .5; }        // wider screen: lose a little top and bottom
-  else { sx = asp / IMG_AR; ox = (1 - sx) * num('ox', .55); }           // narrower screen: lose more of the empty wall than of her
-  U.uMap.value.set(ox, oy, sx, sy);
-  U.uLogoRect.value.set(-9, -9, .001, .001);                          // the P is the sculpture in the picture now
-  gildMax = Math.hypot((HEAD.right - CFG.tip[0]) * IMG_AR, .35) + .25;
-  buildType(U.uMap.value); U.uType.value = typeTex; U.uTypeH.value = typeHgt;
-  placeDom();
-}
-// The words and buttons below the headline follow the picture, so the page keeps its grid at any window size.
-function placeDom() {
-  const m = U.uMap.value, sx = x => (x - m.x) / m.z * innerWidth, sy = y => (y - m.y) / m.w * innerHeight;
-  const u = (innerHeight / m.w) / 1080, st = document.documentElement.style;
-  st.setProperty('--u', u + 'px');
-  st.setProperty('--cr', (innerWidth - sx(HEAD.r)) + 'px');
-  st.setProperty('--ct', sy(typeInfo.bottom + num('cg', .02)) + 'px');
-
-}
-__m.pre = performance.now(); let rz = 0; layout(); __m.layout = performance.now(); addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); if (reduce) draw(0); }, 120); });
-
-// The cursor is a light: it slides the studio reflections over the gold and warms the wall. A click sends light through the gold.
-const cur = document.getElementById('cur');
-const ptr = { x: .5, y: .4, tx: .5, ty: .4, on: 0, has: false, lx: 0, ly: 0 };
-const queue = [];
-const toImg = (cx, cy) => { const m = U.uMap.value; return [m.x + cx / innerWidth * m.z, m.y + cy / innerHeight * m.w]; };
-const drop = (sx, sy, r, s) => { if (queue.length < 12) queue.push([sx, 1 - sy, r, s]); };
-let spark = 0, touched = false, touchAt = 0, hitAt = -99, tNow = 0, hold = 0;
-let state = reduce ? 'home' : 'wait', enterAt = 0, gildAt = null;
-const PIV = [.5026, .287], DEG = Math.PI / 180;
-const tipNow = [CFG.tip[0], CFG.tip[1]];
-const restAng = Math.atan2(CFG.tip[1] - PIV[1], (CFG.tip[0] - PIV[0]) * IMG_AR);
-const arm = { th: 0, v: 0 };
-function inP(ix, iy) { const r = U.uLogoRect.value, pad = .02; return ix > r.x + r.z * .02 - pad && ix < r.x + r.z * .95 && iy > r.y + r.w * .04 - pad && iy < r.y + r.w * .75; }
-function touch() {
-  if (state !== 'wait') return; state = 'touched'; gildAt = tNow; touched = true; impact(.6);
-}
-const tipDrop = (s) => { const m = U.uMap.value; drop((tipNow[0] - m.x) / m.z, (tipNow[1] - m.y) / m.w, .03, s); };
-function impact(s = .45) { if (tNow - hitAt < .35) return; hitAt = tNow; spark = 1; tipDrop(s); setTimeout(() => tipDrop(s * .6), 80); setTimeout(() => tipDrop(s * .35), 200); }
-const nearTip = (ix, iy, r) => Math.hypot((ix - tipNow[0]) * IMG_AR, iy - tipNow[1]) < r;
-let wasNear = false;
-addEventListener('pointermove', e => {
-  const [ix, iy] = toImg(e.clientX, e.clientY); ptr.tx = ix; ptr.ty = iy; ptr.has = true;
-  const nr = nearTip(ix, iy, .035); if (nr && !wasNear && touched && tNow - hitAt > 1.4) impact(.3); wasNear = nr;
-  cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; cur.style.opacity = (e.target.closest && e.target.closest('a')) ? 0 : .9;
-  const d = Math.hypot(e.clientX - ptr.lx, e.clientY - ptr.ly);
-  if (d > 10 && ptr.seen) drop(e.clientX / innerWidth, e.clientY / innerHeight, .014, Math.min(.022, .004 + d * .0003));
-  if (d > 3) { ptr.lx = e.clientX; ptr.ly = e.clientY; ptr.seen = true; }
-}, { passive: true });
-addEventListener('pointerdown', e => {
-  cur.classList.add('dn'); drop(e.clientX / innerWidth, e.clientY / innerHeight, .026, .12);
-  const [ix, iy] = toImg(e.clientX, e.clientY);
-  if (nearTip(ix, iy, .08)) impact(.45);
-}, { passive: true });
-addEventListener('pointerup', () => cur.classList.remove('dn'), { passive: true });
-document.addEventListener('pointerleave', () => { cur.style.opacity = 0; ptr.has = false; });
-
-function pass(material, target) { quad.material = material; renderer.setRenderTarget(target); renderer.render(scene, cam); }
-function simStep() {
-  for (let i = 0; i < 4; i++) { const d = queue.shift(); if (d) drops[i].set(d[0], d[1], d[2], d[3]); else drops[i].set(0, 0, 1, 0); }
-  simMat.uniforms.uPrev.value = rtA.texture; pass(simMat, rtB); const t = rtA; rtA = rtB; rtB = t;
-}
-function blur(src, dst, dx, dy) { blurMat.uniforms.uTex.value = src.texture; blurMat.uniforms.uDir.value.set(dx, dy); pass(blurMat, dst); }
-function draw(t) {
-  U.uTime.value = t; U.uSim.value = rtA.texture;
-  pass(mat, rtScene);
-  if (!reduce) renderer.render(dustScene, cam);
-  brightMat.uniforms.uTex.value = rtScene.texture; brightMat.uniforms.uTexel.value.set(1 / PW, 1 / PH); pass(brightMat, rtQa);
-  const qx = 1 / rtQa.width, qy = 1 / rtQa.height, ex = 1 / rtEa.width, ey = 1 / rtEa.height;
-  blur(rtQa, rtQb, qx, 0); blur(rtQb, rtQa, 0, qy);
-  blur(rtQa, rtEa, ex, 0); blur(rtEa, rtEb, 0, ey); blur(rtEb, rtEa, ex * 2, 0); blur(rtEa, rtEb, 0, ey * 2);
-  pass(postMat, null);
-}
-const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-let T0 = null, shown = false;
-const TOUCH_AT = num('tat', 1.1), GILD_FOR = num('gfor', 2.8);
-function frame(now) {
-  if (T0 === null) T0 = now;
-  const t = (now - T0) / 1000; tNow = t;
-  if (state === 'wait' && t > TOUCH_AT) touch();
-  if (state === 'touched' && t > gildAt + GILD_FOR * .45) { state = 'home'; document.body.classList.add('home', 'on'); }
-  hold += ((touched || state === 'home' ? 1 : 0) - hold) * .04; U.uHold.value = hold;
-  U.uTypeOn.value = state === 'home' ? Math.min(1, U.uTypeOn.value + .02) : 0;
-  U.uHit.value = Q.has('hit') ? num('hit', .2) : t - hitAt;
-  const k = gildAt === null ? (state === 'home' ? 1 : 0) : (t - gildAt) / GILD_FOR;
-  U.uGild.value = Q.has('gild') ? num('gild', 0) : k <= 0 ? 0 : k >= 1 ? 99 : ease(k) * gildMax;
-  spark *= .93; U.uSpark.value = spark;
-  ptr.x += (ptr.tx - ptr.x) * .07; ptr.y += (ptr.ty - ptr.y) * .07; ptr.on += ((ptr.has ? 1 : 0) - ptr.on) * .05;
-  U.uPtr.value.set(ptr.x, ptr.y); U.uPtrOn.value = ptr.on;
-  const s = gildAt === null ? 1 : Math.min(1, Math.max(0, (t - gildAt - GILD_FOR * .3) / 2.6)), settle = Q.has('gild') ? 0 : Math.pow(1 - s, 3) * .85;
-  U.uEnv.value.set(settle + Math.sin(t * .23) * .05 - (ptr.x - .6) * 1.6 * ptr.on, (ptr.y - .3) * .5 * ptr.on + Math.sin(t * .17 + 1.) * .02);
-  simStep(); simStep(); draw(t);
-  if (!__m.f1) { __m.f1 = performance.now(); document.body.classList.add('ready'); }
-  requestAnimationFrame(frame);
-}
-await document.fonts.ready.catch(() => {});
-if (state === 'home') document.body.classList.add('home', 'on');
-if (reduce) { U.uEnv.value.set(.02, 0); U.uTypeOn.value = 1; draw(0); }
-else requestAnimationFrame(frame);
-window.__ready = true; window.__tload = performance.now();
-window.__dbg = { U, CFG, layout, draw, typeInfo: () => typeInfo };
+  // a breath of depth: the valley drifts a little against the pointer, the words a little with it
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches;
+  if (!still) {
+    setTimeout(() => root.classList.add('moving'), 3300);
+    addEventListener('pointermove', e => {
+      if (!root.classList.contains('moving')) return;
+      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      root.style.setProperty('--mx', (-x * 14).toFixed(1) + 'px');
+      root.style.setProperty('--my', (-y * 9).toFixed(1) + 'px');
+      root.style.setProperty('--cx', (x * 5).toFixed(1) + 'px');
+      root.style.setProperty('--cy', (y * 3).toFixed(1) + 'px');
+    }, {passive: true});
+  }
+})();
 </script>
 </body>
 </html>
