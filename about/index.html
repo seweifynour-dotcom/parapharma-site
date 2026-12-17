@@ -147,6 +147,11 @@ footer{margin-top:56px;border-top:1px solid var(--line)}
   .panel,.figures{margin:0 10px;padding-inline:4px}
   .cards{grid-template-columns:minmax(0,1fr)}
 }
+@media (max-width:560px){
+  .bar{height:auto;flex-direction:column-reverse;align-items:flex-start;gap:10px;padding:14px 0 10px}
+  nav a{white-space:nowrap}
+  .brand.el img{height:22px;width:auto}
+}
 @media (prefers-reduced-motion:reduce){.pill{transition:none}}
 </style>
 </head>
@@ -157,7 +162,7 @@ footer{margin-top:56px;border-top:1px solid var(--line)}
       <ul>
         <li><a href="/about/" aria-current="page">من نحن</a></li>
         <li><a href="/products/">منتجاتنا</a></li>
-        <li><a href="mailto:dr.khalid@parapharma.sa">تواصل معنا</a></li>
+        <li><a href="/contact/">تواصل معنا</a></li>
       </ul>
     </nav>
     <div class="lockup">

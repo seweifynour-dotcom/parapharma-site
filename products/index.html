@@ -80,6 +80,11 @@ nav a[aria-current="page"]{color:var(--wine);border-bottom-color:var(--wine)}
 /* the products reveal after the film: rise and fade in as each comes into view (visible without script) */
 .js .rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
+@media (max-width:560px){
+  .bar{height:auto;flex-direction:column-reverse;align-items:flex-start;gap:10px;padding:14px 0 10px}
+  nav a{white-space:nowrap}
+  .brand.el img{height:22px;width:auto}
+}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 .shelf h3{margin:4px 0 0;font-size:20px;font-weight:600;color:var(--ink);line-height:1.5}
 .shelf p{margin-top:6px;color:var(--text);font-size:17px;line-height:1.7}
@@ -108,7 +113,7 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
       <ul>
         <li><a href="/about/">من نحن</a></li>
         <li><a href="/products/" aria-current="page">منتجاتنا</a></li>
-        <li><a href="mailto:dr.khalid@parapharma.sa">تواصل معنا</a></li>
+        <li><a href="/contact/">تواصل معنا</a></li>
       </ul>
     </nav>
     <div class="lockup">

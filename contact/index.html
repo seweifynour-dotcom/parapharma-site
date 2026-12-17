@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="تواصل مع بارا فارما: الشراكات والتوزيع، الطلبات والعمليات، ومنتجات إلوريا. مقرّنا في الرياض.">
+<meta property="og:title" content="تواصل معنا | بارا فارما">
+<meta property="og:description" content="بابنا مفتوح. نوصلك بالشخص المناسب مباشرة.">
+<meta property="og:image" content="https://www.parapharma.sa/img/share.jpg">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<title>تواصل معنا | بارا فارما</title>
+<style>
+/* contact page after the big groups' pattern (L'Oréal, Estée Lauder Companies): title, routes by topic, one form, the office, company details */
+@font-face{font-family:"Alexandria";src:url(../a/Alexandria.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --paper:#FFFFFF;
+  --panel:#F4F2F3;
+  --line:#E4DEE1;
+  --ink:#1C040D;
+  --text:#4A3A40;
+  --mute:#7C6A71;
+  --wine:#651D32;
+  --wine-deep:#43091E;
+  --blush:#F3E4E9;
+  --gold:#B98A35;
+  --ar:"Alexandria",system-ui,sans-serif;
+  --wrap:1180px;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);overflow-x:clip}
+body{font-family:var(--ar);color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:17px;line-height:1.85}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--wine);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* header: the same white bar as the other pages */
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:78px;width:min(1360px,100% - 48px);margin-inline:auto}
+.lockup{display:flex;align-items:center;gap:14px;direction:ltr}
+.brand{display:block;line-height:0}
+.brand.pp img{height:38px;width:auto}
+.lockup .sep{width:1px;height:26px;background:var(--gold)}
+.brand.el img{height:30px;width:auto}
+nav ul{list-style:none;display:flex;gap:40px;padding:0}
+nav a{text-decoration:none;color:var(--ink);font-size:17px;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--wine)}
+nav a[aria-current="page"]{color:var(--wine);border-bottom-color:var(--wine)}
+
+.crumb{padding:28px 0 0;font-size:16px;color:var(--mute)}
+.crumb a{text-decoration:none}
+.crumb a:hover{color:var(--wine)}
+.crumb b{color:var(--ink);font-weight:600}
+
+/* title */
+.intro{padding:40px 0 56px}
+.intro h1{font-weight:300;font-size:clamp(44px,4.6vw,80px);line-height:1.15}
+.intro p{margin-top:14px;font-size:20px;max-width:640px}
+
+/* routes: who to reach for what */
+.routes{background:var(--panel);border-radius:var(--r);margin:0 20px;padding:64px 0}
+.routes h2,.write h2,.visit h2{font-weight:600;font-size:clamp(28px,2.2vw,40px)}
+.routes .sub{margin-top:8px;color:var(--mute)}
+.route-list{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.route{background:var(--paper);border-radius:var(--r);padding:32px 30px 30px;display:flex;flex-direction:column}
+.route h3{font-weight:600;font-size:24px}
+.route .for{margin-top:8px;font-size:16px;line-height:1.75;color:var(--mute)}
+.route .who{margin-top:24px;color:var(--ink);font-weight:600}
+.route .who span{display:block;font-weight:400;font-size:16px;color:var(--mute)}
+.route .ways{list-style:none;padding:0;margin-top:auto;padding-top:22px;display:grid;gap:4px}
+.route .ways a{text-decoration:none;color:var(--wine);border-bottom:1px solid transparent}
+.route .ways a:hover{border-bottom-color:var(--wine)}
+.route .ways a.pill{color:#fff;border-bottom:0}
+.pill{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;font-size:17px;padding:10px 26px;border-radius:999px;border:0;font-family:inherit;cursor:pointer;transition:background-color .2s ease}
+.pill:hover{background:var(--wine-deep)}
+.route .pill{align-self:flex-start}
+
+/* the form */
+.write{padding:80px 0 72px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:start}
+.write .aside p{margin-top:12px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
+.f{display:grid;gap:6px}
+.f.wide{grid-column:1 / -1}
+label{color:var(--ink);font-size:16px;font-weight:500}
+label .opt{color:var(--mute);font-weight:400}
+input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--paper);border:1px solid #CFC5CA;border-radius:10px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--wine)}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input[type=tel],input[type=email]{direction:ltr;text-align:right}
+.send{grid-column:1 / -1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.send p{font-size:16px;color:var(--mute)}
+.err{color:#A0122E;font-size:16px;min-height:0}
+
+/* the office */
+.visit{background:var(--panel);border-radius:var(--r);margin:0 20px;padding:56px 0}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.visit address{font-style:normal;margin-top:12px;font-size:19px;color:var(--ink)}
+.visit .map{margin-top:18px;display:inline-block;color:var(--wine);text-decoration:none;border-bottom:1px solid var(--wine)}
+.facts{list-style:none;padding:0;display:grid;gap:14px}
+.facts li{background:var(--paper);border-radius:12px;padding:16px 20px}
+.facts span{display:block;font-size:16px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600}
+
+footer{margin-top:64px;border-top:1px solid var(--line)}
+.legal{padding:22px 0 30px;font-size:16px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 32px}
+
+@media (max-width:1000px){
+  .route-list{grid-template-columns:minmax(0,1fr)}
+  .write{grid-template-columns:minmax(0,1fr);gap:28px}
+  .visit .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .bar{height:64px}
+  nav ul{gap:18px}
+  nav a{font-size:16px}
+  .brand.pp img{height:28px}.brand.el img{height:22px}
+  .routes,.visit{margin:0 10px}
+  form{grid-template-columns:minmax(0,1fr)}
+  .route{padding:26px 22px}
+}
+@media (max-width:560px){
+  .bar{height:auto;flex-direction:column-reverse;align-items:flex-start;gap:10px;padding:14px 0 10px}
+  nav a{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.pill{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <nav aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="/about/">من نحن</a></li>
+        <li><a href="/products/">منتجاتنا</a></li>
+        <li><a href="/contact/" aria-current="page">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <div class="lockup">
+      <a class="brand pp" href="/" lang="en"><img src="../img/parapharma-en.svg" alt="Para Pharma, الصفحة الرئيسية"></a>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="brand el" href="https://salla.sa/eloriacare" target="_blank" rel="noopener" lang="en"><img src="../img/eloria-header-colour.png" alt="eloria"></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap crumb"><a href="/">الرئيسية</a> / <b>تواصل معنا</b></div>
+
+  <section class="wrap intro">
+    <h1>تواصل معنا</h1>
+    <p>بابنا مفتوح. اختر ما تحتاجه، ونوصلك بالشخص المناسب مباشرة.</p>
+  </section>
+
+  <section class="routes" aria-labelledby="routes-h">
+    <div class="wrap">
+      <h2 id="routes-h">كيف نساعدك؟</h2>
+      <p class="sub">لكل موضوع شخص يتابعه بنفسه.</p>
+      <ul class="route-list">
+        <li class="route">
+          <h3>الشراكات والتوزيع</h3>
+          <p class="for">للصيدليات والسلاسل والموزّعين والمتاجر التي تريد أن تحمل إلوريا على رفوفها.</p>
+          <p class="who">د. خالد الشمري<span>الرئيس التنفيذي</span></p>
+          <ul class="ways">
+            <li><a href="mailto:dr.khalid@parapharma.sa?subject=%D8%B4%D8%B1%D8%A7%D9%83%D8%A9%20%D9%85%D8%B9%20%D8%A8%D8%A7%D8%B1%D8%A7%20%D9%81%D8%A7%D8%B1%D9%85%D8%A7"><span class="ltr">dr.khalid@parapharma.sa</span></a></li>
+            <li><a href="tel:+966505245945"><span class="ltr">+966 50 524 5945</span></a></li>
+          </ul>
+        </li>
+        <li class="route">
+          <h3>الطلبات والعمليات</h3>
+          <p class="for">للطلبات القائمة والتوريد والشحن والاعتمادات.</p>
+          <p class="who">د. هاني م. فؤاد<span>الرئيس التنفيذي للعمليات</span></p>
+          <ul class="ways">
+            <li><a href="mailto:hany@parapharma.sa"><span class="ltr">hany@parapharma.sa</span></a></li>
+            <li><a href="tel:+966562507998"><span class="ltr">+966 56 250 7998</span></a></li>
+          </ul>
+        </li>
+        <li class="route">
+          <h3>منتجات إلوريا</h3>
+          <p class="for">للشراء أو للسؤال عن منتج. كل منتجات إلوريا في متجرها الرسمي على سلة.</p>
+          <p class="who">متجر إلوريا<span>salla.sa/eloriacare</span></p>
+          <ul class="ways"><li><a class="pill" href="https://salla.sa/eloriacare" target="_blank" rel="noopener">زيارة المتجر</a></li></ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap write" aria-labelledby="write-h">
+    <div class="aside">
+      <h2 id="write-h">أرسل لنا رسالة</h2>
+      <p>اكتب لنا ما تحتاجه، وتصل رسالتك إلى الشخص المسؤول عن موضوعها.</p>
+    </div>
+    <form id="msg" novalidate>
+      <div class="f wide">
+        <label for="topic">الموضوع</label>
+        <select id="topic" name="topic" required>
+          <option value="khalid|شراكة وتوزيع">شراكة وتوزيع</option>
+          <option value="hany|طلب أو توريد">طلب أو توريد</option>
+          <option value="khalid|سؤال عن منتج">سؤال عن منتج</option>
+          <option value="khalid|موضوع آخر">موضوع آخر</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="name">الاسم</label>
+        <input id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="f">
+        <label for="org">الجهة <span class="opt">(اختياري)</span></label>
+        <input id="org" name="org" autocomplete="organization">
+      </div>
+      <div class="f">
+        <label for="phone">الجوال</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="05X XXX XXXX">
+      </div>
+      <div class="f">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+      </div>
+      <div class="f wide">
+        <label for="body">الرسالة</label>
+        <textarea id="body" name="body" required></textarea>
+      </div>
+      <div class="send">
+        <button class="pill" type="submit">إرسال</button>
+        <p>يفتح بريدك الإلكتروني ورسالتك جاهزة للإرسال.</p>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div>
+        <h2 id="visit-h">مقرّنا</h2>
+        <address>طريق الأمير سلطان بن عبدالعزيز<br>حي السليمانية، الرياض 12232<br>المملكة العربية السعودية</address>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%B7%D8%B1%D9%8A%D9%82%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%B3%D9%84%D8%B7%D8%A7%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2%D8%8C%20%D8%A7%D9%84%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86%D9%8A%D8%A9%D8%8C%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%2012232" target="_blank" rel="noopener">افتح الموقع في خرائط Google</a>
+      </div>
+      <ul class="facts">
+        <li><span>الشركة</span><b>بارا فارما</b></li>
+        <li><span>السجل التجاري</span><b class="ltr">7054747923</b></li>
+        <li><span>الرقم الضريبي</span><b class="ltr">314891384500003</b></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap legal"><span>بارا فارما</span><span>السجل التجاري 7054747923</span><span>الرقم الضريبي 314891384500003</span></div>
+</footer>
+
+<script>
+// the form writes the email for the visitor and opens it, addressed to the person who handles the topic
+(() => {
+  const TO = {khalid: 'dr.khalid@parapharma.sa', hany: 'hany@parapharma.sa'};
+  const f = document.getElementById('msg'), err = document.getElementById('err');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = n => f.elements[n].value.trim();
+    if (!v('name') || !v('body')) { err.textContent = 'اكتب اسمك ورسالتك، من فضلك.'; return; }
+    if (!v('phone') && !v('email')) { err.textContent = 'اترك لنا جوالك أو بريدك لنرد عليك.'; return; }
+    err.textContent = '';
+    const [who, topic] = v('topic').split('|');
+    const lines = [v('body'), '', '—', 'الاسم: ' + v('name')];
+    if (v('org')) lines.push('الجهة: ' + v('org'));
+    if (v('phone')) lines.push('الجوال: ' + v('phone'));
+    if (v('email')) lines.push('البريد: ' + v('email'));
+    location.href = 'mailto:' + TO[who] + '?subject=' + encodeURIComponent(topic + ' | من موقع بارا فارما') + '&body=' + encodeURIComponent(lines.join('\n'));
+  });
+})();
+</script>
+</body>
+</html>
