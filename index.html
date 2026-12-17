@@ -29,11 +29,12 @@ body{font-family:var(--ar);color:var(--wine);-webkit-font-smoothing:antialiased}
 
 /* the picture: she on the summit at first light, the P spring below, open sky for the words */
 #scene{position:fixed;inset:0;overflow:hidden}
-#scene picture,#scene img{position:absolute;inset:0;width:100%;height:100%;display:block}
-#scene img{object-fit:cover;object-position:50% 40%;transform-origin:62% 70%;
+#scene picture,#scene img,#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene img{object-fit:cover;object-position:50% 40%}
+#scene img,#scene canvas{transform-origin:62% 70%;
   opacity:0;transform:scale(1.07);transition:opacity 1.6s ease,transform 3.2s cubic-bezier(.16,.8,.2,1)}
-.on #scene img{opacity:1;transform:scale(1.02) translate3d(var(--mx,0px),var(--my,0px),0)}
-.moving #scene img{transition:opacity 1.6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.on #scene img,.on #scene canvas{opacity:1;transform:scale(1.02) translate3d(var(--mx,0px),var(--my,0px),0)}
+.moving #scene img,.moving #scene canvas{transition:opacity 1.6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:max(22px,2.3vw) var(--pad) 0}
 .lockup{--e:clamp(26px,1.78vw,40px);display:flex;align-items:center;gap:calc(var(--e)*.62);direction:ltr}
@@ -154,5 +155,6 @@ header{opacity:0;transition:opacity 1.2s ease .5s}
   }
 })();
 </script>
+<script src="sunlight.js"></script>
 </body>
 </html>
