@@ -16,7 +16,7 @@
 html,body{margin:0;width:100%;height:100%;background:#1a030c;font:500 16px Plex,Arial,sans-serif;color:#fff9ee;overflow:hidden}
 #stage,#hero-ui,#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:pinch-zoom}
 #stage{overflow:hidden;isolation:isolate;background:#1f0410;--u:1vh;--pad:4.1vw;--gold:#ebc46e}
-#scene{display:block;pointer-events:none}
+#scene{display:block;pointer-events:none;transform-origin:50% 70%}
 #hero-ui{user-select:none;-webkit-user-select:none}
 a,button{font:inherit;text-decoration:none;color:inherit;cursor:pointer;outline-offset:5px;-webkit-tap-highlight-color:transparent}
 button{background:none;padding:0;border:0}
@@ -37,7 +37,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 /* the dots of the words are drops of whatever is above the pool */
 .pp-title{--a:#ffeba6;--b:#f8b437;--c:#dc7f1e;--d:#b35a12}
 .sa{stop-color:var(--a)}.sb{stop-color:var(--b)}.sc{stop-color:var(--c)}.sd{stop-color:var(--d)}
-.sa,.sb,.sc,.sd{transition:stop-color .6s .35s}
+.sa,.sb,.sc,.sd{transition:stop-color .25s .78s}
 [data-product="1"] .pp-title{--a:#f6f7b0;--b:#cbd04e;--c:#8f9a26;--d:#5f6d17}
 [data-product="3"] .pp-title{--a:#fffdf8;--b:#fbeee6;--c:#eccfc6;--d:#d0a3a0}
 [data-product="4"] .pp-title{--a:#fff0c4;--b:#fbd078;--c:#eda93f;--d:#c97c22}
@@ -47,8 +47,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 #pp-discover svg{height:.52em;width:1.05em;transition:transform .4s}
 #pp-product{position:absolute;left:4.2%;bottom:calc(var(--u) * 5.2 + env(safe-area-inset-bottom));display:flex;direction:ltr;align-items:flex-end;gap:1.7vw;font-size:clamp(14px,min(1.36vw,2.6vh),30px);line-height:1.5}
 .pp-shelf{position:relative;display:grid;grid-template:100%/auto;height:min(25vh,19vw);height:min(calc(var(--u) * 25),19vw)}
-.pp-family{grid-area:1/1;display:flex;align-items:flex-end;gap:.75vw;height:100%;visibility:hidden;position:absolute;left:0;bottom:0;opacity:0;transform:translateY(6%);transition:opacity .34s,transform .55s cubic-bezier(.2,.8,.3,1),visibility 0s .34s}
-[data-chapter="0"] .pp-family:nth-child(1),[data-chapter="1"] .pp-family:nth-child(2),[data-chapter="2"] .pp-family:nth-child(3){visibility:visible;position:relative;opacity:1;transform:none;transition-delay:.1s,.1s,0s}
+.pp-family{grid-area:1/1;display:flex;align-items:flex-end;gap:.75vw;height:100%;visibility:hidden;position:absolute;left:0;bottom:0;opacity:0;transform:translateY(5%);transition:opacity .24s,transform .4s cubic-bezier(.4,0,.8,.4),visibility 0s .24s}
+[data-chapter="0"] .pp-family:nth-child(1),[data-chapter="1"] .pp-family:nth-child(2),[data-chapter="2"] .pp-family:nth-child(3){visibility:visible;position:relative;opacity:1;transform:none;transition:none}
 .pp-family button{height:100%;display:flex;align-items:flex-end;position:relative}
 #hero-ui .pp-family img{height:calc(var(--h) * 100%);width:auto;filter:brightness(.72) saturate(.9);transition:filter .4s,transform .4s;transform-origin:50% 100%}
 #hero-ui .pp-family [aria-pressed="true"] img{filter:none}
@@ -103,6 +103,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 #pp-product,.pp-shelf{pointer-events:none}
 .pp-family button,.pp-caption{pointer-events:auto}
 #pp-discover{z-index:2}
+/* the headline: written from right to left once, its dots hang like drops */
+.pp-dot{transform-box:fill-box;transform-origin:50% 0}
+.pp-writing{-webkit-mask:linear-gradient(to left,#000 46%,#0000 54%) 100% 0/220% 100% no-repeat;mask:linear-gradient(to left,#000 46%,#0000 54%) 100% 0/220% 100% no-repeat}
+[data-intro="wait"] :is(.pp-header>*,#pp-navigation>*,.pp-title svg,#pp-discover,#pp-product,#pp-chapters){opacity:0}
 </style>
 <!--
 The MIT License
@@ -259,7 +263,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="pp-family" role="group" aria-label="العناية بالشعر">
       <button type="button" data-item="0" title="زيت اللوز الحلو" aria-label="زيت اللوز الحلو" style="--h:1.000"><img src="assets/pack-almond.webp" alt="" width="242" height="760"></button>
       <button type="button" data-item="1" title="زيت الروزماري" aria-label="زيت الروزماري" style="--h:1.000"><img src="assets/pack-rosemary.webp" alt="" width="242" height="760"></button>
-      <button type="button" data-item="2" title="زيت الأرغان" aria-label="زيت الأرغان" style="--h:1.000"><img src="assets/pack-argan.webp" alt="" width="242" height="760"></button>
+      <button type="button" data-item="2" title="زيت الأرجان" aria-label="زيت الأرجان" style="--h:1.000"><img src="assets/pack-argan.webp" alt="" width="242" height="760"></button>
     </div>
     <div class="pp-family" role="group" aria-label="العناية بالوجه والجسم">
       <button type="button" data-item="3" title="كريم الترطيب والتجديد" aria-label="كريم الترطيب والتجديد" style="--h:0.606"><img src="assets/pack-cream.webp" alt="" width="333" height="760"></button>
@@ -296,8 +300,74 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const packs = [...ui.querySelectorAll('[data-item]')];
 
   // Nine products in three families. The family is the step, the product is the choice inside it.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const words = [...ui.querySelectorAll('.pp-title svg')];
+  const dots = words.flatMap(w => [...w.querySelectorAll(':scope > g:last-of-type > g')]);
+  const families = [...ui.querySelectorAll('.pp-family')];
+  dots.forEach(d => d.classList.add('pp-dot'));
+  const soft = 'cubic-bezier(.16,.8,.2,1)';
+  const move = (el, frames, o) => el && !still.matches && el.animate ? el.animate(frames, {easing: soft, fill: 'backwards', ...o}) : null;
+
+  // A dot is a drop: it swells from the letter, overshoots and hangs.
+  const bead = (d, delay, rate = 1) => move(d, [
+    {transform: 'scale(0)', easing: 'cubic-bezier(.3,0,.2,1)'},
+    {transform: 'scale(.92,1.28)', offset: .42, easing: 'ease-in-out'},
+    {transform: 'scale(1.09,.90)', offset: .62, easing: 'ease-in-out'},
+    {transform: 'scale(.97,1.05)', offset: .82, easing: 'ease-in-out'},
+    {transform: 'none'}], {duration: 1050 / rate, delay: delay / rate, easing: 'linear'});
+
+  // The opening: the words are written from right to left, then their drops form.
+  window.openUI = (rate = 1) => {
+    if (ui.dataset.intro !== 'wait') return;
+    delete ui.dataset.intro;
+    if (still.matches) return;
+    const at = (ms) => ms / rate;
+    move(document.getElementById('scene'), [{opacity: 0, transform: 'scale(1.07)'}, {opacity: 1, offset: .4}, {opacity: 1, transform: 'none'}], {duration: at(2400)});
+    words.forEach((w, n) => {
+      w.classList.add('pp-writing');
+      const a = move(w, [{maskPosition: '0% 0', transform: 'translateY(14px)'}, {maskPosition: '100% 0', transform: 'none'}], {duration: at(1500), delay: at(420 + n * 430), easing: 'cubic-bezier(.45,.05,.25,1)'});
+      a ? a.finished.finally(() => w.classList.remove('pp-writing')) : w.classList.remove('pp-writing');
+    });
+    dots.forEach((d, n) => bead(d, 1500 + n * 260, rate));
+    const rise = (els, start, step, y) => els.forEach((el, n) => move(el, [{opacity: 0, translate: `0 ${y}px`}, {opacity: 1, translate: '0 0'}], {duration: at(900), delay: at(start + n * step)}));
+    rise([ui.querySelector('.pp-logo'), ...nav.children, ui.querySelector('.pp-store'), menu], 700, 70, -12);
+    rise(packs.slice(0, 3), 1050, 110, 34);
+    rise([ui.querySelector('.pp-caption'), document.getElementById('pp-discover'), ...tabs], 1350, 80, 14);
+  };
+  if (!still.matches) { ui.dataset.intro = 'wait'; setTimeout(() => window.openUI(2), 6000); }
+
+  // The splash reaches the words: they ride the wave and their drops are replaced.
+  window.splashUI = () => {
+    move(document.getElementById('scene'), [{transform: 'none', easing: 'cubic-bezier(.2,.7,.3,1)'}, {transform: 'scale(1.014)', offset: .26, easing: 'cubic-bezier(.4,0,.3,1)'}, {transform: 'none'}], {duration: 1500, easing: 'linear'});
+    words.forEach((w, n) => move(w, [
+      {transform: 'none', easing: 'ease-out'},
+      {transform: `translateY(-7px) rotate(${n ? .45 : -.45}deg)`, offset: .2, easing: 'ease-in-out'},
+      {transform: `translateY(4.5px) rotate(${n ? -.25 : .25}deg)`, offset: .45, easing: 'ease-in-out'},
+      {transform: 'translateY(-2px)', offset: .7, easing: 'ease-in-out'},
+      {transform: 'none'}], {duration: 1450, delay: 130, easing: 'linear'}));
+    dots.forEach((d, n) => {
+      move(d, [
+        {transform: 'none', opacity: 1, easing: 'ease-in'},
+        {transform: 'scale(.84,1.3)', opacity: 1, offset: .16, easing: 'cubic-bezier(.5,0,.9,.6)'},
+        {transform: 'translateY(96px) scale(.62,.95)', opacity: 0, offset: .46, easing: 'linear'},
+        {transform: 'scale(0)', opacity: 0, offset: .47, easing: 'linear'},
+        {transform: 'scale(0)', opacity: 1, offset: .5, easing: 'cubic-bezier(.3,0,.2,1)'},
+        {transform: 'scale(.93,1.24)', opacity: 1, offset: .72, easing: 'ease-in-out'},
+        {transform: 'scale(1.07,.92)', opacity: 1, offset: .86, easing: 'ease-in-out'},
+        {transform: 'none', opacity: 1}], {duration: 1500, delay: 60 + n * 110, easing: 'linear'});
+    });
+  };
+
+  let shown = -1;
   window.setItemUI = (i) => {
-    const family = Math.floor(i / 3);
+    if (i === shown) return;
+    const family = Math.floor(i / 3), turned = shown >= 0 && Math.floor(shown / 3) !== family;
+    if (shown >= 0) {
+      move(label, [{opacity: 0, transform: 'translateY(.55em)'}, {opacity: 1, transform: 'none'}], {duration: 620, delay: 90});
+      if (turned) [...families[family].children].forEach((b, n) => move(b, [{opacity: 0, transform: 'translateY(22%)'}, {opacity: 1, transform: 'none'}], {duration: 760, delay: 170 + n * 85}));
+      else move(packs[i].firstElementChild, [{transform: 'none', easing: 'ease-out'}, {transform: 'translateY(-5%)', offset: .35, easing: 'ease-in-out'}, {transform: 'none'}], {duration: 620, easing: 'linear'});
+    }
+    shown = i;
     ui.dataset.chapter = String(family);
     ui.dataset.product = String(i);
     label.textContent = packs[i].getAttribute('aria-label');
@@ -351,6 +421,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (ui.dataset.menu === 'open' && !menu.getClientRects().length) showMenu(false);
   });
 })();
-</script><script src="scene.js?v=1219"></script>
+</script><script src="scene.js?v=1219b"></script>
 </body>
 </html>
