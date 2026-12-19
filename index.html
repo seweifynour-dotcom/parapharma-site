@@ -11,11 +11,13 @@
 <meta property="og:image" content="https://www.parapharma.sa/img/share-home.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/almond.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/pool.webp" type="image/webp" fetchpriority="high">
 <style>@font-face{font-family:Plex;src:url("assets/plex-medium.woff2") format("woff2");font-weight:500;font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#1a030c;font:500 16px Plex,Arial,sans-serif;color:#fff9ee;overflow:hidden}
 #stage,#hero-ui,#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:pinch-zoom}
-#stage{overflow:hidden;isolation:isolate;background:#1f0410;--u:1vh;--pad:4.1vw;--gold:#ebc46e}
+#stage{overflow:hidden;isolation:isolate;background:radial-gradient(75% 42% at 50% 64%,#6d2340,#6d234000),#1f0410;--u:1vh;--pad:4.1vw;--gold:#ebc46e}
 #scene{display:block;pointer-events:none;transform-origin:50% 70%}
 #hero-ui{user-select:none;-webkit-user-select:none}
 a,button{font:inherit;text-decoration:none;color:inherit;cursor:pointer;outline-offset:5px;-webkit-tap-highlight-color:transparent}
@@ -266,14 +268,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <button type="button" data-item="2" title="زيت الأرجان" aria-label="زيت الأرجان" style="--h:1.000"><img src="assets/pack-argan.webp" alt="" width="242" height="760"></button>
     </div>
     <div class="pp-family" role="group" aria-label="العناية بالوجه والجسم">
-      <button type="button" data-item="3" title="كريم الترطيب والتجديد" aria-label="كريم الترطيب والتجديد" style="--h:0.606"><img src="assets/pack-cream.webp" alt="" width="333" height="760"></button>
-      <button type="button" data-item="4" title="كريم الكركم للترطيب" aria-label="كريم الكركم للترطيب" style="--h:1.000"><img src="assets/pack-turmeric.webp" alt="" width="248" height="760"></button>
-      <button type="button" data-item="5" title="جل لتفتيح محيط العين" aria-label="جل لتفتيح محيط العين" style="--h:0.551"><img src="assets/pack-eyegel.webp" alt="" width="224" height="760"></button>
+      <button type="button" data-item="3" title="كريم الترطيب والتجديد" aria-label="كريم الترطيب والتجديد" style="--h:0.606"><img fetchpriority="low" src="assets/pack-cream.webp" alt="" width="333" height="760"></button>
+      <button type="button" data-item="4" title="كريم الكركم للترطيب" aria-label="كريم الكركم للترطيب" style="--h:1.000"><img fetchpriority="low" src="assets/pack-turmeric.webp" alt="" width="248" height="760"></button>
+      <button type="button" data-item="5" title="جل لتفتيح محيط العين" aria-label="جل لتفتيح محيط العين" style="--h:0.551"><img fetchpriority="low" src="assets/pack-eyegel.webp" alt="" width="224" height="760"></button>
     </div>
     <div class="pp-family" role="group" aria-label="أجهزة التشذيب">
-      <button type="button" data-item="6" title="جهاز التشذيب النسائي للجسم" aria-label="جهاز التشذيب النسائي للجسم" style="--h:1.000"><img src="assets/pack-lady.webp" alt="" width="277" height="760"></button>
-      <button type="button" data-item="7" title="جهاز تشذيب المناطق الحساسة" aria-label="جهاز تشذيب المناطق الحساسة" style="--h:0.938"><img src="assets/pack-sensitive.webp" alt="" width="230" height="760"></button>
-      <button type="button" data-item="8" title="ماكينة إزالة شعر الأنف والأذن" aria-label="ماكينة إزالة شعر الأنف والأذن" style="--h:0.537"><img src="assets/pack-noseear.webp" alt="" width="294" height="760"></button>
+      <button type="button" data-item="6" title="جهاز التشذيب النسائي للجسم" aria-label="جهاز التشذيب النسائي للجسم" style="--h:1.000"><img fetchpriority="low" src="assets/pack-lady.webp" alt="" width="277" height="760"></button>
+      <button type="button" data-item="7" title="جهاز تشذيب المناطق الحساسة" aria-label="جهاز تشذيب المناطق الحساسة" style="--h:0.938"><img fetchpriority="low" src="assets/pack-sensitive.webp" alt="" width="230" height="760"></button>
+      <button type="button" data-item="8" title="ماكينة إزالة شعر الأنف والأذن" aria-label="ماكينة إزالة شعر الأنف والأذن" style="--h:0.537"><img fetchpriority="low" src="assets/pack-noseear.webp" alt="" width="294" height="760"></button>
     </div>
     </div>
     <a class="pp-caption" dir="rtl" href="https://salla.sa/eloriacare" target="_blank" rel="noopener">
@@ -322,7 +324,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     delete ui.dataset.intro;
     if (still.matches) return;
     const at = (ms) => ms / rate;
-    move(document.getElementById('scene'), [{opacity: 0, transform: 'scale(1.07)'}, {opacity: 1, offset: .4}, {opacity: 1, transform: 'none'}], {duration: at(2400)});
     words.forEach((w, n) => {
       w.classList.add('pp-writing');
       const a = move(w, [{maskPosition: '0% 0', transform: 'translateY(14px)'}, {maskPosition: '100% 0', transform: 'none'}], {duration: at(1500), delay: at(420 + n * 430), easing: 'cubic-bezier(.45,.05,.25,1)'});
@@ -334,7 +335,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     rise(packs.slice(0, 3), 1050, 110, 34);
     rise([ui.querySelector('.pp-caption'), document.getElementById('pp-discover'), ...tabs], 1350, 80, 14);
   };
-  if (!still.matches) { ui.dataset.intro = 'wait'; setTimeout(() => window.openUI(2), 6000); }
+  window.openScene = (rate = 1) => move(document.getElementById('scene'), [{opacity: 0, transform: 'scale(1.07)'}, {opacity: 1, offset: .4}, {opacity: 1, transform: 'none'}], {duration: 2400 / rate});
+  // The full opening once a visit, a quick one when coming back from another page.
+  window.introPace = 1;
+  try { if (sessionStorage.ppOpened) window.introPace = 1.9; sessionStorage.ppOpened = 1; } catch {}
+  ui.dataset.intro = 'wait';
 
   // The splash reaches the words: they ride the wave and their drops are replaced.
   window.splashUI = () => {
@@ -378,6 +383,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
   };
   window.setItemUI(0);
+  // The words never wait for the pictures.
+  window.openUI(window.introPace);
+
+  // A tap made before the scene has arrived is kept for it.
+  window.goToItem = (i) => { window.wanted = i; window.setItemUI(i); };
+  window.goToChapter = (f) => window.goToItem(f * 3);
 
   track.addEventListener('click', event => {
     const t = event.target.closest('button');
@@ -421,6 +432,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (ui.dataset.menu === 'open' && !menu.getClientRects().length) showMenu(false);
   });
 })();
-</script><script src="scene.js?v=1219b"></script>
+</script><script src="scene.js?v=1219c"></script>
 </body>
 </html>
