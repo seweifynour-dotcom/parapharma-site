@@ -140,31 +140,73 @@ footer{margin-top:56px;border-top:1px solid var(--line)}
   .foot{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
-  .bar{height:64px}
-  nav ul{gap:18px}
-  nav a{font-size:16px}
-  .brand.pp img{height:28px}.brand.el img{height:22px}
   .panel,.figures{margin:0 10px;padding-inline:4px}
   .cards{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:560px){
-  .bar{height:auto;flex-direction:column-reverse;align-items:flex-start;gap:10px;padding:14px 0 10px}
-  nav a{white-space:nowrap}
-  .brand.el img{height:22px;width:auto}
-}
 @media (prefers-reduced-motion:reduce){.pill{transition:none}}
+
+/* phone header: one row, the logos on the right and the menu button on the left, as on the home page */
+.menu{display:none}
+@media (max-width:700px){
+  .bar{height:64px;flex-direction:row-reverse;width:calc(100% - 40px)}
+  .brand.pp img{height:clamp(22px,7.2vw,28px)}
+  .brand.el img{height:clamp(17px,5.6vw,22px)}
+  .lockup{gap:12px}
+  .js .menu{display:grid;place-items:center;width:48px;height:48px;margin-inline-end:-11px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+  .menu:focus-visible{outline:2px solid var(--wine);outline-offset:-4px;border-radius:8px}
+  .menu path{transition:transform .25s ease;transform-origin:13px 9px}
+  .menu[aria-expanded="true"] path:first-child{transform:translateY(0) rotate(45deg)}
+  .menu[aria-expanded="true"] path:last-child{transform:translateY(-8px) rotate(-45deg);transform-origin:13px 17px}
+  .js header nav{position:absolute;inset:64px 0 auto 0;background:var(--paper);border-block:1px solid var(--line);padding:8px 20px 16px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
+  .js header.open nav{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease}
+  .js header nav ul{display:grid;gap:0}
+  .js header nav a{display:block;font-size:20px;padding:14px 0;border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.menu path,.js header nav{transition:none!important}}
+
+/* the signature sits on the left of the letter */
+.leader .sign{width:fit-content;margin-inline-start:auto;text-align:left}
+p{text-wrap:pretty}
+.card::after{background:linear-gradient(to top,var(--shade-deep) 0%,rgba(12,0,5,.74) 30%,transparent 68%)}
+@media (max-width:700px){
+  .hero{min-height:480px}
+  .hero::after{background:linear-gradient(to top,rgba(12,0,5,.78) 0%,rgba(12,0,5,.5) 34%,transparent 66%)}
+  .hero .wrap{bottom:32px}
+  .hero h1{font-size:clamp(38px,11.4vw,48px);line-height:1.35}
+  .wrap{width:calc(100% - 40px)}
+  .panel{padding:44px 0 48px}
+  .panel h2{font-size:clamp(21px,6.6vw,28px);line-height:1.5}
+  .media{margin-top:28px}
+  .values{padding:56px 0}
+  .card{aspect-ratio:4/5}
+  .figures{padding:8px 0}
+  .figures ul{grid-template-columns:minmax(0,1fr);gap:0}
+  .figures li{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;column-gap:12px;text-align:start;border:0;padding:20px 0}
+  .figures li+li{border-top:1px solid var(--line)}
+  .figures .n{grid-row:1/3;font-size:60px;text-align:center}
+  .figures .l{margin-top:0;align-self:end}
+  .figures .s{align-self:start;text-wrap:pretty}
+  .word{padding:56px 0 24px}
+  .leader.solo{padding:36px 24px 32px}
+  .leader h2{font-size:clamp(25px,7.6vw,32px);line-height:1.5}
+  .foot{gap:36px}
+}
+/* a phone held sideways: the title stays on the first screen */
+@media (max-height:500px){.hero{min-height:0;height:calc(100svh - 78px)}.hero .wrap{bottom:24px}.hero h1{font-size:40px}.pill{margin-top:12px}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header>
   <div class="bar">
-    <nav aria-label="القائمة الرئيسية">
+    <nav id="site-nav" aria-label="القائمة الرئيسية">
       <ul>
         <li><a href="/about/" aria-current="page">من نحن</a></li>
         <li><a href="/products/">منتجاتنا</a></li>
         <li><a href="/contact/">تواصل معنا</a></li>
       </ul>
     </nav>
+    <button class="menu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="site-nav"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 9h22"/><path d="M2 17h22"/></svg></button>
     <div class="lockup">
       <a class="brand pp" href="/" lang="en"><img src="../img/parapharma-en.svg" alt="Para Pharma, الصفحة الرئيسية"></a>
       <span class="sep" aria-hidden="true"></span>
@@ -257,5 +299,14 @@ footer{margin-top:56px;border-top:1px solid var(--line)}
   </div>
   <div class="wrap legal"><span>بارا فارما</span><span>السجل التجاري 7054747923</span><span>الرقم الضريبي 314891384500003</span></div>
 </footer>
+<script>
+(() => {
+  const head = document.querySelector('header'), b = head.querySelector('.menu');
+  const set = (on) => { head.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+  b.addEventListener('click', () => set(!head.classList.contains('open')));
+  document.addEventListener('click', (e) => { if (!head.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); b.focus(); } });
+})();
+</script>
 </body>
 </html>

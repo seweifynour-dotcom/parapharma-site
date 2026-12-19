@@ -80,11 +80,6 @@ nav a[aria-current="page"]{color:var(--wine);border-bottom-color:var(--wine)}
 /* the products reveal after the film: rise and fade in as each comes into view (visible without script) */
 .js .rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
-@media (max-width:560px){
-  .bar{height:auto;flex-direction:column-reverse;align-items:flex-start;gap:10px;padding:14px 0 10px}
-  nav a{white-space:nowrap}
-  .brand.el img{height:22px;width:auto}
-}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 .shelf h3{margin:4px 0 0;font-size:20px;font-weight:600;color:var(--ink);line-height:1.5}
 .shelf p{margin-top:6px;color:var(--text);font-size:17px;line-height:1.7}
@@ -102,6 +97,47 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
 .foot address{font-style:normal;margin-top:10px}
 .legal{border-top:1px solid var(--line);padding:20px 0 28px;font-size:16px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 32px}
 @media (max-width:1000px){.foot{grid-template-columns:minmax(0,1fr)}}
+
+/* phone header: one row, the logos on the right and the menu button on the left, as on the home page */
+.menu{display:none}
+@media (max-width:700px){
+  .bar{height:64px;flex-direction:row-reverse;width:calc(100% - 40px)}
+  .brand.pp img{height:clamp(22px,7.2vw,28px)}
+  .brand.el img{height:clamp(17px,5.6vw,22px)}
+  .lockup{gap:12px}
+  .js .menu{display:grid;place-items:center;width:48px;height:48px;margin-inline-end:-11px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+  .menu:focus-visible{outline:2px solid var(--wine);outline-offset:-4px;border-radius:8px}
+  .menu path{transition:transform .25s ease;transform-origin:13px 9px}
+  .menu[aria-expanded="true"] path:first-child{transform:translateY(0) rotate(45deg)}
+  .menu[aria-expanded="true"] path:last-child{transform:translateY(-8px) rotate(-45deg);transform-origin:13px 17px}
+  .js header nav{position:absolute;inset:64px 0 auto 0;background:var(--paper);border-block:1px solid var(--line);padding:8px 20px 16px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
+  .js header.open nav{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease}
+  .js header nav ul{display:grid;gap:0}
+  .js header nav a{display:block;font-size:20px;padding:14px 0;border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.menu path,.js header nav{transition:none!important}}
+
+.line-head h2{line-height:1.45}
+.say p,.line-head p,.shelf p{text-wrap:pretty}
+/* upright screens: the words stand on clear white above, the whole bottle stands below them */
+@media (max-aspect-ratio:9/10){
+  .stage{--film:min(100% - 196px,125vw);height:calc(100svh - var(--head))}
+  .stage img.poster,.stage canvas{inset:auto 0 0 0;height:var(--film);object-position:19% 50%}
+  .stage::after{content:"";position:absolute;inset:auto 0 var(--film) 0;height:calc((var(--film))*.055);transform:translateY(100%);background:linear-gradient(var(--studio),transparent);pointer-events:none}
+  .say{inset-inline:24px;max-width:none}
+  #say-open,#say-hair{top:max(20px,calc((100% - var(--film) - 190px)/2))}
+  .say h1,.say h2{font-size:clamp(36px,10.6vw,64px);line-height:1.4}
+  .say p{margin-top:4px}
+  .hint,.loading{bottom:16px;inset-inline:24px;text-align:start}
+}
+@media (max-width:700px){
+  :root{--head:64px}
+  .wrap{width:calc(100% - 40px)}
+  .say,.hint,.loading{inset-inline:20px}
+  .foot{gap:36px}
+}
+/* a phone held sideways: the whole bottle, never a cut cap */
+@media (max-height:500px) and (min-aspect-ratio:1/1){.stage{height:calc(100svh - var(--head))}.stage img.poster{object-fit:contain}.say h1,.say h2{font-size:36px}#say-open,#say-hair{top:24%}.say p{margin-top:6px;font-size:17px}.hint,.loading{bottom:12px;inset-inline:48px;text-align:start}}
 </style>
 <link rel="stylesheet" href="../v/lenis.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -109,13 +145,14 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
 <body>
 <header>
   <div class="bar">
-    <nav aria-label="القائمة الرئيسية">
+    <nav id="site-nav" aria-label="القائمة الرئيسية">
       <ul>
         <li><a href="/about/">من نحن</a></li>
         <li><a href="/products/" aria-current="page">منتجاتنا</a></li>
         <li><a href="/contact/">تواصل معنا</a></li>
       </ul>
     </nav>
+    <button class="menu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="site-nav"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 9h22"/><path d="M2 17h22"/></svg></button>
     <div class="lockup">
       <a class="brand pp" href="/" lang="en"><img src="../img/parapharma-en.svg" alt="Para Pharma, الصفحة الرئيسية"></a>
       <span class="sep" aria-hidden="true"></span>
@@ -215,11 +252,21 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
     for (let k = 0; k < N; k++) { if (frames[i - k]?.done) return i - k; if (frames[i + k]?.done) return i + k; }
     return -1;
   }
+  // upright screens see part of the frame: the bottle first, then across to the drop, and back for the ribbon
+  const upright = matchMedia('(max-aspect-ratio: 9/10)');
+  const sideways = matchMedia('(max-height: 500px) and (min-aspect-ratio: 1/1)');
+  const ease = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  function pan(i, seen) {
+    if (!upright.matches) return .5;
+    const mid = .33 + .145 * ease(14, 44, i) * (1 - ease(100, 150, i)) - .05 * ease(120, 165, i);
+    return Math.max(0, Math.min(1, (mid - seen / 2) / (1 - seen)));
+  }
   function draw() {
     const i = nearest(want); if (i < 0 || i === drawn) return;
     const im = frames[i].img, cw = canvas.width, ch = canvas.height;
-    const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
-    ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h); drawn = i;
+    const s = Math[sideways.matches ? 'min' : 'max'](cw / im.naturalWidth, ch / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    if (sideways.matches) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch); }
+    ctx.drawImage(im, (cw - w) * pan(i, cw / w), (ch - h) / 2, w, h); drawn = i;
     canvas.classList.add('on');
   }
   // load the first frame, then the rest in order
@@ -272,6 +319,15 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
   }), { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
   window.__frame = (i) => { want = i; drawn = -1; draw(); };   // for checking frames
+})();
+</script>
+<script>
+(() => {
+  const head = document.querySelector('header'), b = head.querySelector('.menu');
+  const set = (on) => { head.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+  b.addEventListener('click', () => set(!head.classList.contains('open')));
+  document.addEventListener('click', (e) => { if (!head.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); b.focus(); } });
 })();
 </script>
 </body>

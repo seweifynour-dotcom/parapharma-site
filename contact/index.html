@@ -113,31 +113,52 @@ footer{margin-top:64px;border-top:1px solid var(--line)}
   .visit .wrap{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
-  .bar{height:64px}
-  nav ul{gap:18px}
-  nav a{font-size:16px}
-  .brand.pp img{height:28px}.brand.el img{height:22px}
   .routes,.visit{margin:0 10px}
   form{grid-template-columns:minmax(0,1fr)}
   .route{padding:26px 22px}
 }
-@media (max-width:560px){
-  .bar{height:auto;flex-direction:column-reverse;align-items:flex-start;gap:10px;padding:14px 0 10px}
-  nav a{white-space:nowrap}
-}
 @media (prefers-reduced-motion:reduce){.pill{transition:none}}
+
+/* phone header: one row, the logos on the right and the menu button on the left, as on the home page */
+.menu{display:none}
+@media (max-width:700px){
+  .bar{height:64px;flex-direction:row-reverse;width:calc(100% - 40px)}
+  .brand.pp img{height:clamp(22px,7.2vw,28px)}
+  .brand.el img{height:clamp(17px,5.6vw,22px)}
+  .lockup{gap:12px}
+  .js .menu{display:grid;place-items:center;width:48px;height:48px;margin-inline-end:-11px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+  .menu:focus-visible{outline:2px solid var(--wine);outline-offset:-4px;border-radius:8px}
+  .menu path{transition:transform .25s ease;transform-origin:13px 9px}
+  .menu[aria-expanded="true"] path:first-child{transform:translateY(0) rotate(45deg)}
+  .menu[aria-expanded="true"] path:last-child{transform:translateY(-8px) rotate(-45deg);transform-origin:13px 17px}
+  .js header nav{position:absolute;inset:64px 0 auto 0;background:var(--paper);border-block:1px solid var(--line);padding:8px 20px 16px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
+  .js header.open nav{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease}
+  .js header nav ul{display:grid;gap:0}
+  .js header nav a{display:block;font-size:20px;padding:14px 0;border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.menu path,.js header nav{transition:none!important}}
+
+p{text-wrap:pretty}
+select{appearance:none;-webkit-appearance:none;line-height:1.7;padding-inline-end:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23651D32' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 16px center}
+@media (max-width:700px){
+  .wrap{width:calc(100% - 40px)}
+  .intro{padding:28px 0 40px}
+  .intro h1{line-height:1.35}
+}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header>
   <div class="bar">
-    <nav aria-label="القائمة الرئيسية">
+    <nav id="site-nav" aria-label="القائمة الرئيسية">
       <ul>
         <li><a href="/about/">من نحن</a></li>
         <li><a href="/products/">منتجاتنا</a></li>
         <li><a href="/contact/" aria-current="page">تواصل معنا</a></li>
       </ul>
     </nav>
+    <button class="menu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="site-nav"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 9h22"/><path d="M2 17h22"/></svg></button>
     <div class="lockup">
       <a class="brand pp" href="/" lang="en"><img src="../img/parapharma-en.svg" alt="Para Pharma, الصفحة الرئيسية"></a>
       <span class="sep" aria-hidden="true"></span>
@@ -268,6 +289,15 @@ footer{margin-top:64px;border-top:1px solid var(--line)}
     if (v('email')) lines.push('البريد: ' + v('email'));
     location.href = 'mailto:' + TO[who] + '?subject=' + encodeURIComponent(topic + ' | من موقع بارا فارما') + '&body=' + encodeURIComponent(lines.join('\n'));
   });
+})();
+</script>
+<script>
+(() => {
+  const head = document.querySelector('header'), b = head.querySelector('.menu');
+  const set = (on) => { head.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+  b.addEventListener('click', () => set(!head.classList.contains('open')));
+  document.addEventListener('click', (e) => { if (!head.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); b.focus(); } });
 })();
 </script>
 </body>
