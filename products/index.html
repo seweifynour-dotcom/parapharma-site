@@ -166,6 +166,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);
 #say-hair{top:30%;opacity:0}
 /* the hint stands under the title, on the same edge */
 .hint{position:absolute;bottom:clamp(24px,4.4vh,56px);inset-inline-start:max(4.1%,calc((100% - 1760px)/2));width:min(34rem,40%);color:var(--soft-text);font-size:var(--t-small)}
+/* the reflection fades out before the picture ends, so nothing is cut when the page moves on */
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:11%;background:linear-gradient(transparent,#ffffffb0 62%,var(--studio) 96%);pointer-events:none}
+.say,.hint{z-index:1}
 /* the nine: one shelf per line, every product at its true size inside its line */
 .range{background:var(--paper);padding:40px 0 128px}
 .line+.line{margin-top:120px}
@@ -194,7 +197,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);
   .stage{--film:min(100% - 196px,125vw);height:calc(100svh - var(--head))}
   .stage img.poster,.stage canvas{inset:auto 0 0 0;height:var(--film);object-position:19% 50%}
   .stage img.poster{object-position:19% 50%}
-  .stage::after{content:"";position:absolute;inset:auto 0 var(--film) 0;height:calc((var(--film))*.055);transform:translateY(100%);background:linear-gradient(var(--studio),transparent);pointer-events:none}
+  /* the oil comes out of the white: a short fade above the cap, a long one beside it */
+  .stage::after{inset:auto 0 0;height:var(--film);background:linear-gradient(var(--studio) .5%,#ffffffd9 2.6%,#ffffff66 5.4%,transparent 8.8%),linear-gradient(transparent 89%,#ffffffb0 96%,var(--studio) 99.6%)}
+  .stage::before{content:"";position:absolute;z-index:1;opacity:var(--oil,0);left:0;bottom:calc(var(--film)*.7);width:47%;height:calc(var(--film)*.3);background:linear-gradient(var(--studio) 2%,#ffffffd4 26%,#ffffff70 58%,transparent);-webkit-mask:linear-gradient(to right,#000 82%,transparent);mask:linear-gradient(to right,#000 82%,transparent);pointer-events:none}
   .say{inset-inline:5%;width:auto}
   #say-open,#say-hair{top:max(20px,calc((100% - var(--film) - 190px)/2))}
   .say p{margin-top:4px}
@@ -253,7 +258,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);
       </div>
       <div class="say" id="say-hair">
         <h2><span class="vh">العناية بالشعر</span><svg class="t" aria-hidden="true" viewBox="-132 -800 4941 1060" style="--w:4.941;--b:-0.260em"><path d="M81 -200 179 -46C142 44 53 148 -132 163V175L60 255C130 170 182 66 196 -42C224 -11 247 0 277 0C309 0 326 -17 326 -49V-139C252 -139 231 -142 200 -199L143 -307H128ZM342 -304C375 -244 409 -191 449 -145C417 -141 379 -139 326 -139L278 -105V0C323 0 362 -7 403 -20L512 -85C579 -32 660 0 768 0C805 0 816 -13 816 -37V-139H729C690 -139 657 -140 628 -142C705 -185 737 -242 737 -302C737 -402 654 -447 554 -447C496 -447 434 -432 390 -415L342 -314ZM424 -284 406 -312C451 -318 510 -324 560 -324C641 -324 717 -306 717 -268C717 -229 602 -186 536 -163C492 -183 459 -219 424 -284ZM1502 0C1534 0 1550 -16 1550 -48V-139C1476 -139 1401 -147 1400 -232L1398 -311H1377L1360 -206C1359 -199 1358 -191 1357 -185L1351 -147L1210 -174L1236 -273L1211 -278L1177 -158C1150 -142 1116 -135 1087 -135C1048 -135 992 -148 951 -170L994 -247L973 -260L906 -152C876 -142 859 -139 817 -139C784 -139 768 -123 768 -90V0C805 0 838 -5 870 -25L892 -65C927 -26 975 0 1036 0C1091 0 1133 -21 1153 -55L1326 -18L1355 -117C1365 -28 1428 0 1502 0ZM1303 -463C1303 -464 1303 -474 1303 -475L1231 -547L1166 -481L1101 -547L1029 -474V-464L1101 -391L1166 -456L1231 -391ZM1235 -605C1235 -605 1235 -615 1235 -616L1165 -685L1095 -615V-605L1165 -535ZM1552 -139C1524 -139 1504 -119 1504 -91V0C1551 0 1596 -21 1619 -35C1661 -133 1694 -308 1694 -426V-525L1722 -562L1683 -748H1668L1602 -659L1625 -144C1596 -141 1571 -139 1552 -139ZM1989 0C2021 0 2038 -17 2038 -49V-139C1962 -139 1922 -146 1922 -206V-745H1906L1830 -636L1853 -209C1861 -65 1902 0 1989 0ZM1990 0C2062 0 2131 -18 2187 -47L2222 -143C2235 -179 2241 -215 2239 -250L2259 -298L2181 -419C2179 -421 2178 -423 2177 -425H2162L2111 -305C2155 -253 2200 -191 2214 -158C2159 -147 2095 -139 2039 -139C2007 -139 1990 -122 1990 -90ZM2166 175C2167 175 2167 164 2166 163L2089 86L2012 164V175L2089 252ZM2837 -75 2875 -182C2898 -64 2932 0 3012 0C3044 0 3060 -16 3060 -49V-139C2982 -139 2946 -149 2933 -240L2890 -559H2875L2832 -449L2722 -386C2619 -330 2575 -250 2575 -175C2575 -103 2616 -44 2702 -44C2739 -44 2786 -54 2837 -75ZM2728 -172C2656 -172 2618 -201 2597 -240L2846 -355L2871 -207C2872 -203 2872 -199 2873 -195C2821 -178 2768 -172 2728 -172ZM2874 -673C2874 -674 2874 -684 2874 -685L2802 -757L2737 -691L2672 -757L2600 -684V-674L2672 -601L2737 -666L2802 -601ZM3013 0C3085 0 3154 -18 3210 -47L3245 -143C3258 -179 3264 -215 3262 -250L3282 -298L3204 -419C3202 -421 3201 -423 3200 -425H3185L3134 -305C3178 -253 3223 -191 3237 -158C3182 -147 3118 -139 3062 -139C3030 -139 3013 -122 3013 -90ZM3249 173C3249 172 3249 162 3249 161L3177 89L3112 155L3046 89L2974 162V172L3046 245L3112 179L3177 245ZM3526 0C3558 0 3575 -17 3575 -49V-139C3499 -139 3459 -146 3459 -206V-745H3443L3367 -636L3390 -209C3398 -65 3439 0 3526 0ZM3576 -139C3543 -139 3527 -123 3527 -91V0C3587 0 3649 -14 3692 -41L3718 -134C3721 -32 3785 0 3862 0C3894 0 3911 -17 3911 -49V-139C3832 -139 3764 -158 3762 -243L3760 -311H3742L3725 -216C3721 -194 3719 -174 3718 -156C3685 -149 3623 -139 3576 -139ZM3785 -482C3786 -482 3786 -493 3785 -494L3708 -571L3631 -493V-482L3708 -405ZM3927 -304C3960 -244 3994 -191 4034 -145C4002 -141 3964 -139 3911 -139L3863 -105V0C3908 0 3947 -7 3988 -20L4097 -85C4164 -32 4245 0 4353 0C4390 0 4401 -13 4401 -37V-139H4314C4275 -139 4242 -140 4213 -142C4290 -185 4322 -242 4322 -302C4322 -402 4239 -447 4139 -447C4081 -447 4019 -432 3975 -415L3927 -314ZM4009 -284 3991 -312C4036 -318 4095 -324 4145 -324C4226 -324 4302 -306 4302 -268C4302 -229 4187 -186 4121 -163C4077 -183 4044 -219 4009 -284ZM4402 -139C4374 -139 4354 -119 4354 -91V0C4401 0 4446 -21 4469 -35C4511 -133 4544 -308 4544 -426V-525L4572 -562L4533 -748H4518L4452 -659L4475 -144C4446 -141 4421 -139 4402 -139ZM4770 -748H4755L4688 -659L4713 16H4730L4769 -137C4777 -166 4781 -195 4781 -225V-524L4809 -562Z"/></svg></h2>
-        <p>زيت الروزماري، زيت الأرجان، زيت اللوز الحلو.</p>
+        <p>زيت الروزماري، زيت الأرجان، زيت اللوز الحلو.</p>
       </div>
       <p class="hint" id="hint">مرّر للأسفل</p>
     </div>
@@ -396,7 +401,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);
     onUpdate: (st) => {
       const f = st.progress * (N - 1);
       want = Math.round(f); draw();
-      say1.style.opacity = 1 - clamp(f / 30);
+      // on a phone the words have their own white above the film: the title stays until the next one comes
+      say1.style.opacity = 1 - (upright.matches ? clamp((f - 122) / 20) : clamp(f / 30));
+      canvas.parentNode.style.setProperty('--oil', clamp((f - 136) / 8));   // the fade beside the cap comes only with the oil
       hint.style.opacity = 1 - clamp(f / 10);
       say2.style.opacity = clamp((f - 150) / 24);
     }

@@ -139,18 +139,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  #pp-menu-toggle{order:3;width:10vw;min-width:40px;height:44px;display:grid;place-items:center}
  #pp-menu-toggle svg{width:min(6.4vw,34px);height:auto}
  .pp-store img{width:min(25vw,15vh)}
- #hero-ui #pp-navigation{display:none;font-size:1.15em;top:calc(100% + 1vh);inset-inline:auto 0;gap:0;transform:none;flex-direction:column;align-items:stretch;background:#2b0715fa;box-shadow:0 18px 50px #12000875;padding:9px 24px;width:min(64vw,310px);border:1px solid #dfad624a}
- #pp-navigation a{padding:.45em 0;min-height:53px}
+ /* the menu: one solid sheet over the full width, with the header, as on the other pages. The page behind it goes quiet */
+ #hero-ui #pp-navigation{display:none;font-size:1.3em;top:100%;inset-inline:-5vw -3vw;gap:0;transform:none;flex-direction:column;align-items:stretch;background:#26060f;padding:6px 5vw 14px;box-shadow:0 0 0 100vmax #170109c7;clip-path:inset(0 0 -100vmax 0);animation:pp-sheet .24s ease-out}
+ #hero-ui[data-menu="open"] .pp-header:before{content:"";position:absolute;inset:-80px -5vw 0 -5vw;background:#26060f;z-index:-1}
+ #pp-menu-toggle path{transition:transform .25s ease}#pp-menu-toggle path:first-child{transform-origin:14px 10px}#pp-menu-toggle path:last-child{transform-origin:14px 18px}
+ #hero-ui[data-menu="open"] #pp-menu-toggle path:first-child{transform:translateY(4px) rotate(45deg)}#hero-ui[data-menu="open"] #pp-menu-toggle path:last-child{transform:translateY(-4px) rotate(-45deg)}
+ #pp-navigation a{padding:.45em 0;min-height:60px}
  #pp-navigation a+a{border-top:1px solid #dfad6233}
  #hero-ui[data-menu="open"] #pp-navigation{display:flex}
  /* like the computer: جمالك on the right, the drop in the middle, على راسنا on the left. The drop hangs from the long stroke of the first word. */
- #hero-ui .pp-title{display:block;inset-inline:0;top:0;--k:min(61.2vw,calc(31.6 * var(--u)))}
+ #hero-ui .pp-title{display:block;inset-inline:0;top:0;--k:min(61.2vw,calc(37 * var(--u)))}
  #hero-ui .pp-title svg{position:absolute;margin:0}
  #hero-ui .pp-title-first{top:calc(9 * var(--u));left:calc(50% - .265 * var(--k))}
- #hero-ui .pp-title-last{top:calc(44.2 * var(--u));left:calc(50% - .735 * var(--k))}
+ #hero-ui .pp-title-last{top:min(calc(44.2 * var(--u)),calc(60 * var(--u) - .458 * var(--k)));left:calc(50% - .735 * var(--k))}
  /* English: two single lines in one size, the drop hangs from the round foot of the b */
  #hero-ui .pp-wide{display:none}#hero-ui .pp-line{display:block}
- [dir=ltr] .pp-title{--e:min(14.38vw,calc(7.6 * var(--u)))}
+ [dir=ltr] .pp-title{--e:min(14.38vw,calc(8.7 * var(--u)))}
  #hero-ui[dir=ltr] .pp-title-first{top:calc(9.3 * var(--u));width:calc(5.892 * var(--e));left:calc(50% - 2.872 * var(--e));margin:0}
  #hero-ui[dir=ltr] .pp-title-last{top:calc(53.9 * var(--u) - 0.838 * var(--e));width:calc(6.257 * var(--e));left:calc(50% - 3.129 * var(--e));margin:0}
  /* the three families, under the hero: a channel with one lit piece that slides to the chosen family */
@@ -185,6 +189,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  #pp-product,#pp-chapters{font-size:clamp(10px,1.7vw,14px)}
  #pp-chapters{bottom:12%}
 }
+@keyframes pp-sheet{from{opacity:0}}
 .pp-act a:active{transform:scale(.97);filter:brightness(.94);transition-duration:.08s}
 @media(prefers-reduced-motion:reduce){.pp-shop:after{display:none}*,*:before,*:after{transition:none!important;animation:none!important}}
 #pp-chapters{text-shadow:0 1px 9px #1f0410c0}
