@@ -15,6 +15,7 @@
 <link rel="preload" as="image" href="assets/pool.webp" type="image/webp" fetchpriority="high">
 <style>@font-face{font-family:Plex;src:url("assets/plex-medium.woff2") format("woff2");font-weight:500;font-display:swap}
 *{box-sizing:border-box}
+html{color-scheme:dark}
 html,body{margin:0;width:100%;height:100%;background:#1a030c;font:500 16px Plex,Arial,sans-serif;color:#fff9ee;overflow:hidden}
 #stage,#hero-ui,#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:pinch-zoom}
 #stage{overflow:hidden;isolation:isolate;background:radial-gradient(75% 42% at 50% 64%,#6d2340,#6d234000),#1f0410;--u:1vh;--pad:4.1vw;--gold:#ebc46e}
@@ -55,23 +56,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 #hero-ui .pp-family [aria-pressed="true"] img{filter:none}
 .pp-family button:after{content:"";position:absolute;left:8%;right:8%;bottom:-1.3vh;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .45s}
 .pp-family [aria-pressed="true"]:after{transform:none}
-.pp-caption{position:relative;isolation:isolate;flex:none;margin-bottom:calc(var(--u) * 3.4);border-radius:9em}
+.pp-caption{position:relative;isolation:isolate;flex:none;height:44px;display:flex;align-items:center;border-radius:9em}
 #pp-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pp-store img{width:min(12.4vw,24vh);height:auto}
-/* the way to the store: a bead of oil. A drop leaves it and the pool answers. */
-.pp-shop{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:max(48px,2.5em);padding:.1em 1.55em .2em;border-radius:9em;font-size:1.28em;line-height:1.3;white-space:nowrap;color:#33060f;
+/* the way to the store: a bead of oil, with a light that passes behind the words */
+.pp-shop{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:max(48px,2.5em);padding:.1em 1.55em .2em;border-radius:9em;font-size:1.28em;line-height:1.3;white-space:nowrap;color:#33060f;
  background:linear-gradient(#ffedb6,#f8cd6c 34%,#e9aa43 72%,#f6c766);
  box-shadow:inset 0 1px 1px #fffbe6,inset 0 -.32em .5em -.12em #a9580f73,inset 0 .5em .5em -.4em #fff6cf;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
-.pp-shop:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 38%,#fffbe6b3 50%,#fff0 62%);transform:translateX(-100%);animation:pp-shine 4.8s .9s infinite both}
-.pp-wet{position:absolute;z-index:-1;left:0;right:0;top:100%;height:0;--fall:calc(var(--u) * 2.3)}
-.pp-wet:before{content:"";position:absolute;left:-16%;right:-16%;top:calc(var(--fall) - 1.5em);height:3em;background:radial-gradient(closest-side,#ffe2a0 0,#ffc55f94 9%,#e9923a57 26%,#c76a2a26 55%,#b0552000);animation:pp-glow 4.8s infinite both}
-.pp-wet i{position:absolute;left:-10%;right:-10%;top:calc(var(--fall) - .85em);height:1.7em;border:1.5px solid #ffdf9b;box-shadow:0 1px 5px #f3a94566,inset 0 1px 4px #f3a94540;border-radius:50%;opacity:0;animation:pp-ring 4.8s infinite both}
-.pp-wet i:nth-child(2){animation-delay:.34s}
-.pp-wet i:nth-child(3){animation-delay:.72s}
-#hero-ui .pp-wet svg{position:absolute;left:50%;top:-.12em;width:.6em;height:.84em;margin-left:-.3em;fill:#ffd06a;stroke:none;transform-origin:50% 0;animation:pp-drip 4.8s infinite both}
-@keyframes pp-drip{0%,14%{transform:scale(0)}30%{transform:scale(.8,1.1)}36%{transform:scale(1,.94);animation-timing-function:cubic-bezier(.55,0,.9,.5)}43%{transform:translateY(calc(var(--fall) - .3em)) scale(.8,1.15);opacity:1}43.5%,to{transform:translateY(calc(var(--fall) - .3em)) scale(0);opacity:0}}
-@keyframes pp-ring{0%,42.5%{transform:scale(.06);opacity:0;animation-timing-function:cubic-bezier(.12,.6,.3,1)}45%{opacity:1}84%,to{transform:none;opacity:0}}
-@keyframes pp-glow{0%,42%{opacity:.62}48%{opacity:1}90%,to{opacity:.62}}
+.pp-shop:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,#fff0 38%,#fffbe6b3 50%,#fff0 62%);transform:translateX(-100%);animation:pp-shine 4.8s .9s infinite both}
 @keyframes pp-shine{0%,24%{transform:translateX(100%)}46%,to{transform:translateX(-100%)}}
 #pp-chapters{position:absolute;right:3.3%;bottom:calc(var(--u) * 5.2 + env(safe-area-inset-bottom));display:flex;gap:2vw;font-size:clamp(14px,min(1.36vw,2.6vh),30px)}
 #pp-chapters button{min-height:44px;position:relative;white-space:nowrap;color:var(--dim,#fff9eec4);transition:color .3s}
@@ -96,25 +88,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  .pp-logo{order:3;width:min(36vw,21vh);margin-left:auto}
  #pp-menu-toggle{width:10vw;min-width:40px;height:44px;display:grid;place-items:center}
  #pp-menu-toggle svg{width:min(6.4vw,34px);height:auto}
- .pp-store img{width:min(27vw,16vh)}
+ .pp-store img{width:min(25vw,15vh)}
  .pp-header #pp-navigation{display:none;top:calc(100% + 1vh);left:1.8vw;right:unset;transform:none;flex-direction:column;align-items:stretch;background:#2b0715fa;box-shadow:0 18px 50px #12000875;padding:9px 24px;width:min(64vw,310px);font-size:1.15em;direction:rtl;border:1px solid #dfad624a}
  #pp-navigation a{padding:.45em 0;min-height:53px}
  #pp-navigation a+a{border-top:1px solid #dfad6233}
  #hero-ui[data-menu="open"] #pp-navigation{display:flex}
- .pp-title{inset-inline:0;top:calc(9.6 * var(--u) + env(safe-area-inset-top) * .4);justify-content:center;gap:4vw;--k:min(44vw,26vh)}
+ .pp-title{inset-inline:0;top:calc(50.6 * var(--u));transform:translateY(-50%);justify-content:center;gap:4vw;--k:min(44vw,26vh)}
  #pp-chapters{left:5%;right:5%;bottom:auto;top:calc(69.6 * var(--u));justify-content:space-between;gap:0;--dim:#fff9eede;font-size:clamp(13px,min(3.75vw,2.2vh),24px)}
  #pp-product{left:5%;right:5%;bottom:calc(4.4 * var(--u) + env(safe-area-inset-bottom) * .65);gap:4vw;font-size:clamp(14px,min(3.9vw,2.2vh),25px)}
  .pp-shelf{height:min(calc(15.5 * var(--u)),36vw);flex:none}
  .pp-family{gap:2vw}
  #pp-product{justify-content:space-between}
- .pp-caption{margin-bottom:calc(8.7 * var(--u))}
- .pp-shop{font-size:1.42em;min-height:max(50px,2.5em)}
+ .pp-caption{height:auto;align-self:flex-start}
+ .pp-shop{font-size:1.5em;min-width:46vw;min-height:max(50px,2.45em)}
  #pp-discover{left:auto;right:5%;transform:none;bottom:calc(3.6 * var(--u) + env(safe-area-inset-bottom) * .65);top:auto;font-size:clamp(14px,min(4.1vw,2.35vh),26px)}
 }
 /* short phones: air between the families, the button, its rings and the link */
 @media(max-height:650px) and (orientation:portrait){
- .pp-shop{min-height:44px;font-size:1.32em}
- .pp-wet{--fall:calc(var(--u) * 1.9);font-size:.86em}
+ .pp-shop{min-height:44px;font-size:1.36em}
  #pp-chapters{top:calc(67.4 * var(--u))}
  #pp-discover{bottom:calc(1.7 * var(--u) + env(safe-area-inset-bottom) * .65)}
 }
@@ -125,7 +116,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  #pp-chapters{bottom:12%}
 }
 .pp-caption:active .pp-shop{transform:scale(.965);filter:brightness(.94);transition-duration:.08s}
-@media(prefers-reduced-motion:reduce){.pp-wet i:nth-child(1){transform:scale(.62);opacity:.7}.pp-wet i:nth-child(2){opacity:.35}.pp-shop:after,#hero-ui .pp-wet svg{display:none}*,*:before,*:after{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.pp-shop:after{display:none}*,*:before,*:after{transition:none!important;animation:none!important}}
 #pp-discover,#pp-chapters{text-shadow:0 1px 9px #1f0410c0}
 #pp-product,.pp-shelf{pointer-events:none}
 .pp-family button,.pp-caption{pointer-events:auto}
@@ -304,7 +295,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <a class="pp-caption" dir="rtl" href="https://salla.sa/eloriacare" target="_blank" rel="noopener" aria-label="تسوق الآن من متجر إيلوريا">
       <span class="pp-shop">تسوق الآن</span>
-      <span class="pp-wet" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 20 28"><path d="M10 0C11 7 19 12 19 19a9 9 0 0 1-18 0C1 12 9 7 10 0z"/></svg></span>
     </a>
     <span id="pp-name" aria-live="polite" aria-atomic="true">زيت اللوز الحلو</span>
   </div>
@@ -457,6 +447,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (ui.dataset.menu === 'open' && !menu.getClientRects().length) showMenu(false);
   });
 })();
-</script><script src="scene.js?v=1219c"></script>
+</script><script src="scene.js?v=1221a"></script>
 </body>
 </html>
