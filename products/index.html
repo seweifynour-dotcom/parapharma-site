@@ -63,9 +63,6 @@ nav a[aria-current="page"]{color:var(--wine);border-bottom-color:var(--wine)}
 #say-open{top:30%}
 #say-hair{top:30%;opacity:0}
 .hint{position:absolute;bottom:24px;inset-inline:0;text-align:center;color:var(--soft-text);font-size:16px}
-.loading{position:absolute;inset:auto 0 24px 0;text-align:center;color:var(--soft-text);font-size:16px;display:none}
-.js .loading{display:block}
-.loading.done{display:none}
 /* the nine: one shelf per line, every product at its true size inside its line */
 .range{background:var(--paper);padding:40px 0 128px}
 .line+.line{margin-top:120px}
@@ -128,16 +125,16 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
   #say-open,#say-hair{top:max(20px,calc((100% - var(--film) - 190px)/2))}
   .say h1,.say h2{font-size:clamp(36px,10.6vw,64px);line-height:1.4}
   .say p{margin-top:4px}
-  .hint,.loading{bottom:16px;inset-inline:24px;text-align:start}
+  .hint{bottom:16px;inset-inline:24px;text-align:start}
 }
 @media (max-width:700px){
   :root{--head:64px}
   .wrap{width:calc(100% - 40px)}
-  .say,.hint,.loading{inset-inline:20px}
+  .say,.hint{inset-inline:20px}
   .foot{gap:36px}
 }
 /* a phone held sideways: the whole bottle, never a cut cap */
-@media (max-height:500px) and (min-aspect-ratio:1/1){.stage{height:calc(100svh - var(--head))}.stage img.poster{object-fit:contain}.say h1,.say h2{font-size:36px}#say-open,#say-hair{top:24%}.say p{margin-top:6px;font-size:17px}.hint,.loading{bottom:12px;inset-inline:48px;text-align:start}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.stage{height:calc(100svh - var(--head))}.stage img.poster{object-fit:contain}.say h1,.say h2{font-size:36px}#say-open,#say-hair{top:24%}.say p{margin-top:6px;font-size:17px}.hint{bottom:12px;inset-inline:48px;text-align:start}}
 </style>
 <link rel="stylesheet" href="../v/lenis.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -175,7 +172,6 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
         <p>زيت الروزماري، زيت الأرجان، زيت اللوز الحلو.</p>
       </div>
       <p class="hint" id="hint">مرّري للأسفل</p>
-      <p class="loading" id="loading" role="status">جارٍ التحميل <span id="pct">0</span>٪</p>
     </div>
   </section>
 
@@ -239,9 +235,8 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
   const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
   const poster = document.getElementById('poster');
   const say1 = document.getElementById('say-open'), say2 = document.getElementById('say-hair'), hint = document.getElementById('hint');
-  const loading = document.getElementById('loading'), pct = document.getElementById('pct');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const frames = new Array(N); let loaded = 0, want = 0, drawn = -1;
+  const frames = new Array(N); let want = 0, drawn = -1;
 
   // draw a frame like object-fit: cover, at device pixels
   function size() {
@@ -276,7 +271,7 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
     const got = new Promise((ok) => { img.onload = ok; img.onerror = ok; });
     img.src = src(i);
     return Promise.race([got, img.decode().catch(() => got)]).then(() => {
-      frames[i].done = true; loaded++; pct.textContent = Math.round(loaded / N * 100);
+      frames[i].done = true;
       if (Math.abs(i - want) < 3 || drawn < 0) { drawn = -1; draw(); }
     });
   }
@@ -289,7 +284,7 @@ footer{position:relative;background:var(--paper);border-top:1px solid var(--line
     let next = 0;
     const worker = async () => { while (next < order.length) await load(order[next++]); };
     await Promise.all(Array.from({ length: 12 }, worker));
-  }).then(() => loading.classList.add('done'));
+  });
   addEventListener('resize', size);
 
   if (reduce) {               // no movement: the last frame and its words
