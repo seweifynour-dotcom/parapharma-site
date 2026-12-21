@@ -37,16 +37,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 #hero-ui .pp-title-first{width:var(--k);margin-top:calc(var(--k) * .036)}
 #hero-ui .pp-title-last{width:calc(var(--k) * .9495)}
 /* the dots of the words are drops of whatever is above the pool */
-.pp-title{--a:#ffeba6;--b:#f8b437;--c:#dc7f1e;--d:#b35a12}
+#hero-ui{--a:#ffeba6;--b:#f8b437;--c:#dc7f1e;--d:#b35a12}
 .sa{stop-color:var(--a)}.sb{stop-color:var(--b)}.sc{stop-color:var(--c)}.sd{stop-color:var(--d)}
 .sa,.sb,.sc,.sd{transition:stop-color .25s .78s}
-[data-product="1"] .pp-title{--a:#f6f7b0;--b:#cbd04e;--c:#8f9a26;--d:#5f6d17}
-[data-product="3"] .pp-title{--a:#fffdf8;--b:#fbeee6;--c:#eccfc6;--d:#d0a3a0}
-[data-product="4"] .pp-title{--a:#fff0c4;--b:#fbd078;--c:#eda93f;--d:#c97c22}
-[data-product="5"] .pp-title{--a:#fff;--b:#fbdfe6;--c:#f0b4c3;--d:#cf8398}
-[data-chapter="2"] .pp-title{--a:#ffe9ef;--b:#f7bccb;--c:#e68fa6;--d:#b9607c}
-#pp-discover{display:flex;align-items:center;position:absolute;bottom:calc(var(--u) * 5.2 + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:.6em;min-height:44px;font-size:clamp(17px,min(1.75vw,3.2vh),40px);line-height:1.4;white-space:nowrap;transition:color .3s}
-#pp-discover svg{height:.52em;width:1.05em;transition:transform .4s}
+#hero-ui[data-product="1"]{--a:#f6f7b0;--b:#cbd04e;--c:#8f9a26;--d:#5f6d17}
+#hero-ui[data-product="3"]{--a:#fffdf8;--b:#fbeee6;--c:#eccfc6;--d:#d0a3a0}
+#hero-ui[data-product="4"]{--a:#fff0c4;--b:#fbd078;--c:#eda93f;--d:#c97c22}
+#hero-ui[data-product="5"]{--a:#fff;--b:#fbdfe6;--c:#f0b4c3;--d:#cf8398}
+#hero-ui[data-chapter="2"]{--a:#ffe9ef;--b:#f7bccb;--c:#e68fa6;--d:#b9607c}
+/* beside the products: two actions cut from one shape. Gold buys, wine explores. The words share one right edge, the signs one left edge. */
+.pp-act{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:max(8px,.5em);width:13.2em;pointer-events:auto}
+.pp-act a{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:.7em;min-height:max(46px,2.72em);padding:0 1.35em .1em;border-radius:9em;font-size:1.14em;line-height:1.3;white-space:nowrap;transition:transform .35s cubic-bezier(.2,.8,.3,1),filter .35s}
+.pp-act svg{flex:none;width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.2,.8,.3,1)}
+.pp-shop{color:#3a0a18;background:linear-gradient(176deg,#f7e0a0,#eecb7b 42%,#e2b45c);box-shadow:inset 0 1px 0 #fff6da,0 10px 24px -12px #000000b3}
+#pp-discover{color:#fff9ee;background:linear-gradient(176deg,#84344f,#692340 48%,#551931);box-shadow:inset 0 1px 0 #d98ea266,0 10px 24px -12px #000000b3}
 #pp-product{position:absolute;left:4.2%;bottom:calc(var(--u) * 5.2 + env(safe-area-inset-bottom));display:flex;direction:ltr;align-items:flex-end;gap:1.7vw;font-size:clamp(14px,min(1.36vw,2.6vh),30px);line-height:1.5}
 .pp-shelf{position:relative;display:grid;grid-template:100%/auto;height:min(25vh,19vw);height:min(calc(var(--u) * 25),19vw)}
 .pp-family{grid-area:1/1;display:flex;align-items:flex-end;gap:.75vw;height:100%;visibility:hidden;position:absolute;left:0;bottom:0;opacity:0;transform:translateY(5%);transition:opacity .24s,transform .4s cubic-bezier(.4,0,.8,.4),visibility 0s .24s}
@@ -56,32 +60,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 #hero-ui .pp-family [aria-pressed="true"] img{filter:none}
 .pp-family button:after{content:"";position:absolute;left:8%;right:8%;bottom:-1.3vh;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .45s}
 .pp-family [aria-pressed="true"]:after{transform:none}
-.pp-caption{position:relative;isolation:isolate;flex:none;height:44px;display:flex;align-items:center;border-radius:9em}
 #pp-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pp-store img{width:min(12.4vw,24vh);height:auto}
 /* the way to the store: a bead of oil, with a light that passes behind the words */
-.pp-shop{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:max(48px,2.5em);padding:.1em 1.55em .2em;border-radius:9em;font-size:1.28em;line-height:1.3;white-space:nowrap;color:#33060f;
- background:linear-gradient(#ffedb6,#f8cd6c 34%,#e9aa43 72%,#f6c766);
- box-shadow:inset 0 1px 1px #fffbe6,inset 0 -.32em .5em -.12em #a9580f73,inset 0 .5em .5em -.4em #fff6cf;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
 .pp-shop:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,#fff0 38%,#fffbe6b3 50%,#fff0 62%);transform:translateX(-100%);animation:pp-shine 4.8s .9s infinite both}
 @keyframes pp-shine{0%,24%{transform:translateX(100%)}46%,to{transform:translateX(-100%)}}
 #pp-chapters{position:absolute;right:3.3%;bottom:calc(var(--u) * 5.2 + env(safe-area-inset-bottom));display:flex;gap:2vw;font-size:clamp(14px,min(1.36vw,2.6vh),30px)}
 #pp-chapters button{min-height:44px;position:relative;white-space:nowrap;color:var(--dim,#fff9eec4);transition:color .3s}
+.pp-mark{display:none}
 #pp-chapters button:after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s}
 #pp-chapters [aria-current]{color:#fff9ee}
 #pp-chapters [aria-current]:after{transform:none}
 @media(hover:hover){
- #pp-navigation a:hover,.pp-store:hover,#pp-discover:hover{color:var(--gold)}
- #pp-discover:hover svg{transform:translateX(-18%)}
+ #pp-navigation a:hover,.pp-store:hover{color:var(--gold)}
  #hero-ui .pp-family button:hover img{filter:none;transform:translateY(-2%)}
- .pp-caption:hover .pp-shop{transform:translateY(-2px) scale(1.035);filter:brightness(1.07)}
+ .pp-act a:hover{transform:translateY(-2px);filter:brightness(1.08)}
+ #pp-discover:hover svg{transform:translateX(-22%)}
+ .pp-shop:hover svg{transform:translateY(-7%) rotate(-5deg)}
  #pp-chapters button:hover{color:#fff}
 }
 @media(max-aspect-ratio:6/5){
  .pp-header{font-size:clamp(13px,2.1vw,22px)}
+ #pp-navigation{left:auto;right:calc(20vw + 2.2vw);width:auto;gap:1.7vw;font-size:.94em}
  .pp-logo{width:20vw}
  #pp-product,#pp-chapters{font-size:clamp(13px,1.7vw,24px)}
- #pp-discover{bottom:auto;top:calc(var(--u) * 78);font-size:clamp(16px,2.5vw,28px)}
 }
 @media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
  .pp-header{top:max(env(safe-area-inset-top),calc(1.2 * var(--u)));right:5%;left:3%;font-size:clamp(14px,min(3.9vw,2.3vh),26px);gap:2.4vw;direction:ltr}
@@ -93,34 +95,45 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  #pp-navigation a{padding:.45em 0;min-height:53px}
  #pp-navigation a+a{border-top:1px solid #dfad6233}
  #hero-ui[data-menu="open"] #pp-navigation{display:flex}
- .pp-title{inset-inline:0;top:calc(50.6 * var(--u));transform:translateY(-50%);justify-content:center;gap:4vw;--k:min(44vw,26vh)}
- #pp-chapters{left:5%;right:5%;bottom:auto;top:calc(69.6 * var(--u));justify-content:space-between;gap:0;--dim:#fff9eede;font-size:clamp(13px,min(3.75vw,2.2vh),24px)}
- #pp-product{left:5%;right:5%;bottom:calc(4.4 * var(--u) + env(safe-area-inset-bottom) * .65);gap:4vw;font-size:clamp(14px,min(3.9vw,2.2vh),25px)}
- .pp-shelf{height:min(calc(15.5 * var(--u)),36vw);flex:none}
+ /* like the computer: جمالك on the right, the drop in the middle, على راسنا on the left. The drop hangs from the long stroke of the first word. */
+ .pp-title{display:block;inset-inline:0;top:0;--k:min(62.5vw,calc(29.6 * var(--u)))}
+ #hero-ui .pp-title svg{position:absolute;margin:0}
+ #hero-ui .pp-title-first{top:calc(8.7 * var(--u));left:calc(50% - .265 * var(--k))}
+ #hero-ui .pp-title-last{top:calc(44.2 * var(--u));left:calc(50% - .735 * var(--k))}
+ /* the three families, under the hero: a channel with one lit piece that slides to the chosen family */
+ #pp-chapters{left:4%;right:4%;bottom:auto;top:calc(71.4 * var(--u));justify-content:space-between;gap:0;--dim:#fff9eed9;font-size:clamp(12.5px,min(3.7vw,2.15vh),23px);padding:3px;border-radius:9em;background:#1b030d;box-shadow:inset 0 2px 5px #0c0006,inset 0 0 0 1px #6b2a4259}
+ #pp-chapters button{min-height:max(40px,5.2 * var(--u));padding:0 .82em .12em;z-index:1}
+ #pp-chapters button:after{display:none}
+ .pp-mark{display:block;position:absolute;top:3px;bottom:3px;left:0;width:var(--mw,0);transform:translateX(var(--mx,0));border-radius:9em;background:linear-gradient(#8f3a55,#6d2340 45%,#551630);box-shadow:inset 0 1px 1px #e9a3b480,inset 0 -5px 9px -5px #2a0615,0 3px 10px #0c000699;transition:transform .55s cubic-bezier(.3,1.25,.5,1),width .45s cubic-bezier(.2,.8,.3,1)}
+ #hero-ui{--base:calc(4 * var(--u) + env(safe-area-inset-bottom) * .65)}
+ #pp-product{left:5%;right:5%;bottom:var(--base);gap:4vw;font-size:clamp(14px,min(3.9vw,2.2vh),25px)}
+ .pp-shelf{height:min(calc(15.4 * var(--u)),36vw);flex:none}
  .pp-family{gap:2vw}
  #pp-product{justify-content:space-between}
- .pp-caption{height:auto;align-self:flex-start}
- .pp-shop{font-size:1.5em;min-width:46vw;min-height:max(50px,2.45em)}
- #pp-discover{left:auto;right:5%;transform:none;bottom:calc(3.6 * var(--u) + env(safe-area-inset-bottom) * .65);top:auto;font-size:clamp(14px,min(4.1vw,2.35vh),26px)}
+ .pp-act{width:min(47vw,340px);gap:max(8px,.5em)}
+ .pp-act a{font-size:1.16em;padding-inline:1.15em;min-height:max(46px,2.7em)}
+}
+@media(max-width:350px) and (orientation:portrait){
+ #pp-chapters{font-size:12px}
+ #pp-chapters button{padding-inline:.55em}
+ #hero-ui .pp-act a{font-size:13.5px;padding-inline:1.1em;gap:.4em}
 }
 /* short phones: air between the families, the button, its rings and the link */
 @media(max-height:650px) and (orientation:portrait){
- .pp-shop{min-height:44px;font-size:1.36em}
- #pp-chapters{top:calc(67.4 * var(--u))}
- #pp-discover{bottom:calc(1.7 * var(--u) + env(safe-area-inset-bottom) * .65)}
+ .pp-act{gap:6px}
+ .pp-act a{min-height:41px}
+ #pp-chapters{top:calc(70.4 * var(--u))}
 }
 @media(max-height:480px) and (orientation:landscape){
  .pp-header{font-size:clamp(11px,2.05vw,16px);top:3%}
  #pp-product,#pp-chapters{font-size:clamp(10px,1.7vw,14px)}
- #pp-discover{font-size:clamp(12px,1.9vw,17px);bottom:1%}
  #pp-chapters{bottom:12%}
 }
-.pp-caption:active .pp-shop{transform:scale(.965);filter:brightness(.94);transition-duration:.08s}
+.pp-act a:active{transform:scale(.97);filter:brightness(.94);transition-duration:.08s}
 @media(prefers-reduced-motion:reduce){.pp-shop:after{display:none}*,*:before,*:after{transition:none!important;animation:none!important}}
-#pp-discover,#pp-chapters{text-shadow:0 1px 9px #1f0410c0}
+#pp-chapters{text-shadow:0 1px 9px #1f0410c0}
 #pp-product,.pp-shelf{pointer-events:none}
 .pp-family button,.pp-caption{pointer-events:auto}
-#pp-discover{z-index:2}
 /* the headline: written from right to left once, its dots hang like drops */
 .pp-dot{transform-box:fill-box;transform-origin:50% 0}
 .pp-writing{-webkit-mask:linear-gradient(to left,#000 46%,#0000 54%) 100% 0/220% 100% no-repeat;mask:linear-gradient(to left,#000 46%,#0000 54%) 100% 0/220% 100% no-repeat}
@@ -271,10 +284,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <svg class="pp-title-first" aria-hidden="true" viewBox="40 40 807.5 268"><g><g><path fill="currentColor" d="M254.75,128.75l0.75-4.5c1.25-7.75-5.25-10.5-13.5-12.5 c-8.75-2.25-20-3.5-19.5-7.25c0.25-4,13.75-5.5,21.75-5.5h6.5l4.5-14.75l-1.75-2.5H249c-19.25,0-27.25,10-31,21.75 c-4.5,13.5-0.5,21.25,14.25,24.75l17.5,4.5c-13.5,5.25-26.75,8.75-48.75,12v5.5c7.75,5,18.25,6,25.25,6 C242.25,156.25,252.5,144.25,254.75,128.75z"/><path fill="currentColor" d="M463,40l-18.75,24.5l6.5,121.75c-5.48,0.75-12.2,1.25-17.19,1.25 c-19.85-0.01-27.06-2.04-27.06-14.25V40.75H402L379.75,72l6,101.25c0.25,2.25,0.5,4.5,0.5,6.75c-43.5,10.25-89,19.5-145.5,19.5 C175.5,199.5,105,187,42.25,155L40,158.75l36,50c44.25,20.5,93.5,30,151.5,30c64.25,0,115-11.75,146.75-24l12.5-30.25 c3.75,30.5,14.5,44,34.75,44c12,0,23.5-6.25,28.5-10c9-22.5,21-70,21-98V98.25l8-10L467.25,40H463z"/><path fill="currentColor" d="M846.25,156H835c-42.5,0-66-39.75-96-39.75 c-10.75,0-19.25,5.25-27.75,12.75l-10,25l2.25,2.5c7.25-1.25,14.75-2.75,21-2.75c25.75,0,45.5,18,74.25,27 c-20.5,5.5-46.25,6.75-88,6.75H702c-0.17,0-0.33,0.01-0.5,0.02v-0.02c-34,0-28.25-61.5-65.5-61.5c-20.25,0-37.75,23.75-48.5,43.75 L584,176c-1.75,3.25-3,6.25-3.75,9c-5.75,2-10.5,2.5-22.5,2.5c-20,0-27.25-2-27.25-14.25V40.75H526L503.75,72l6,101.25 c2.5,38.25,13,55.25,35.75,55.25c0.09,0,0.17-0.01,0.25-0.01v0.01c7.25,0,14.25-1,18.25-3l15.25-32.5c0,9.25,5.75,17,16.75,22.25 c15.75,7.75,31.5,13.25,52.25,16.75l13-33c7,15.5,14.5,29.5,28.25,29.5c0.08-0.02,0.17-0.04,0.25-0.06v0.06 c24.25,0,42.75-6,68-26.75c4.5-3.75,20-16,50.5-16h29.25l10-26.75L846.25,156z M590.25,173.25c8.5-9.5,19-16.25,30.75-16.25 c21,0,30,20.25,38.75,39.25C632.25,189,610.75,181.5,590.25,173.25z"/></g></g><g><g><radialGradient id="pp-title-first-oil0" cx="771.75" cy="276.5" r="27.2701" gradientUnits="userSpaceOnUse"><stop offset="0" class="sa"/><stop offset="0.4" class="sb"/><stop offset="0.8" class="sc"/><stop offset="1" class="sd"/></radialGradient><path fill="url(#pp-title-first-oil0)" d=" M771.75,245c2.22,17.11,22.25,26.95,22.25,40.75c0,12.29-9.96,22.25-22.25,22.25s-22.25-9.96-22.25-22.25 C749.5,271.95,769.53,262.11,771.75,245z"/><path fill="#FFE9A8" d="M773.97,303.55c8.01-1.33,14.24-7.57,15.58-15.57 C785.54,293.76,780.65,298.65,773.97,303.55z"/><ellipse transform="matrix(0.342 -0.9397 0.9397 0.342 237.7298 901.2233)" fill="#FFFDF4" cx="762.41" cy="280.86" rx="7.57" ry="2.22"/></g></g> </svg>
     <svg class="pp-title-last" aria-hidden="true" viewBox="40 40 766.7 370"><g><g><path fill="currentColor" d="M804.69,312.75c-23.75,4.75-42.75,6.5-57.75,6.5 c-44.5,0-54.5-16.25-54.5-22.5c0-7.5,13.75-17.75,39.75-17.75c21,0,37,6.5,46.25,13.5l3-1.75c-2.25-14-9-49.5-43-49.5 c-32.25,0-49.5,31.75-49.5,57.25c0,10.25,2.5,18.5,7,25.25c-4.5,0-9,0-13.75,0c-20,0-27.25-2-27.25-14.25V177h-4.5l-22.25,31.25 l0.25,2l-0.25-1.75l4.5,82.5c-14.39,8.44-39.38,11.7-88.63,11.5l-1.12-0.25l-8,29.25l2,4l71,14.5 c-22,11.25-126.94,20.75-225.29,20.75c-123.71,0-243.42-15.25-338.2-44l-4.45,3.5l62.3,49.5C205.54,406.25,313.68,410,374.2,410 c131.99,0,208.99-18.25,235.49-36.25l7.25-25.25c3.49-11.63,1.23-21.04-7.64-27.67c1.97-0.51,3.93-1.03,5.89-1.58L633.44,295 l0.75,14.5c2.5,38.25,13,55.25,35.75,55.25c37.5,0,90-7.5,121.5-19.75l15.25-28.5L804.69,312.75z"/><path fill="currentColor" d="M162.94,228.5c0.09,0,0.17-0.01,0.25-0.01v0.01 c20.5,0,34.75-21.75,45-39l1.75-2.5c10,23.75,23,41.5,42.5,41.5c0.17,0,0.33-0.01,0.5-0.02v0.02c8.75,0,17-1.25,25-6.5l5.5-9.75 c8.5,9.5,20.75,16.25,36.5,16.25c14.25,0,27.75-5.75,32.25-18l60.5,14.75l10.75-35.5c8.75-29,7-41.5-9.75-65.75h-4.5l-13.5,34.5 c10.5,10.25,17.75,18,24.5,30.5l-52.25-11.75l6-24l-6.5-1.75l-9,31.5c-7.25,4-15.75,5.5-23.75,5.5c-10.5,0-24.25-3-34.25-8 l11.25-20.25l-6-3.25l-16.5,27.25c-8.75,2.5-12.75,3.25-24,3.25c-0.17,0-0.33,0.01-0.5,0.02v-0.02c-18,0-29.75-8.5-37.5-24h-3.75 c-16.5,21.25-26,24-48.25,24c-20,0-27.25-2-27.25-14.25V40.75h-4.5L121.19,72l6,101.25C129.69,211.5,140.19,228.5,162.94,228.5z" /><path fill="currentColor" d="M470.19,232.5l11.5-39.5c2.5-8.5,3.75-17,3.75-25.75V98 l7.75-9.75L481.44,40h-4.25v0.25l-19,24l7.5,168.25H470.19z"/><path fill="currentColor" d="M466.69,258.5v4.25l51,23.25c23.5-26.75,41.25-64.5,41.25-98.75 c0-3.5-0.25-7.25-0.75-10.75l7-16l-28.5-37.5h-4.25l-14.75,35c12.75,14.25,28.5,31.25,36.25,46.5 C544.19,233.75,510.94,252.25,466.69,258.5z"/></g></g><g><g><radialGradient id="pp-title-last-oil0" cx="216.69" cy="97.5" r="27.2701" gradientUnits="userSpaceOnUse"><stop offset="0" class="sa"/><stop offset="0.4" class="sb"/><stop offset="0.8" class="sc"/><stop offset="1" class="sd"/></radialGradient><path fill="url(#pp-title-last-oil0)" d=" M216.69,66c2.22,17.11,22.25,26.96,22.25,40.75c0,12.29-9.96,22.25-22.25,22.25c-12.29,0-22.25-9.96-22.25-22.25 C194.44,92.96,214.46,83.11,216.69,66z"/><path fill="#FFE9A8" d=" M218.91,124.55c8.01-1.34,14.24-7.57,15.58-15.58C230.49,114.76,225.59,119.65,218.91,124.55z"/><ellipse transform="matrix(0.342 -0.9397 0.9397 0.342 40.7164 261.8591)" fill="#FFFDF4" cx="207.35" cy="101.86" rx="7.57" ry="2.22"/></g><g><radialGradient id="pp-title-last-oil1" cx="69.44" cy="201" r="27.2701" gradientUnits="userSpaceOnUse"><stop offset="0" class="sa"/><stop offset="0.4" class="sb"/><stop offset="0.8" class="sc"/><stop offset="1" class="sd"/></radialGradient><path fill="url(#pp-title-last-oil1)" d=" M69.44,169.5c2.22,17.12,22.25,26.96,22.25,40.75c0,12.29-9.96,22.25-22.25,22.25s-22.25-9.96-22.25-22.25 C47.19,196.46,67.21,186.62,69.44,169.5z"/><path fill="#FFE9A8" d=" M71.67,228.05c8.01-1.34,14.24-7.57,15.57-15.57C83.24,218.26,78.34,223.15,71.67,228.05z"/><ellipse transform="matrix(0.342 -0.9397 0.9397 0.342 -153.4293 191.5903)" fill="#FFFDF4" cx="60.1" cy="205.35" rx="7.57" ry="2.22"/></g></g> </svg>
   </h1>
-  <a id="pp-discover" href="/products/">
-    اكتشف منتجاتنا
-    <svg aria-hidden="true" viewBox="0 0 38 20"><path d="M36 10H2m8-8-8 8 8 8"/></svg>
-  </a>
   <div id="pp-product">
     <div class="pp-shelf">
     <div class="pp-family" role="group" aria-label="العناية بالشعر">
@@ -293,12 +302,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <button type="button" data-item="8" title="ماكينة إزالة شعر الأنف والأذن" aria-label="ماكينة إزالة شعر الأنف والأذن" style="--h:0.537"><img fetchpriority="low" src="assets/pack-noseear.webp" alt="" width="294" height="760"></button>
     </div>
     </div>
-    <a class="pp-caption" dir="rtl" href="https://salla.sa/eloriacare" target="_blank" rel="noopener" aria-label="تسوق الآن من متجر إيلوريا">
-      <span class="pp-shop">تسوق الآن</span>
-    </a>
+    <div class="pp-act">
+      <a class="pp-caption pp-shop" dir="rtl" href="https://salla.sa/eloriacare" target="_blank" rel="noopener" aria-label="تسوق الآن من متجر إيلوريا">
+        <span>تسوق الآن</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.2 8.2h13.6l1 12.6H4.2zM8.6 10.8V7.2a3.4 3.4 0 0 1 6.8 0v3.6"/></svg>
+      </a>
+      <a id="pp-discover" dir="rtl" href="/products/">
+        <span>اكتشف منتجاتنا</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 12h-19m7-7-7 7 7 7"/></svg>
+      </a>
+    </div>
     <span id="pp-name" aria-live="polite" aria-atomic="true">زيت اللوز الحلو</span>
   </div>
   <nav id="pp-chapters" aria-label="فئات المنتجات">
+    <i class="pp-mark" aria-hidden="true"></i>
     <button type="button" data-chapter="0" aria-current="true">العناية بالشعر</button>
     <button type="button" data-chapter="1">العناية بالوجه والجسم</button>
     <button type="button" data-chapter="2">أجهزة التشذيب</button>
@@ -349,6 +366,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     rise([ui.querySelector('.pp-logo'), ...nav.children, ui.querySelector('.pp-store'), menu], 700, 70, -12);
     rise(packs.slice(0, 3), 1050, 110, 34);
     rise([ui.querySelector('.pp-caption'), document.getElementById('pp-discover'), ...tabs], 1350, 80, 14);
+    move(track, [{opacity: 0}, {opacity: 1}], {duration: at(800), delay: at(1300)});
   };
   window.openScene = (rate = 1) => move(document.getElementById('scene'), [{opacity: 0, transform: 'scale(1.07)'}, {opacity: 1, offset: .4}, {opacity: 1, transform: 'none'}], {duration: 2400 / rate});
   // The full opening once a visit, a quick one when coming back from another page.
@@ -378,6 +396,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
   };
 
+  // On a phone one lit piece slides under the chosen family.
+  const mark = () => {
+    const t = tabs[Math.floor(Math.max(shown, 0) / 3)];
+    track.style.setProperty('--mx', t.offsetLeft + 'px');
+    track.style.setProperty('--mw', t.offsetWidth + 'px');
+  };
+  addEventListener('resize', mark);
+  document.fonts?.ready.then(mark);
   let shown = -1;
   window.setItemUI = (i) => {
     if (i === shown) return;
@@ -388,6 +414,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       else move(packs[i].firstElementChild, [{transform: 'none', easing: 'ease-out'}, {transform: 'translateY(-5%)', offset: .35, easing: 'ease-in-out'}, {transform: 'none'}], {duration: 620, easing: 'linear'});
     }
     shown = i;
+    mark();
     ui.dataset.chapter = String(family);
     ui.dataset.product = String(i);
     label.textContent = packs[i].getAttribute('aria-label');
@@ -447,6 +474,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (ui.dataset.menu === 'open' && !menu.getClientRects().length) showMenu(false);
   });
 })();
-</script><script src="scene.js?v=1221a"></script>
+</script><script src="scene.js?v=1221c"></script>
 </body>
 </html>
