@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f0410">
 <title>بارا فارما | جمالك على راسنا</title>
-<meta name="description" content="بارا فارما، شركة سعودية لمستحضرات التجميل. جمالك على راسنا. اكتشف منتجات إلوريا: زيوت للشعر، وكريمات للوجه والجسم، وأجهزة تشذيب.">
+<meta name="description" content="بارا فارما، شركة سعودية لمستحضرات التجميل. جمالك على راسنا. اكتشف منتجات إيلوريا: زيوت للشعر، وكريمات للوجه والجسم، وأجهزة تشذيب.">
 <meta property="og:title" content="بارا فارما | جمالك على راسنا">
 <meta property="og:description" content="بارا فارما، شركة سعودية لمستحضرات التجميل.">
 <meta property="og:image" content="https://www.parapharma.sa/img/share-home.jpg">
@@ -30,7 +30,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 .pp-logo img{width:100%;height:auto}
 #pp-navigation{position:absolute;top:50%;transform:translateY(-50%);left:53.4%;width:24%;display:flex;justify-content:space-between;align-items:center}
 #pp-navigation a,.pp-store{display:flex;align-items:center;min-height:44px;white-space:nowrap;gap:1vw;transition:color .3s}
-.pp-store svg,.pp-eloria svg{width:.85em;height:.85em;transition:transform .3s}
+.pp-shop svg{width:.85em;height:.85em;transition:transform .3s}
 #pp-menu-toggle{display:none}
 .pp-title{position:absolute;top:calc(var(--u) * 33.2);inset-inline:4.2% 5%;display:flex;justify-content:space-between;align-items:flex-start;margin:0;pointer-events:none;--k:min(31vw,55vh);--k:min(31vw,calc(var(--u) * 55))}
 #hero-ui .pp-title svg{stroke:none;height:auto;overflow:visible}
@@ -57,7 +57,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 .pp-family button:after{content:"";position:absolute;left:8%;right:8%;bottom:-1.3vh;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .45s}
 .pp-family [aria-pressed="true"]:after{transform:none}
 .pp-caption{display:flex;flex-direction:column;align-items:flex-start;width:min-content;min-width:7.2em;text-align:right;min-height:44px;transition:color .3s}
-.pp-eloria{display:flex;align-items:center;gap:.5em;color:var(--gold);min-height:1.9em}
+.pp-store img{width:min(12.4vw,24vh);height:auto}
+.pp-shop{display:flex;align-items:center;gap:.5em;color:var(--gold);min-height:1.9em}
 #pp-chapters{position:absolute;right:3.3%;bottom:calc(var(--u) * 5.2 + env(safe-area-inset-bottom));display:flex;gap:2vw;font-size:clamp(14px,min(1.36vw,2.6vh),30px)}
 #pp-chapters button{min-height:44px;position:relative;white-space:nowrap;color:var(--dim,#fff9eec4);transition:color .3s}
 #pp-chapters button:after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s}
@@ -67,7 +68,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  #pp-navigation a:hover,.pp-store:hover,#pp-discover:hover,.pp-caption:hover{color:var(--gold)}
  #pp-discover:hover svg{transform:translateX(-18%)}
  #hero-ui .pp-family button:hover img{filter:none;transform:translateY(-2%)}
- .pp-eloria:hover svg,.pp-store:hover svg{transform:translate(-15%,-15%)}
+ .pp-caption:hover .pp-shop svg{transform:translate(-15%,-15%)}
  #pp-chapters button:hover{color:#fff}
 }
 @media(max-aspect-ratio:6/5){
@@ -81,7 +82,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  .pp-logo{order:3;width:min(36vw,21vh);margin-left:auto}
  #pp-menu-toggle{width:10vw;min-width:40px;height:44px;display:grid;place-items:center}
  #pp-menu-toggle svg{width:min(6.4vw,34px);height:auto}
- .pp-store{direction:rtl;gap:2vw}
+ .pp-store img{width:min(27vw,16vh)}
  .pp-header #pp-navigation{display:none;top:calc(100% + 1vh);left:1.8vw;right:unset;transform:none;flex-direction:column;align-items:stretch;background:#2b0715fa;box-shadow:0 18px 50px #12000875;padding:9px 24px;width:min(64vw,310px);font-size:1.15em;direction:rtl;border:1px solid #dfad624a}
  #pp-navigation a{padding:.45em 0;min-height:53px}
  #pp-navigation a+a{border-top:1px solid #dfad6233}
@@ -232,7 +233,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
 </head>
 <body>
-<main id="stage" aria-label="منتجات إلوريا" aria-roledescription="معرض تفاعلي">
+<main id="stage" aria-label="منتجات إيلوريا" aria-roledescription="معرض تفاعلي">
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="hero-ui" dir="rtl" lang="ar" data-chapter="0">
   <header class="pp-header">
@@ -247,9 +248,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <a href="/products/">منتجاتنا</a>
       <a href="/contact/">تواصل معنا</a>
     </nav>
-    <a class="pp-store" href="https://salla.sa/eloriacare" target="_blank" rel="noopener">
-      متجر إلوريا
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 21 3 3m0 15V3h15"/></svg>
+    <a class="pp-store" href="https://salla.sa/eloriacare" target="_blank" rel="noopener" aria-label="متجر إيلوريا">
+      <img src="assets/eloria.svg" width="656" height="159" alt="">
     </a>
   </header>
   <h1 class="pp-title" aria-label="جمالك على راسنا.">
@@ -280,7 +280,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <a class="pp-caption" dir="rtl" href="https://salla.sa/eloriacare" target="_blank" rel="noopener">
       <span id="pp-name" aria-live="polite" aria-atomic="true">زيت اللوز الحلو</span>
-      <span class="pp-eloria">إلوريا <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 21 3 3m0 15V3h15"/></svg></span>
+      <span class="pp-shop">تسوق الآن <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 21 3 3m0 15V3h15"/></svg></span>
     </a>
   </div>
   <nav id="pp-chapters" aria-label="فئات المنتجات">
