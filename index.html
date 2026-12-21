@@ -47,7 +47,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 #pp-navigation{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:53.4%;display:flex;justify-content:flex-end;gap:1.75vw;align-items:center;font-size:.86em}
 #pp-navigation a,.pp-store,.pp-side>*{display:flex;align-items:center;min-height:44px;white-space:nowrap;gap:1vw;transition:color .3s}
 [dir=ltr] #pp-navigation{inset-inline-end:52.6%;font-size:.79em;gap:1.4vw}
-#pp-menu-toggle,#pp-navigation .pp-lang{display:none}
+#pp-menu-toggle{display:none}
+/* the two languages: one channel, the one in use is the lit piece. English left, Arabic right, on every page */
+.pp-langs{direction:ltr;padding:3px;border-radius:9em;background:#1b030dcc;box-shadow:inset 0 2px 5px #0c0006,inset 0 0 0 1px #dfad6273}
+#hero-ui .pp-langs{gap:0}
+.pp-langs>*{display:flex;align-items:center;justify-content:center;height:max(32px,1.8em);padding:0 1em .1em;border-radius:9em;white-space:nowrap;transition:color .3s,background .3s}
+.pp-langs [lang=ar]{font-family:Alexandria,sans-serif}
+.pp-langs span{background:linear-gradient(#8f3a55,#6d2340 45%,#551630);box-shadow:inset 0 1px 1px #e9a3b480,0 3px 10px #0c000680}
+.pp-langs b{font-weight:inherit}.pp-langs i{display:none;font-style:normal}
 .pp-side{display:flex;align-items:center;gap:1.9vw;font-size:.86em}
 .pp-sound{gap:.6em}
 #hero-ui .pp-sound svg{width:1.45em;height:auto;stroke-width:1.7}
@@ -64,9 +71,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 .pp-title{position:absolute;top:calc(var(--u) * 33.2);inset-inline:4.2% 5%;display:flex;justify-content:space-between;align-items:flex-start;margin:0;pointer-events:none;--k:min(31vw,55vh);--k:min(31vw,calc(var(--u) * 55))}
 #hero-ui .pp-title svg{stroke:none;height:auto;overflow:visible}
 #hero-ui .pp-line{display:none}
-[dir=ltr] .pp-title{top:calc(var(--u) * 24.6);inset-inline:4.2% 5%}
-#hero-ui[dir=ltr] .pp-title-first{width:calc(var(--k) * .888);margin-top:0}
-#hero-ui[dir=ltr] .pp-title-last{width:calc(var(--k) * .838);margin-top:calc(var(--k) * .055)}
+/* English: both halves are set in one size, on the same two lines, each flush with the logo above it */
+[dir=ltr] .pp-title{top:calc(var(--u) * 46.8 - var(--k) * .29);inset-inline:4.1% 4.2%}
+#hero-ui[dir=ltr] .pp-title-first{width:calc(var(--k) * 0.9310);margin-top:0}
+#hero-ui[dir=ltr] .pp-title-last{width:calc(var(--k) * 0.8997);margin-top:0}
 #hero-ui .pp-title-first{width:var(--k);margin-top:calc(var(--k) * .036)}
 #hero-ui .pp-title-last{width:calc(var(--k) * .9495)}
 /* the dots of the words are drops of whatever is above the pool */
@@ -108,7 +116,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 #pp-chapters [aria-current]{color:#fff9ee}
 #pp-chapters [aria-current]:after{transform:none}
 @media(hover:hover){
- #pp-navigation a:hover,.pp-store:hover,.pp-side>:hover{color:var(--gold)}
+ #pp-navigation a:hover,.pp-store:hover,.pp-sound:hover,.pp-langs a:hover{color:var(--gold)}
  #hero-ui .pp-family button:hover img{filter:none;transform:translateY(-2%)}
  .pp-act a:hover{transform:translateY(-2px);filter:brightness(1.08)}
  #pp-discover:hover svg{transform:translateX(-22%)}
@@ -125,35 +133,42 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 }
 @media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
  .pp-header{top:max(env(safe-area-inset-top),calc(1.2 * var(--u)));inset-inline:5% 3%;font-size:clamp(14px,min(3.9vw,2.3vh),26px);gap:0}
- .pp-logo{width:min(36vw,21vh);margin-inline:0 auto}
+ .pp-logo{width:min(34.5vw,21vh);margin-inline:0 auto}
  .pp-side{gap:1.6vw;font-size:1em}
- .pp-side .pp-lang,.pp-sound span{display:none}
- .pp-sound{min-width:44px;justify-content:center}
- #hero-ui .pp-sound svg{width:min(6.2vw,32px)}
- .pp-silent{inset-inline:auto 2%;font-size:.86em}
+ .pp-sound span,.pp-langs span,.pp-langs b{display:none}
+ .pp-langs i{display:block}
+ /* the way to the other language, always in the header */
+ #hero-ui .pp-langs{padding:0;background:none;box-shadow:none}
+ [dir=ltr] .pp-langs{margin-right:2.2vw}[dir=rtl] .pp-langs{margin-left:2.2vw}
+ .pp-langs a{height:34px;min-width:44px;padding:0 .7em .08em;font-size:min(3.7vw,20px);background:#1b030d;box-shadow:inset 0 0 0 1.5px #dfad62cc;position:relative}
+ .pp-langs a:after{content:"";position:absolute;inset:-6px}
+ /* the sound belongs to the water */
+ #hero-ui .pp-sound{position:fixed;top:calc(var(--fam) - 53px);inset-inline-end:4%;width:44px;height:44px;min-height:0;justify-content:center;border-radius:50%;background:#2a0815b3;box-shadow:inset 0 0 0 1px #dfad6259}
+ #hero-ui .pp-sound svg{width:23px}
+ .pp-silent{position:fixed;top:calc(var(--fam) - 45px);inset-inline-end:calc(4% + 54px);margin:0;font-size:.86em}
  #pp-menu-toggle{order:3;width:10vw;min-width:40px;height:44px;display:grid;place-items:center}
  #pp-menu-toggle svg{width:min(6.4vw,34px);height:auto}
  .pp-store img{width:min(25vw,15vh)}
  #hero-ui #pp-navigation{display:none;font-size:1.15em;top:calc(100% + 1vh);inset-inline:auto 0;gap:0;transform:none;flex-direction:column;align-items:stretch;background:#2b0715fa;box-shadow:0 18px 50px #12000875;padding:9px 24px;width:min(64vw,310px);border:1px solid #dfad624a}
  #pp-navigation a{padding:.45em 0;min-height:53px}
  #pp-navigation a+a{border-top:1px solid #dfad6233}
- #hero-ui[data-menu="open"] #pp-navigation,#hero-ui #pp-navigation .pp-lang{display:flex}
+ #hero-ui[data-menu="open"] #pp-navigation{display:flex}
  /* like the computer: جمالك on the right, the drop in the middle, على راسنا on the left. The drop hangs from the long stroke of the first word. */
  #hero-ui .pp-title{display:block;inset-inline:0;top:0;--k:min(62.5vw,calc(29.6 * var(--u)))}
  #hero-ui .pp-title svg{position:absolute;margin:0}
  #hero-ui .pp-title-first{top:calc(8.7 * var(--u));left:calc(50% - .265 * var(--k))}
  #hero-ui .pp-title-last{top:calc(44.2 * var(--u));left:calc(50% - .735 * var(--k))}
- /* English: two single lines, the first one carries the drop */
+ /* English: two single lines in one size, the drop hangs from the round foot of the b */
  #hero-ui .pp-wide{display:none}#hero-ui .pp-line{display:block}
- [dir=ltr] .pp-title{--e:min(.0748vw,calc(.0338 * var(--u)))}
- #hero-ui[dir=ltr] .pp-title-first{top:calc(8.5 * var(--u));width:calc(1073 * var(--e));left:calc(50% - 536.5 * var(--e));margin:0}
- #hero-ui[dir=ltr] .pp-title-last{top:calc(47.2 * var(--u));width:calc(1102 * var(--e));left:calc(50% - 551 * var(--e));margin:0}
+ [dir=ltr] .pp-title{--e:min(14.38vw,calc(7.6 * var(--u)))}
+ #hero-ui[dir=ltr] .pp-title-first{top:calc(8.9 * var(--u));width:calc(5.892 * var(--e));left:calc(50% - 2.872 * var(--e));margin:0}
+ #hero-ui[dir=ltr] .pp-title-last{top:calc(53.9 * var(--u) - 0.838 * var(--e));width:calc(6.257 * var(--e));left:calc(50% - 3.129 * var(--e));margin:0}
  /* the three families, under the hero: a channel with one lit piece that slides to the chosen family */
- #pp-chapters{inset-inline:4%;bottom:auto;top:calc(71.4 * var(--u));justify-content:space-between;gap:0;--dim:#fff9eed9;font-size:clamp(12px,min(3.35vw,1.95vh),21px);padding:3px;border-radius:9em;background:#1b030d;box-shadow:inset 0 2px 5px #0c0006,inset 0 0 0 1px #6b2a4259}
+ #pp-chapters{inset-inline:4%;bottom:auto;top:var(--fam);justify-content:space-between;gap:0;--dim:#fff9eed9;font-size:clamp(12px,min(3.35vw,1.95vh),21px);padding:3px;border-radius:9em;background:#1b030d;box-shadow:inset 0 2px 5px #0c0006,inset 0 0 0 1px #6b2a4259}
  #pp-chapters button{min-height:max(40px,5.2 * var(--u));padding:0 .82em .12em;z-index:1}
  #pp-chapters button:after{display:none}
  .pp-mark{display:block;position:absolute;top:3px;bottom:3px;left:0;width:var(--mw,0);transform:translateX(var(--mx,0));border-radius:9em;background:linear-gradient(#8f3a55,#6d2340 45%,#551630);box-shadow:inset 0 1px 1px #e9a3b480,inset 0 -5px 9px -5px #2a0615,0 3px 10px #0c000699;transition:transform .55s cubic-bezier(.3,1.25,.5,1),width .45s cubic-bezier(.2,.8,.3,1)}
- #hero-ui{--base:calc(4 * var(--u) + env(safe-area-inset-bottom) * .65)}
+ #hero-ui{--fam:calc(71.4 * var(--u));--base:calc(4 * var(--u) + env(safe-area-inset-bottom) * .65)}
  #pp-product{left:5%;right:5%;bottom:var(--base);gap:4vw;font-size:clamp(14px,min(3.9vw,2.2vh),25px)}
  .pp-shelf{--sh:min(calc(15.4 * var(--u)),36vw);--sg:2vw}
  #pp-product{justify-content:space-between}
@@ -164,6 +179,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 }
 @media(max-width:350px) and (orientation:portrait){
  #pp-chapters{font-size:11px}
+ [dir=rtl] #pp-chapters{font-size:10.8px}[dir=rtl] #pp-chapters button{padding-inline:.5em}
+ .pp-logo{width:32vw}.pp-langs a{padding-inline:.55em;min-width:40px}
  #pp-chapters button{padding-inline:.55em}
  #hero-ui .pp-act a{font-size:13.5px;padding-inline:1.1em;gap:.4em}
 }
@@ -171,7 +188,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 @media(max-height:650px) and (orientation:portrait){
  .pp-act{gap:6px}
  .pp-act a{min-height:41px}
- #pp-chapters{top:calc(70.4 * var(--u))}
+ #hero-ui{--fam:calc(70.4 * var(--u))}
 }
 @media(max-height:480px) and (orientation:landscape){
  .pp-header{font-size:clamp(11px,2.05vw,16px);top:3%}
@@ -325,11 +342,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <a href="/about/">من نحن</a>
       <a href="/products/">منتجاتنا</a>
       <a href="/contact/">تواصل معنا</a>
-      <a class="pp-lang" href="/en/" lang="en" hreflang="en">English</a>
     </nav>
     <div class="pp-side">
       <button class="pp-sound" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.500 9.300v5.400h3.700l4.800 4V5.300l-4.800 4z"/><path class="wave" d="M15.400 9.100a4.100 4.100 0 0 1 0 5.800"/><path class="wave" d="M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="flat" d="M16.200 9.600l4.800 4.800m0-4.800-4.800 4.800"/></svg><span>الصوت</span></button>
-      <a class="pp-lang" href="/en/" lang="en" hreflang="en">English</a>
+      <div class="pp-langs" role="group" aria-label="اللغة، Language"><a class="pp-lang" href="/en/" lang="en" hreflang="en" aria-label="English"><b>English</b><i>EN</i></a><span lang="ar" aria-current="true">العربية</span></div>
       <a class="pp-store" href="https://eloriacare.com/ar/" target="_blank" rel="noopener" aria-label="متجر إيلوريا">
         <img src="/assets/eloria.svg" width="656" height="159" alt="">
       </a>
