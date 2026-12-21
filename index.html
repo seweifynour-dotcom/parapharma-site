@@ -111,6 +111,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  .pp-shop{font-size:1.42em;min-height:max(50px,2.5em)}
  #pp-discover{left:auto;right:5%;transform:none;bottom:calc(3.6 * var(--u) + env(safe-area-inset-bottom) * .65);top:auto;font-size:clamp(14px,min(4.1vw,2.35vh),26px)}
 }
+/* short phones: air between the families, the button, its rings and the link */
+@media(max-height:650px) and (orientation:portrait){
+ .pp-shop{min-height:44px;font-size:1.32em}
+ .pp-wet{--fall:calc(var(--u) * 1.9);font-size:.86em}
+ #pp-chapters{top:calc(67.4 * var(--u))}
+ #pp-discover{bottom:calc(1.7 * var(--u) + env(safe-area-inset-bottom) * .65)}
+}
 @media(max-height:480px) and (orientation:landscape){
  .pp-header{font-size:clamp(11px,2.05vw,16px);top:3%}
  #pp-product,#pp-chapters{font-size:clamp(10px,1.7vw,14px)}
