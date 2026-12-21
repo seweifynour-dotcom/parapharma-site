@@ -36,13 +36,17 @@
   --wine:#651D32;--wine-deep:#43091E;--blush:#F3E4E9;--gold:#B98A35;--white:#FFFFFF;
   --shade:rgba(12,0,5,.45);--shade-2:rgba(12,0,5,.18);--shade-deep:rgba(12,0,5,.82);--card-shadow:0 18px 50px rgba(28,4,13,.10);
   --studio:#FFFFFF;--frame:#000000;--soft-text:#5C4A51;
-  --face:Alexandria,system-ui,sans-serif;--thin:300;--lead:1.85;--wrap:1180px;--r:18px;--head:84px;
+  --face:Alexandria,system-ui,sans-serif;--thin:300;--lead:1.85;--r:18px;--head:84px;
+  /* one edge for everything: header, titles, panels, cards and footer start and end on the same line as the home page */
+  --page:min(1760px,91.8%);--in:clamp(24px,5vw,96px);
+  /* seven sizes, nothing in between and nothing under 16 */
+  --t-title:clamp(46px,5.1vw,98px);--t-head:clamp(30px,2.8vw,50px);--t-name:clamp(21px,1.6vw,28px);--t-lead:clamp(18px,1.4vw,24px);--t-body:clamp(17px,1.25vw,21px);--t-small:clamp(16px,1.12vw,19px);--t-big:clamp(60px,5.6vw,100px);
 }
 [lang=en]{--face:Inter,Alexandria,system-ui,sans-serif;--thin:400;--lead:1.65}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);overflow-x:clip}
 html{scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
-body{font-family:var(--face);color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:17px;line-height:var(--lead)}
+body{font-family:var(--face);color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:var(--t-body);line-height:var(--lead)}
 h1,h2,h3,p,ul{margin:0}
 h1,h2,h3{color:var(--ink);text-wrap:balance;overflow-wrap:break-word;min-width:0}
 [lang=en] :is(h1,h2,h3){letter-spacing:-.018em}
@@ -50,7 +54,12 @@ p{text-wrap:pretty}
 img{display:block;max-width:100%}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offset:4px;border-radius:6px}
-.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+.wrap{width:var(--page);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the titles are drawn in the lettering of the home headline */
+.t{display:block;overflow:visible;width:calc(var(--w) * 1em);max-width:100%;height:auto;fill:currentColor}
+:is(h1,h2):has(.t){position:relative;font-size:var(--t-title)!important;line-height:1!important}
+[lang=en] .t{margin-bottom:-.1em}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .skip{position:fixed;z-index:40;top:8px;inset-inline-start:8px;background:var(--wine);color:#fff;padding:12px 20px;border-radius:12px;transform:translateY(-200%)}
 .skip:focus{transform:none}
@@ -58,7 +67,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offse
 /* header: the order of the home page. Para Pharma and the menu on the reading side, the language and eloria across */
 header{position:sticky;top:0;z-index:20;background:var(--paper);height:var(--head);view-transition-name:head}
 header.moved{box-shadow:0 1px 0 var(--line)}
-.bar{display:flex;align-items:center;height:100%;margin-inline:4% 4.2%;font-size:clamp(16px,1.36vw,21px)}
+.bar{display:flex;align-items:center;height:100%;width:var(--page);margin-inline:auto;font-size:clamp(16px,1.36vw,21px)}
 .pp img{width:clamp(170px,15.6vw,248px);height:auto}
 .el img{width:clamp(126px,11vw,176px);height:auto}
 .pp,.el{display:flex;align-items:center;min-height:44px}
@@ -78,7 +87,7 @@ nav a[aria-current] span{color:var(--wine);position:relative}nav a[aria-current]
 @media (hover:hover){nav a:hover,.langs a:hover{color:var(--wine)}}
 
 /* buttons: the two of the home page. Gold buys, wine explores */
-.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:1.5em;min-height:52px;padding:0 1.35em .1em;border:0;border-radius:9em;font:500 18px/1.3 var(--face);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.3,1),filter .35s;color:#fff9ee;background:linear-gradient(176deg,#84344f,#692340 48%,#551931);box-shadow:inset 0 1px 0 #d98ea266,0 10px 24px -14px #1c040d99}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:1.5em;min-height:52px;padding:0 1.35em .1em;border:0;border-radius:9em;font:500 var(--t-lead)/1.3 var(--face);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.3,1),filter .35s;color:#fff9ee;background:linear-gradient(176deg,#84344f,#692340 48%,#551931);box-shadow:inset 0 1px 0 #d98ea266,0 10px 24px -14px #1c040d99}
 .btn.gold{color:#3a0a18;background:linear-gradient(176deg,#f7e0a0,#eecb7b 42%,#e2b45c);box-shadow:inset 0 1px 0 #fff6da,0 10px 24px -14px #1c040d80}
 .btn.light{color:var(--ink);background:linear-gradient(176deg,#fff,#fbf4f6 48%,#efe0e5);box-shadow:inset 0 1px 0 #fff,0 10px 24px -14px #000}
 .btn svg{flex:none;width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -86,7 +95,7 @@ nav a[aria-current] span{color:var(--wine);position:relative}nav a[aria-current]
 .btn:active{transform:scale(.97);filter:brightness(.94);transition-duration:.08s}
 @media (hover:hover){.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}}
 
-.crumb{padding:28px 0 22px;font-size:16px;color:var(--mute)}
+.crumb{padding:26px 0 22px;font-size:var(--t-small);color:var(--mute)}
 .crumb a{text-decoration:none;padding-block:10px}
 .crumb a:hover{color:var(--wine)}
 .crumb b{color:var(--ink);font-weight:600}
@@ -94,15 +103,15 @@ nav a[aria-current] span{color:var(--wine);position:relative}nav a[aria-current]
 /* footer: the open door */
 footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);position:relative}
 .foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding:48px 0 40px}
-.foot h2{font-weight:600;font-size:28px;line-height:1.5}
-.foot .door p{margin-top:8px}
-.foot h3{font-size:17px;font-weight:600}
+.foot h2{font-weight:600;font-size:var(--t-head);line-height:1.35}
+.foot .door p{margin-top:8px;max-width:26em;text-wrap:balance}
+.foot h3{font-size:var(--t-lead);font-weight:600;line-height:1.6}
 .foot ul{list-style:none;padding:0;margin-top:4px}
 .foot a,.legal a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.foot li a{line-height:1.5}
+.foot li a{line-height:1.5;text-wrap:balance}
 .foot a:hover,.legal a:hover{color:var(--wine)}
 .foot address{font-style:normal;margin-top:10px}
-.legal{padding:12px 0 24px;font-size:16px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:0 32px}
+.legal{padding:12px 0 24px;font-size:var(--t-small);color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:0 32px}
 .foot+.legal{border-top:1px solid var(--line)}
 .legal a{color:var(--ink)}
 .legal .pages{display:flex;flex-wrap:wrap;gap:0 28px;margin-inline-end:auto}
@@ -111,16 +120,17 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);
 /* phones: Para Pharma, then eloria and the menu, as on the home page */
 @media (max-width:760px){
   :root{--head:64px}
-  .bar{margin-inline:5% 3%;font-size:20px}
+  :root{--page:90%;--in:18px;--t-head:clamp(22px,7.1vw,36px)}
+  .bar{width:auto;margin-inline:5% calc(5% - 9px);font-size:20px}
   .pp img{width:min(34.5vw,180px)}
   .langs{margin:0 0 0 auto}[dir=rtl] .langs{margin:0 auto 0 0}
-  .el{margin-inline-start:2.4vw}
+  .el{margin-inline-start:3.1vw}
   .langs{padding:0;background:none;box-shadow:none}
   .langs span,.langs b{display:none}.langs i{display:block}
   .langs a{position:relative;height:34px;min-width:44px;justify-content:center;padding:0 10px 1px;font-size:15px;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--wine);color:var(--wine)}
   .langs a:after{content:"";position:absolute;inset:-6px}
   .el img{width:min(25vw,130px)}
-  .js .menu{display:grid;place-items:center;width:44px;height:44px;margin-inline-start:4px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+  .js .menu{display:grid;place-items:center;width:44px;height:44px;margin-inline-start:1px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
   .menu:focus-visible{outline-offset:-4px}
   .menu path{transition:transform .25s ease}
   .menu path:first-child{transform-origin:13px 9px}.menu path:last-child{transform-origin:13px 17px}
@@ -132,9 +142,8 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);
   nav ul{display:grid;gap:0;margin:0}
   nav a{min-height:56px}
   nav li+li{border-top:1px solid var(--line)}
-  .wrap{width:calc(100% - 40px)}
 }
-@media (min-width:761px) and (max-width:900px){.pp img{width:150px}.el img{width:112px}nav ul{gap:16px;margin-inline-start:20px}.bar{font-size:15px}.langs{margin-right:14px}[dir=rtl] .langs{margin:0 auto 0 14px}}
+@media (min-width:761px) and (max-width:900px){.pp img{width:138px}.el img{width:102px}nav ul{gap:16px;margin-inline-start:20px}.bar{font-size:15px}.langs{margin-right:14px}[dir=rtl] .langs{margin:0 auto 0 14px}.langs>*{height:34px;padding-inline:.72em}}
 
 /* from one white page to the next only the content changes */
 @view-transition{navigation:auto}
@@ -150,62 +159,63 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);
 .stage canvas{opacity:0}
 .stage img.poster{object-position:50% 50%}
 .js .stage canvas.on{opacity:1}
-.say{position:absolute;inset-inline-start:max(48px,calc((100vw - 1360px)/2));max-width:30rem;pointer-events:none}
-.say h1,.say h2{font-weight:600;color:var(--ink);font-size:clamp(40px,4.4vw,68px);line-height:1.2}
-.say p{margin-top:16px;color:var(--soft-text);font-size:19px}
+.say{position:absolute;inset-inline-start:max(4.1%,calc((100% - 1760px)/2));width:min(34rem,40%);pointer-events:none}
+.say h1,.say h2{color:var(--ink)}
+.say p{margin-top:14px;color:var(--soft-text);font-size:var(--t-lead)}
 #say-open{top:30%}
 #say-hair{top:30%;opacity:0}
-.hint{position:absolute;bottom:24px;inset-inline:0;text-align:center;color:var(--soft-text);font-size:16px}
+/* the hint stands under the title, on the same edge */
+.hint{position:absolute;bottom:clamp(24px,4.4vh,56px);inset-inline-start:max(4.1%,calc((100% - 1760px)/2));width:min(34rem,40%);color:var(--soft-text);font-size:var(--t-small)}
 /* the nine: one shelf per line, every product at its true size inside its line */
 .range{background:var(--paper);padding:40px 0 128px}
 .line+.line{margin-top:120px}
-.line-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.line-head h2{font-weight:600;color:var(--ink);font-size:clamp(32px,3vw,44px);line-height:1.25}
-.line-head p{color:var(--soft-text);font-size:19px}
+.line-head{display:flex;align-items:baseline;justify-content:space-between;gap:2px 24px;flex-wrap:wrap}
+.line-head h2{font-weight:600;color:var(--ink);font-size:var(--t-head)}
+.line-head p{color:var(--soft-text);font-size:var(--t-lead)}
 .shelf{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.shelf li{border:1px solid var(--frame);background:var(--paper)}
+.shelf li{position:relative;background:var(--paper)}
+/* the frame is drawn over the picture, so the picture never cuts into the line */
+.shelf li:after{content:"";position:absolute;inset:0;border:1px solid var(--frame);pointer-events:none}
 .shelf img{display:block;width:100%;height:auto;aspect-ratio:1/1;background:var(--paper)}
-.shelf li h3,.shelf li p{padding-inline:24px}
-.shelf li p{padding-bottom:24px}
+.shelf li h3,.shelf li p{padding-inline:clamp(20px,2vw,34px)}
+.shelf li p{padding-bottom:clamp(22px,2vw,34px)}
 /* the products reveal after the film: rise and fade in as each comes into view (visible without script) */
 .js .rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
-.shelf h3{margin:4px 0 0;font-size:20px;font-weight:600;color:var(--ink);line-height:1.5}
-.shelf p{margin-top:6px;color:var(--text);font-size:17px;line-height:1.7}
-@media (max-width:860px){.shelf{grid-template-columns:minmax(0,1fr)}.range{padding:72px 0 88px}.line+.line{margin-top:80px}}
+.shelf h3{margin:4px 0 0;font-size:clamp(18px,1.5vw,27px);font-weight:600;color:var(--ink);line-height:1.4}
+.shelf p{margin-top:6px;color:var(--text);font-size:var(--t-body);line-height:1.6}
+@media (max-width:860px){.shelf h3{font-size:var(--t-name)}.shelf{grid-template-columns:minmax(0,1fr)}.range{padding:72px 0 88px}.line+.line{margin-top:80px}}
 .line-head h2{line-height:1.45}
-.say p,.line-head p,.shelf p{text-wrap:pretty}
+.say p,.line-head p{text-wrap:pretty}
+.shelf p{text-wrap:balance}
 /* upright screens: the words stand on clear white above, the whole bottle stands below them */
 @media (max-aspect-ratio:9/10){
   .stage{--film:min(100% - 196px,125vw);height:calc(100svh - var(--head))}
   .stage img.poster,.stage canvas{inset:auto 0 0 0;height:var(--film);object-position:19% 50%}
   .stage img.poster{object-position:19% 50%}
   .stage::after{content:"";position:absolute;inset:auto 0 var(--film) 0;height:calc((var(--film))*.055);transform:translateY(100%);background:linear-gradient(var(--studio),transparent);pointer-events:none}
-  .say{inset-inline:24px;max-width:none}
+  .say{inset-inline:5%;width:auto}
   #say-open,#say-hair{top:max(20px,calc((100% - var(--film) - 190px)/2))}
-  .say h1,.say h2{font-size:clamp(36px,10.6vw,64px);line-height:1.4}
   .say p{margin-top:4px}
-  .hint{bottom:16px;inset-inline:24px;text-align:start}
+  .hint{bottom:16px;inset-inline:5%;width:auto}
 }
 @media (max-width:700px){
-  .say,.hint{inset-inline:20px}
+  .say,.hint{inset-inline:5%}
 }
 /* a phone held sideways: the whole bottle, never a cut cap */
-@media (max-height:500px) and (min-aspect-ratio:1/1){.stage{height:calc(100svh - var(--head))}.stage img.poster{object-fit:contain}.say h1,.say h2{font-size:36px}#say-open,#say-hair{top:24%}.say p{margin-top:6px;font-size:17px}.hint{bottom:12px;inset-inline:48px;text-align:start}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.stage{height:calc(100svh - var(--head))}.stage img.poster{object-fit:contain}.say :is(h1,h2):has(.t){font-size:40px!important}#say-open,#say-hair{top:24%}.say p{margin-top:6px;font-size:17px}.hint{bottom:12px}}
 
 /* the phone film has no empty side, so its bottle sits elsewhere in the frame */
 @media (max-width:700px) and (orientation:portrait){.stage img.poster{object-position:33.7% 50%}}
 /* English: the film is never turned, so the words stay on its empty right side */
-@media (min-aspect-ratio:9/10){[dir=ltr] .say{inset-inline:auto max(48px,calc((100vw - 1360px)/2));width:27rem}}
-[lang=en] .say :is(h1,h2){font-size:clamp(40px,4.4vw,70px)}
-[lang=en] .shelf p{line-height:1.55}
+@media (min-aspect-ratio:9/10){[dir=ltr] :is(.say,.hint){inset-inline:auto max(4.1%,calc((100% - 1760px)/2));width:min(30rem,36%)}}
 /* names of one or two lines keep the row level */
 .shelf li{display:grid;grid-template-rows:auto auto 1fr}
-@media (min-width:861px){.shelf{grid-template-rows:auto auto auto}.shelf li{grid-template-rows:subgrid;grid-row:span 3}}
+@media (min-width:861px){.shelf{grid-template-rows:auto auto auto}.shelf li{grid-template-rows:subgrid;grid-row:span 3;row-gap:0}}
 /* no movement: one picture with its title, no long empty scroll */
 @media (prefers-reduced-motion:reduce){#opener{height:auto}.stage{position:relative}#say-hair,.hint{display:none}}
-@media (max-height:500px) and (min-aspect-ratio:1/1){[dir=ltr] .say{width:min(24rem,46vw)}[lang=en] .say :is(h1,h2){font-size:36px}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){[dir=ltr] :is(.say,.hint){width:min(24rem,46vw)}}
 .say p{text-wrap:balance}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -238,11 +248,11 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);
       </picture>
       <canvas id="c" aria-hidden="true"></canvas>
       <div class="say" id="say-open">
-        <h1>Our products</h1>
+        <h1><span class="vh">Our products</span><svg class="t" aria-hidden="true" viewBox="23 -800 6341 1060" style="--w:6.341;--b:-0.260em"><path d="M374 12C586 12 729 -135 729 -353C729 -569 587 -712 378 -712C165 -712 23 -565 23 -348C23 -132 164 12 374 12ZM395 -9C245 -9 165 -197 165 -394C165 -548 228 -691 357 -691C507 -691 586 -503 586 -306C586 -152 524 -9 395 -9ZM1008 10C1058 10 1093 -9 1122 -25L1207 -129V10L1407 -25V-45C1358 -47 1332 -50 1332 -78V-533L1132 -498V-478C1181 -477 1207 -474 1207 -445V-153C1153 -106 1102 -70 1046 -70C990 -70 974 -105 974 -157V-533L774 -498V-478C823 -477 849 -474 849 -445V-157C849 -40 917 10 1008 10ZM1716 0V-20C1672 -23 1641 -37 1641 -63V-346C1694 -381 1776 -420 1831 -420L1832 -529C1797 -529 1770 -516 1742 -500L1641 -368V-533L1441 -498V-478C1490 -477 1516 -474 1516 -444V-65C1516 -38 1485 -23 1441 -20V0ZM2381 226V206C2337 201 2306 174 2306 125V-63C2340 -28 2392 12 2465 12C2613 12 2703 -96 2703 -267C2703 -427 2617 -533 2493 -533C2467 -533 2425 -527 2393 -506L2306 -409V-533L2106 -498V-478C2155 -477 2181 -474 2181 -444V162C2181 188 2150 203 2106 206V226ZM2418 -52C2372 -52 2338 -62 2306 -96V-386C2346 -420 2389 -451 2443 -451C2517 -451 2570 -398 2570 -259C2570 -134 2527 -52 2418 -52ZM3017 0V-20C2973 -23 2942 -37 2942 -63V-346C2995 -381 3077 -420 3132 -420L3133 -529C3098 -529 3071 -516 3043 -500L2942 -368V-533L2742 -498V-478C2791 -477 2817 -474 2817 -444V-65C2817 -38 2786 -23 2742 -20V0ZM3422 12C3590 12 3700 -94 3700 -261C3700 -425 3592 -533 3423 -533C3256 -533 3145 -428 3145 -261C3145 -96 3253 12 3422 12ZM3447 -10C3342 -10 3275 -131 3275 -312C3275 -440 3314 -512 3398 -512C3504 -512 3571 -392 3571 -211C3571 -82 3531 -10 3447 -10ZM3950 12C3976 12 4019 6 4051 -16L4137 -112V10L4337 -25V-45C4288 -47 4262 -50 4262 -78V-767L4062 -732V-712C4111 -711 4137 -707 4137 -676V-459C4101 -497 4053 -533 3978 -533C3831 -533 3740 -425 3740 -254C3740 -94 3827 12 3950 12ZM4001 -70C3927 -70 3873 -125 3873 -266C3873 -394 3916 -477 4026 -477C4071 -477 4105 -467 4137 -434V-136C4097 -101 4055 -70 4001 -70ZM4574 10C4624 10 4659 -9 4688 -25L4773 -129V10L4973 -25V-45C4924 -47 4898 -50 4898 -78V-533L4698 -498V-478C4747 -477 4773 -474 4773 -445V-153C4719 -106 4668 -70 4612 -70C4556 -70 4540 -105 4540 -157V-533L4340 -498V-478C4389 -477 4415 -474 4415 -445V-157C4415 -40 4483 10 4574 10ZM5250 12C5364 12 5449 -56 5486 -171L5473 -177C5433 -95 5362 -70 5302 -70C5196 -70 5137 -148 5137 -293C5137 -419 5186 -513 5287 -513C5382 -513 5413 -434 5412 -331L5427 -328L5466 -477C5413 -514 5353 -533 5287 -533C5123 -533 5008 -417 5008 -250C5008 -94 5106 12 5250 12ZM5716 12C5790 12 5836 -38 5859 -67L5847 -80C5834 -66 5807 -50 5776 -50C5742 -50 5724 -71 5724 -113V-499H5820V-521H5724V-648H5704C5680 -577 5594 -523 5521 -516V-499H5599V-113C5599 -16 5662 12 5716 12ZM6120 12C6268 12 6364 -60 6364 -172C6364 -248 6320 -300 6177 -334L6096 -353C6026 -369 6005 -400 6005 -433C6005 -483 6053 -513 6120 -513C6227 -513 6273 -428 6271 -341L6288 -336L6325 -478C6262 -517 6207 -533 6131 -533C5989 -533 5902 -477 5902 -385C5902 -321 5945 -262 6046 -239L6148 -215C6231 -196 6260 -172 6260 -120C6260 -57 6215 -8 6129 -8C6014 -8 5949 -97 5963 -211L5947 -216L5889 -67C5956 -16 6028 12 6120 12Z"/></svg></h1>
         <p>Nine products from eloria, for hair, face and body.</p>
       </div>
       <div class="say" id="say-hair">
-        <h2>Haircare</h2>
+        <h2><span class="vh">Haircare</span><svg class="t" aria-hidden="true" viewBox="28 -800 4076 1060" style="--w:4.076;--b:-0.260em"><path d="M323 0V-20C269 -23 244 -38 244 -64V-360H557V-64C557 -38 532 -23 478 -20V0H773V-20C719 -23 694 -38 694 -64V-637C694 -663 719 -677 773 -680V-700H478V-680C532 -677 557 -663 557 -636V-380H244V-636C244 -663 269 -677 323 -680V-700H28V-680C82 -677 107 -663 107 -637V-64C107 -38 82 -23 28 -20V0ZM989 12C1043 12 1079 -3 1117 -31L1176 -114V-94C1176 -26 1216 12 1269 12C1330 12 1371 -38 1394 -67L1383 -77C1372 -66 1356 -50 1331 -50C1312 -50 1296 -59 1296 -91V-354C1296 -500 1186 -533 1082 -533C1010 -533 939 -517 881 -492L891 -337H908C944 -461 998 -513 1073 -513C1135 -513 1176 -477 1176 -373V-327L1114 -322C947 -310 814 -256 814 -133C814 -42 888 12 989 12ZM1038 -66C976 -66 941 -104 941 -167C941 -265 1024 -296 1125 -303L1176 -307V-144C1140 -88 1086 -66 1038 -66ZM1684 0V-20C1640 -23 1609 -37 1609 -63V-533L1409 -498V-478C1458 -477 1484 -474 1484 -443V-64C1484 -37 1453 -23 1409 -20V0ZM1624 -656V-669L1536 -756L1449 -668V-657L1536 -569ZM1991 0V-20C1947 -23 1916 -37 1916 -63V-346C1969 -381 2051 -420 2106 -420L2107 -529C2072 -529 2045 -516 2017 -500L1916 -368V-533L1716 -498V-478C1765 -477 1791 -474 1791 -444V-65C1791 -38 1760 -23 1716 -20V0ZM2361 12C2475 12 2560 -56 2597 -171L2584 -177C2544 -95 2473 -70 2413 -70C2307 -70 2248 -148 2248 -293C2248 -419 2297 -513 2398 -513C2493 -513 2524 -434 2523 -331L2538 -328L2577 -477C2524 -514 2464 -533 2398 -533C2234 -533 2119 -417 2119 -250C2119 -94 2217 12 2361 12ZM2792 12C2846 12 2882 -3 2920 -31L2979 -114V-94C2979 -26 3019 12 3072 12C3133 12 3174 -38 3197 -67L3186 -77C3175 -66 3159 -50 3134 -50C3115 -50 3099 -59 3099 -91V-354C3099 -500 2989 -533 2885 -533C2813 -533 2742 -517 2684 -492L2694 -337H2711C2747 -461 2801 -513 2876 -513C2938 -513 2979 -477 2979 -373V-327L2917 -322C2750 -310 2617 -256 2617 -133C2617 -42 2691 12 2792 12ZM2841 -66C2779 -66 2744 -104 2744 -167C2744 -265 2827 -296 2928 -303L2979 -307V-144C2943 -88 2889 -66 2841 -66ZM3487 0V-20C3443 -23 3412 -37 3412 -63V-346C3465 -381 3547 -420 3602 -420L3603 -529C3568 -529 3541 -516 3513 -500L3412 -368V-533L3212 -498V-478C3261 -477 3287 -474 3287 -444V-65C3287 -38 3256 -23 3212 -20V0ZM3857 12C3968 12 4056 -58 4093 -171L4080 -177C4040 -100 3972 -75 3912 -75C3804 -75 3749 -144 3745 -283C3745 -292 3746 -302 3746 -309H4104C4104 -425 4032 -533 3880 -533C3728 -533 3615 -414 3615 -249C3615 -94 3713 12 3857 12ZM3747 -329C3758 -432 3794 -513 3871 -513C3954 -513 3975 -426 3980 -329Z"/></svg></h2>
         <p>Rosemary oil, argan oil, sweet almond oil.</p>
       </div>
       <p class="hint" id="hint">Scroll down</p>
@@ -254,25 +264,25 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);
       <section class="line" aria-labelledby="l-hair">
         <div class="line-head rv"><h2 id="l-hair">Haircare</h2><p>A touch of softness and beauty.</p></div>
         <ul class="shelf">
-          <li class="rv"><img src="/products/shots/rosemary-800.webp" srcset="/products/shots/rosemary-800.webp 800w, /products/shots/rosemary-1200.webp 1200w, /products/shots/rosemary-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="eloria Rosemary Oil bottle with a black dropper"><h3>Rosemary Oil</h3><p>For fuller, more vibrant hair.</p></li>
-          <li class="rv"><img src="/products/shots/argan-800.webp" srcset="/products/shots/argan-800.webp 800w, /products/shots/argan-1200.webp 1200w, /products/shots/argan-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="eloria Argan Oil bottle with a black dropper"><h3>Argan Oil</h3><p>Hair care and hydration.</p></li>
-          <li class="rv"><img src="/products/shots/almond-800.webp" srcset="/products/shots/almond-800.webp 800w, /products/shots/almond-1200.webp 1200w, /products/shots/almond-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="eloria Sweet Almond Oil bottle with a black dropper"><h3>Sweet Almond Oil</h3><p>Shine in every drop.</p></li>
+          <li class="rv"><img src="/products/shots/rosemary-800.webp" srcset="/products/shots/rosemary-800.webp 800w, /products/shots/rosemary-1200.webp 1200w, /products/shots/rosemary-1600.webp 1600w" sizes="(max-width:860px) 90vw, 30vw" width="800" height="800" loading="lazy" decoding="async" alt="eloria Rosemary Oil bottle with a black dropper"><h3>Rosemary Oil</h3><p>For fuller, more vibrant hair.</p></li>
+          <li class="rv"><img src="/products/shots/argan-800.webp" srcset="/products/shots/argan-800.webp 800w, /products/shots/argan-1200.webp 1200w, /products/shots/argan-1600.webp 1600w" sizes="(max-width:860px) 90vw, 30vw" width="800" height="800" loading="lazy" decoding="async" alt="eloria Argan Oil bottle with a black dropper"><h3>Argan Oil</h3><p>Hair care and hydration.</p></li>
+          <li class="rv"><img src="/products/shots/almond-800.webp" srcset="/products/shots/almond-800.webp 800w, /products/shots/almond-1200.webp 1200w, /products/shots/almond-1600.webp 1600w" sizes="(max-width:860px) 90vw, 30vw" width="800" height="800" loading="lazy" decoding="async" alt="eloria Sweet Almond Oil bottle with a black dropper"><h3>Sweet Almond Oil</h3><p>Shine in every drop.</p></li>
         </ul>
       </section>
       <section class="line" aria-labelledby="l-face">
         <div class="line-head rv"><h2 id="l-face">Face &amp; Body Care</h2><p>Brighter eyes &amp; softer skin.</p></div>
         <ul class="shelf">
-          <li class="rv"><img src="/products/shots/eyegel-800.webp" srcset="/products/shots/eyegel-800.webp 800w, /products/shots/eyegel-1200.webp 1200w, /products/shots/eyegel-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="eloria Eye Contour Brightening Gel tube, 20 ml"><h3>Eye Contour Brightening Gel</h3><p>Instant brightness and freshness for the eye area.</p></li>
-          <li class="rv"><img src="/products/shots/cream-800.webp" srcset="/products/shots/cream-800.webp 800w, /products/shots/cream-1200.webp 1200w, /products/shots/cream-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="eloria Moisturizer &amp; Regeneration Cream tube with a massage-roller head"><h3>Moisturizer &amp; Regeneration Cream</h3><p>Works into your skin with the help of its massage-roller head.</p></li>
-          <li class="rv"><img src="/products/shots/turmeric-800.webp" srcset="/products/shots/turmeric-800.webp 800w, /products/shots/turmeric-1200.webp 1200w, /products/shots/turmeric-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="eloria Turmeric Skincare Cream pump bottle, 250 ml"><h3>Turmeric Skincare Cream</h3><p>Moisture and softness, never greasy.</p></li>
+          <li class="rv"><img src="/products/shots/eyegel-800.webp" srcset="/products/shots/eyegel-800.webp 800w, /products/shots/eyegel-1200.webp 1200w, /products/shots/eyegel-1600.webp 1600w" sizes="(max-width:860px) 90vw, 30vw" width="800" height="800" loading="lazy" decoding="async" alt="eloria Eye Contour Brightening Gel tube, 20 ml"><h3>Eye Contour Brightening Gel</h3><p>Instant brightness and freshness for the eye area.</p></li>
+          <li class="rv"><img src="/products/shots/cream-800.webp" srcset="/products/shots/cream-800.webp 800w, /products/shots/cream-1200.webp 1200w, /products/shots/cream-1600.webp 1600w" sizes="(max-width:860px) 90vw, 30vw" width="800" height="800" loading="lazy" decoding="async" alt="eloria Moisturizer &amp; Regeneration Cream tube with a massage-roller head"><h3>Moisturizer &amp; Regeneration Cream</h3><p>Works into your skin with the help of its massage-roller head.</p></li>
+          <li class="rv"><img src="/products/shots/turmeric-800.webp" srcset="/products/shots/turmeric-800.webp 800w, /products/shots/turmeric-1200.webp 1200w, /products/shots/turmeric-1600.webp 1600w" sizes="(max-width:860px) 90vw, 30vw" width="800" height="800" loading="lazy" decoding="async" alt="eloria Turmeric Skincare Cream pump bottle, 250 ml"><h3>Turmeric Skincare Cream</h3><p>Moisture and softness, never greasy.</p></li>
         </ul>
       </section>
       <section class="line" aria-labelledby="l-trim">
         <div class="line-head rv"><h2 id="l-trim">Trimmers &amp; Body Care</h2><p>Not one hair out of place.</p></div>
         <ul class="shelf">
-          <li class="rv"><img src="/products/shots/lady-800.webp" srcset="/products/shots/lady-800.webp 800w, /products/shots/lady-1200.webp 1200w, /products/shots/lady-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="eloria Lady Body Trimmer in pink"><h3>Lady Body Trimmer</h3><p>2-in-1: painless trim, ultra-close.</p></li>
-          <li class="rv"><img src="/products/shots/sensitive-800.webp" srcset="/products/shots/sensitive-800.webp 800w, /products/shots/sensitive-1200.webp 1200w, /products/shots/sensitive-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="eloria Sensitive Body Trimmer in black"><h3>Sensitive Body Trimmer</h3><p>A safe trim, without cuts.</p></li>
-          <li class="rv"><img src="/products/shots/noseear-800.webp" srcset="/products/shots/noseear-800.webp 800w, /products/shots/noseear-1200.webp 1200w, /products/shots/noseear-1600.webp 1600w" sizes="(max-width:860px) 100vw, 372px" width="800" height="800" loading="lazy" decoding="async" alt="eloria Nose &amp; Ear Trimmer with a clear cap"><h3>Nose &amp; Ear Trimmer</h3><p>Safe, painless trimming.</p></li>
+          <li class="rv"><img src="/products/shots/lady-800.webp" srcset="/products/shots/lady-800.webp 800w, /products/shots/lady-1200.webp 1200w, /products/shots/lady-1600.webp 1600w" sizes="(max-width:860px) 90vw, 30vw" width="800" height="800" loading="lazy" decoding="async" alt="eloria Lady Body Trimmer in pink"><h3>Lady Body Trimmer</h3><p>2-in-1: painless trim, ultra-close.</p></li>
+          <li class="rv"><img src="/products/shots/sensitive-800.webp" srcset="/products/shots/sensitive-800.webp 800w, /products/shots/sensitive-1200.webp 1200w, /products/shots/sensitive-1600.webp 1600w" sizes="(max-width:860px) 90vw, 30vw" width="800" height="800" loading="lazy" decoding="async" alt="eloria Sensitive Body Trimmer in black"><h3>Sensitive Body Trimmer</h3><p>A safe trim, without cuts.</p></li>
+          <li class="rv"><img src="/products/shots/noseear-800.webp" srcset="/products/shots/noseear-800.webp 800w, /products/shots/noseear-1200.webp 1200w, /products/shots/noseear-1600.webp 1600w" sizes="(max-width:860px) 90vw, 30vw" width="800" height="800" loading="lazy" decoding="async" alt="eloria Nose &amp; Ear Trimmer with a clear cap"><h3>Nose &amp; Ear Trimmer</h3><p>Safe, painless trimming.</p></li>
         </ul>
       </section>
     </div>

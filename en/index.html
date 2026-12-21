@@ -41,34 +41,28 @@ button{background:none;padding:0;border:0}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 #hero-ui img,#hero-ui svg{display:block;pointer-events:none;-webkit-user-drag:none}
 #hero-ui svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55}
-.pp-header{display:flex;justify-content:space-between;align-items:center;position:absolute;top:max(env(safe-area-inset-top),calc(var(--u) * 2.1));height:calc(var(--u) * 7.2);inset-inline:4% 4.2%;z-index:3;font-size:clamp(15px,min(1.7vw,3.15vh),34px)}
-.pp-logo{width:min(17.6vw,34vh);margin-inline-start:-.1vw}
+.pp-header{display:flex;justify-content:space-between;align-items:center;position:absolute;top:max(env(safe-area-inset-top),calc(var(--u) * 2.1));height:calc(var(--u) * 7.2);inset-inline:4.2%;z-index:3;font-size:clamp(15px,min(1.7vw,3.15vh),34px)}
+/* the file has 2% of air on each side of the letters: taken back, so the P stands on the page edge */
+.pp-logo{--lw:min(17.6vw,34vh);width:var(--lw);margin-inline-start:calc(var(--lw) * -.0204)}
 .pp-logo img{width:100%;height:auto}
 #pp-navigation{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:53.4%;display:flex;justify-content:flex-end;gap:1.75vw;align-items:center;font-size:.86em}
 #pp-navigation a,.pp-store,.pp-side>*{display:flex;align-items:center;min-height:44px;white-space:nowrap;gap:1vw;transition:color .3s}
-[dir=ltr] #pp-navigation{inset-inline-end:52.6%;font-size:.79em;gap:1.4vw}
+[dir=ltr] #pp-navigation{inset-inline-end:52.6%;font-size:max(14px,.79em);gap:1.4vw}
 #pp-menu-toggle{display:none}
 /* the two languages: one channel, the one in use is the lit piece. English left, Arabic right, on every page */
 .pp-langs{direction:ltr;padding:3px;border-radius:9em;background:#1b030dcc;box-shadow:inset 0 2px 5px #0c0006,inset 0 0 0 1px #dfad6273}
-#hero-ui .pp-langs{gap:0}
+#hero-ui .pp-langs{gap:0;min-height:0}
+.pp-langs a{position:relative}.pp-langs a:after{content:"";position:absolute;inset:-7px 0}
 .pp-langs>*{display:flex;align-items:center;justify-content:center;height:max(32px,1.8em);padding:0 1em .1em;border-radius:9em;white-space:nowrap;transition:color .3s,background .3s}
 .pp-langs [lang=ar]{font-family:Alexandria,sans-serif}
 .pp-langs span{background:linear-gradient(#8f3a55,#6d2340 45%,#551630);box-shadow:inset 0 1px 1px #e9a3b480,0 3px 10px #0c000680}
 .pp-langs b{font-weight:inherit}.pp-langs i{display:none;font-style:normal}
 .pp-side{display:flex;align-items:center;gap:1.9vw;font-size:.86em}
-.pp-sound{gap:.6em}
-#hero-ui .pp-sound svg{width:1.45em;height:auto;stroke-width:1.7}
-.pp-sound path{transform-origin:12px 12px;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .3s}
-.pp-sound .wave{transform:scale(.7);opacity:0}
-.pp-sound[aria-pressed="true"] .wave{transform:none;opacity:1}
-.pp-sound[aria-pressed="true"] .flat{opacity:0}
-.pp-sound[aria-pressed="true"] svg{color:var(--gold)}
-.pp-sound[data-wait] .wave{opacity:.35}
-.pp-silent{position:absolute;top:100%;inset-inline-end:0;margin:.4em 0 0;font-size:.8em;line-height:1.5;color:#fff9ee}
+[dir=ltr] .pp-side{font-size:max(14px,.79em)}
 /* the circle on the water, when it opens into the other language or the next page */
 .pp-ring{position:fixed;left:50%;transform:translate(-50%,-50%);border:1.5px solid #f7d793;border-radius:50%;pointer-events:none;z-index:9}
 .pp-leave{position:fixed;inset:0;background:#fff;z-index:8}
-.pp-title{position:absolute;top:calc(var(--u) * 33.2);inset-inline:4.2% 5%;display:flex;justify-content:space-between;align-items:flex-start;margin:0;pointer-events:none;--k:min(31vw,55vh);--k:min(31vw,calc(var(--u) * 55))}
+.pp-title{position:absolute;top:calc(var(--u) * 33.2);inset-inline:4.2% 4.2%;display:flex;justify-content:space-between;align-items:flex-start;margin:0;pointer-events:none;--k:min(31vw,55vh);--k:min(31vw,calc(var(--u) * 55))}
 #hero-ui .pp-title svg{stroke:none;height:auto;overflow:visible}
 #hero-ui .pp-line{display:none}
 /* English: both halves are set in one size, on the same two lines, each flush with the logo above it */
@@ -116,7 +110,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
 #pp-chapters [aria-current]{color:#fff9ee}
 #pp-chapters [aria-current]:after{transform:none}
 @media(hover:hover){
- #pp-navigation a:hover,.pp-store:hover,.pp-sound:hover,.pp-langs a:hover{color:var(--gold)}
+ #pp-navigation a:hover,.pp-store:hover,.pp-langs a:hover{color:var(--gold)}
  #hero-ui .pp-family button:hover img{filter:none;transform:translateY(-2%)}
  .pp-act a:hover{transform:translateY(-2px);filter:brightness(1.08)}
  #pp-discover:hover svg{transform:translateX(-22%)}
@@ -128,24 +122,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  .pp-header{font-size:clamp(13px,2.1vw,22px)}
  #hero-ui #pp-navigation{inset-inline-start:calc(20vw + 2.2vw);inset-inline-end:auto;gap:1.5vw;font-size:.9em}
  .pp-side{gap:1.4vw}
- .pp-logo{width:20vw}
+ .pp-logo{--lw:20vw}
  #pp-product,#pp-chapters{font-size:clamp(13px,1.7vw,24px)}
 }
 @media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
- .pp-header{top:max(env(safe-area-inset-top),calc(1.2 * var(--u)));inset-inline:5% 3%;font-size:clamp(14px,min(3.9vw,2.3vh),26px);gap:0}
- .pp-logo{width:min(34.5vw,21vh);margin-inline:0 auto}
- .pp-side{gap:1.6vw;font-size:1em}
- .pp-sound span,.pp-langs span,.pp-langs b{display:none}
+ .pp-header{top:max(env(safe-area-inset-top),calc(.7 * var(--u)));inset-inline:5% 3%;font-size:clamp(14px,min(3.9vw,2.3vh),26px);gap:0}
+ .pp-logo{--lw:min(34.5vw,21vh);margin-inline-end:auto}
+ .pp-side,[dir=ltr] .pp-side{gap:1.6vw;font-size:1em}
+ .pp-langs span,.pp-langs b{display:none}
  .pp-langs i{display:block}
  /* the way to the other language, always in the header */
  #hero-ui .pp-langs{padding:0;background:none;box-shadow:none}
- [dir=ltr] .pp-langs{margin-right:2.2vw}[dir=rtl] .pp-langs{margin-left:2.2vw}
+ [dir=ltr] .pp-langs{margin-right:1.2vw}[dir=rtl] .pp-langs{margin-left:1.2vw}
  .pp-langs a{height:34px;min-width:44px;padding:0 .7em .08em;font-size:min(3.7vw,20px);background:#1b030d;box-shadow:inset 0 0 0 1.5px #dfad62cc;position:relative}
  .pp-langs a:after{content:"";position:absolute;inset:-6px}
- /* the sound belongs to the water */
- #hero-ui .pp-sound{position:fixed;top:calc(var(--fam) - 53px);inset-inline-end:4%;width:44px;height:44px;min-height:0;justify-content:center;border-radius:50%;background:#2a0815b3;box-shadow:inset 0 0 0 1px #dfad6259}
- #hero-ui .pp-sound svg{width:23px}
- .pp-silent{position:fixed;top:calc(var(--fam) - 45px);inset-inline-end:calc(4% + 54px);margin:0;font-size:.86em}
  #pp-menu-toggle{order:3;width:10vw;min-width:40px;height:44px;display:grid;place-items:center}
  #pp-menu-toggle svg{width:min(6.4vw,34px);height:auto}
  .pp-store img{width:min(25vw,15vh)}
@@ -154,18 +144,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  #pp-navigation a+a{border-top:1px solid #dfad6233}
  #hero-ui[data-menu="open"] #pp-navigation{display:flex}
  /* like the computer: جمالك on the right, the drop in the middle, على راسنا on the left. The drop hangs from the long stroke of the first word. */
- #hero-ui .pp-title{display:block;inset-inline:0;top:0;--k:min(62.5vw,calc(29.6 * var(--u)))}
+ #hero-ui .pp-title{display:block;inset-inline:0;top:0;--k:min(61.2vw,calc(31.6 * var(--u)))}
  #hero-ui .pp-title svg{position:absolute;margin:0}
- #hero-ui .pp-title-first{top:calc(8.7 * var(--u));left:calc(50% - .265 * var(--k))}
+ #hero-ui .pp-title-first{top:calc(9 * var(--u));left:calc(50% - .265 * var(--k))}
  #hero-ui .pp-title-last{top:calc(44.2 * var(--u));left:calc(50% - .735 * var(--k))}
  /* English: two single lines in one size, the drop hangs from the round foot of the b */
  #hero-ui .pp-wide{display:none}#hero-ui .pp-line{display:block}
  [dir=ltr] .pp-title{--e:min(14.38vw,calc(7.6 * var(--u)))}
- #hero-ui[dir=ltr] .pp-title-first{top:calc(8.9 * var(--u));width:calc(5.892 * var(--e));left:calc(50% - 2.872 * var(--e));margin:0}
+ #hero-ui[dir=ltr] .pp-title-first{top:calc(9.3 * var(--u));width:calc(5.892 * var(--e));left:calc(50% - 2.872 * var(--e));margin:0}
  #hero-ui[dir=ltr] .pp-title-last{top:calc(53.9 * var(--u) - 0.838 * var(--e));width:calc(6.257 * var(--e));left:calc(50% - 3.129 * var(--e));margin:0}
  /* the three families, under the hero: a channel with one lit piece that slides to the chosen family */
- #pp-chapters{inset-inline:4%;bottom:auto;top:var(--fam);justify-content:space-between;gap:0;--dim:#fff9eed9;font-size:clamp(12px,min(3.35vw,1.95vh),21px);padding:3px;border-radius:9em;background:#1b030d;box-shadow:inset 0 2px 5px #0c0006,inset 0 0 0 1px #6b2a4259}
- #pp-chapters button{min-height:max(40px,5.2 * var(--u));padding:0 .82em .12em;z-index:1}
+ #pp-chapters{inset-inline:5%;bottom:auto;top:var(--fam);justify-content:space-between;gap:0;--dim:#fff9eed9;font-size:clamp(13px,min(3.85vw,2.2vh),23px);padding:3px;border-radius:9em;background:#1b030d;box-shadow:inset 0 2px 5px #0c0006,inset 0 0 0 1px #6b2a4259}
+ #pp-chapters button{min-height:max(40px,5.2 * var(--u));padding:0 .7em .12em;z-index:1}
  #pp-chapters button:after{display:none}
  .pp-mark{display:block;position:absolute;top:3px;bottom:3px;left:0;width:var(--mw,0);transform:translateX(var(--mx,0));border-radius:9em;background:linear-gradient(#8f3a55,#6d2340 45%,#551630);box-shadow:inset 0 1px 1px #e9a3b480,inset 0 -5px 9px -5px #2a0615,0 3px 10px #0c000699;transition:transform .55s cubic-bezier(.3,1.25,.5,1),width .45s cubic-bezier(.2,.8,.3,1)}
  #hero-ui{--fam:calc(71.4 * var(--u));--base:calc(4 * var(--u) + env(safe-area-inset-bottom) * .65)}
@@ -175,12 +165,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
  .pp-act{width:min(47vw,340px);gap:max(8px,.5em)}
  .pp-act a{font-size:1.16em;padding-inline:1.15em;min-height:max(46px,2.7em)}
  [dir=rtl] .pp-act a{font-size:1.02em}
- [dir=rtl] #pp-chapters{font-size:clamp(11.5px,min(3.15vw,1.85vh),20px)}
+ [dir=rtl] #pp-chapters{font-size:clamp(11px,min(3.4vw,2.1vh),22px)}[dir=rtl] #pp-chapters button{padding-inline:.5em}
 }
 @media(max-width:350px) and (orientation:portrait){
- #pp-chapters{font-size:11px}
- [dir=rtl] #pp-chapters{font-size:10.8px}[dir=rtl] #pp-chapters button{padding-inline:.5em}
- .pp-logo{width:32vw}.pp-langs a{padding-inline:.55em;min-width:40px}
+ #pp-chapters{font-size:12.4px}
+ [dir=rtl] #pp-chapters{font-size:11.2px}[dir=rtl] #pp-chapters button{padding-inline:.42em}
+ .pp-logo{--lw:32vw}.pp-langs a{padding-inline:.55em;min-width:40px}
  #pp-chapters button{padding-inline:.55em}
  #hero-ui .pp-act a{font-size:13.5px;padding-inline:1.1em;gap:.4em}
 }
@@ -344,13 +334,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <a href="/en/contact/">Contact</a>
     </nav>
     <div class="pp-side">
-      <button class="pp-sound" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.500 9.300v5.400h3.700l4.800 4V5.300l-4.800 4z"/><path class="wave" d="M15.400 9.100a4.100 4.100 0 0 1 0 5.800"/><path class="wave" d="M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="flat" d="M16.200 9.600l4.800 4.800m0-4.800-4.800 4.800"/></svg><span>Sound</span></button>
       <div class="pp-langs" role="group" aria-label="اللغة، Language"><span lang="en" aria-current="true">English</span><a class="pp-lang" href="/" lang="ar" hreflang="ar" aria-label="العربية"><b>العربية</b><i>عربي</i></a></div>
       <a class="pp-store" href="https://eloriacare.com/en/" target="_blank" rel="noopener" aria-label="The eloria store">
         <img src="/assets/eloria.svg" width="656" height="159" alt="">
       </a>
     </div>
-    <p class="pp-silent" aria-live="polite" hidden>No sound? Turn off silent mode.</p>
   </header>
   <h1 class="pp-title" aria-label="Your beauty is our crown.">
     <svg class="pp-title-first pp-wide" aria-hidden="true" viewBox="-3.0 -838.3 3349.0 2063.3"><g><path fill="currentColor" d="M515 0V-20C461 -23 435 -37 436 -63V-327L584 -591C617 -650 645 -673 702 -680V-700H515V-680C575 -674 591 -644 567 -602L426 -350L267 -605C247 -636 253 -674 302 -680V-700H18V-680C67 -674 88 -633 117 -586L298 -297V-63C298 -37 273 -23 219 -20V0ZM908 12C1076 12 1186 -94 1186 -261C1186 -425 1078 -533 909 -533C742 -533 631 -428 631 -261C631 -96 739 12 908 12ZM933 -10C828 -10 761 -131 761 -312C761 -440 800 -512 884 -512C990 -512 1057 -392 1057 -211C1057 -82 1017 -10 933 -10ZM1428 10C1478 10 1513 -9 1542 -25L1627 -129V10L1827 -25V-45C1778 -47 1752 -50 1752 -78V-533L1552 -498V-478C1601 -477 1627 -474 1627 -445V-153C1573 -106 1522 -70 1466 -70C1410 -70 1394 -105 1394 -157V-533L1194 -498V-478C1243 -477 1269 -474 1269 -445V-157C1269 -40 1337 10 1428 10ZM2134 0V-20C2090 -23 2059 -37 2059 -63V-346C2112 -381 2194 -420 2249 -420L2250 -529C2215 -529 2188 -516 2160 -500L2059 -368V-533L1859 -498V-478C1908 -477 1934 -474 1934 -444V-65C1934 -38 1903 -23 1859 -20V0ZM93 990 189 918C223 955 277 1002 361 1002C503 1002 595 894 595 723C595 563 509 457 385 457C359 457 317 463 285 484L198 581V223L-3 258V278C47 279 73 282 73 311V990ZM310 938C264 938 230 928 198 894V604C238 569 281 539 335 539C409 539 462 591 462 732C462 857 419 938 310 938ZM875 1002C986 1002 1074 932 1111 819L1098 813C1058 890 990 915 930 915C822 915 767 846 763 707C763 698 764 688 764 681H1122C1122 565 1050 457 898 457C746 457 633 576 633 741C633 896 731 1002 875 1002ZM765 661C776 558 812 477 889 477C972 477 993 564 998 661ZM1332 1002C1386 1002 1422 987 1460 959L1519 876V896C1519 964 1559 1002 1612 1002C1673 1002 1714 952 1737 923L1726 913C1715 924 1699 940 1674 940C1655 940 1639 931 1639 899V636C1639 490 1529 457 1425 457C1353 457 1282 473 1224 498L1234 653H1251C1287 529 1341 477 1416 477C1478 477 1519 513 1519 617V663L1457 668C1290 680 1157 734 1157 857C1157 948 1231 1002 1332 1002ZM1381 924C1319 924 1284 886 1284 823C1284 725 1367 694 1468 687L1519 683V846C1483 902 1429 924 1381 924ZM1975 1000C2025 1000 2060 981 2089 965L2174 861V1000L2374 965V945C2325 943 2299 940 2299 912V457L2099 492V512C2148 513 2174 516 2174 545V837C2120 884 2069 920 2013 920C1957 920 1941 885 1941 833V457L1741 492V512C1790 513 1816 516 1816 545V833C1816 950 1884 1000 1975 1000ZM2590 1002C2664 1002 2710 952 2733 923L2721 910C2708 924 2681 940 2650 940C2616 940 2598 919 2598 877V491H2694V469H2598V342H2578C2554 413 2468 467 2395 474V491H2473V877C2473 974 2536 1002 2590 1002ZM2815 1221C2925 1221 2996 1169 3065 1005L3250 571C3274 514 3298 496 3346 489V469H3170V489C3219 494 3251 515 3231 563L3096 878L2935 552C2917 515 2947 492 2980 489V469H2717V489C2760 492 2778 519 2800 564L3028 1021C2993 1075 2919 1100 2815 1100Z"/></g><g></g></svg>
@@ -398,8 +386,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <noscript><style>[data-intro="wait"] *{opacity:1!important}</style></noscript>
 </main>
-<script>(()=>{const W={n0:[.05,2.4],n1:[2.51,2.4],n2:[4.97,2.4],n3:[7.43,1.5],n4:[8.99,1.5],n5:[10.55,2.1],n6:[12.71,2.2],n7:[14.97,2.2],n8:[17.23,2.2],oil0:[19.49,.6],oil1:[20.15,.6],oil2:[20.81,.6],cream0:[21.47,.6],cream1:[22.13,.6],cream2:[22.79,.6],gel0:[23.45,.8],gel1:[24.31,.8],sink0:[25.17,1.1],sink1:[26.33,1.1],sink2:[27.49,1.1],rise0:[28.65,1.9],rise1:[30.61,1.9],tap0:[32.57,.32],tap1:[32.95,.32],tap2:[33.33,.32],tap3:[33.71,.32],tap4:[34.09,.32],tap5:[34.47,.32],wipe:[34.85,1.9]},j=["/a/drops.m4a","/a/water-and-glass.m4a"],I=[0,0,0,1,1,2,3,3,3],ie=[["oil",3],["cream",3],["gel",2],["sink",3]],re=[[2,0,1],[0,2,0],[0,1,2],[4,3,4],[3,4,3],[2,4,5],[2,0,6],[4,7,4],[2,0,8]],oe=matchMedia("(prefers-reduced-motion: reduce)");let y=null,o=!1,a=null,s,b,p,q,J=null,A=null,S=null,X=0,M=null,G=0,Y=0,Z=!1,R=null;const x=new Set,B=e=>{try{sessionStorage.ppSound=e}catch{}},ce=()=>{try{return sessionStorage.ppSound==="1"}catch{return!1}},c=()=>a.currentTime,k=e=>Math.floor(Math.random()*e),f=(e,t)=>e*(1+(Math.random()*2-1)*t);function _(){if(a)return;try{navigator.audioSession&&(navigator.audioSession.type="ambient")}catch{}a=new(window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"}),s=a.createGain(),s.gain.value=0;const e=a.createDynamicsCompressor();e.threshold.value=-9,e.ratio.value=8,e.attack.value=.004,e.release.value=.2,e.knee.value=6,s.connect(e).connect(a.destination);const t=Math.floor(a.sampleRate*2.6),n=a.createBuffer(2,t,a.sampleRate);for(let r=0;r<2;r++){const i=n.getChannelData(r);let d=0;for(let u=0;u<t;u++){const w=u/a.sampleRate,Q=.55*Math.exp(-w*1.5)+.06;d+=Q*(Math.random()*2-1-d),i[u]=w<.012?0:d*Math.exp(-w*2.9)*Math.min(1,(w-.012)/.03)}}q=a.createConvolver(),q.buffer=n,b=a.createGain(),b.gain.value=.55,b.connect(q).connect(s),p=a.createGain(),p.gain.value=0,p.connect(s),a.onstatechange=()=>g()}const $=async e=>{const t=await fetch(e);if(!t.ok)throw t.status;const n=await t.arrayBuffer();return new Promise((r,i)=>a.decodeAudioData(n,r,i))};function ee(){return J||(J=$(j[0]).then(e=>{const t=e.getChannelData(0),n=Math.min(t.length,Math.floor(e.sampleRate*.15));let r=0;for(let i=0;i<n;i++)Math.abs(t[i])>Math.abs(t[r])&&(r=i);X=r/e.sampleRate,A=e,$(j[1]).then(i=>{S=i,o&&H(4)}).catch(()=>{})}).catch(e=>{throw J=null,e}))}function l(e,{gain:t=1,pan:n=0,wet:r=.3,rate:i=1,at:d=0,soft:u=0,tone:w=0}={}){if(!A||!W[e])return null;const[Q,fe]=W[e],v=a.createBufferSource(),E=a.createGain(),C=Math.max(c(),d||0);v.buffer=A,v.playbackRate.value=i,E.gain.setValueAtTime(u?0:t,C),u&&E.gain.linearRampToValueAtTime(t,C+u);let m=v;if(w){const T=a.createBiquadFilter();T.type="lowpass",T.frequency.value=w,T.Q.value=.4,m=m.connect(T)}if(m=m.connect(E),n&&a.createStereoPanner){const T=a.createStereoPanner();T.pan.value=Math.max(-.7,Math.min(.7,n)),m=m.connect(T)}m.connect(s);const U=a.createGain();return U.gain.value=r,m.connect(U).connect(b),v.start(C,X+Q,fe),v.onended=()=>{E.disconnect(),U.disconnect()},{g:E,t:C,s:v}}function D(e,t=.35){if(!e)return;const n=c();try{e.g.gain.cancelScheduledValues(n),e.g.gain.setTargetAtTime(0,n,t/4),e.s.stop(n+t*1.6)}catch{}}function te(e,{gain:t=1,at:n=0}={}){D(M),M=l("n"+e,{gain:t,at:n,wet:I[e]===1?.22:.42,rate:f(1,.0012)}),ne()}function ne(){if(!S)return;const e=c(),t=p.gain;t.cancelScheduledValues(e),t.setTargetAtTime(N*.72,e,.06),t.setTargetAtTime(N,e+.5,.7)}const L=(e,t)=>{const[n,r]=ie[e];let i=k(r);return n+i===L.last&&(i=(i+1)%r),L.last=n+i,l(n+i,t)},N=.38;let V=null,F=0,z=0;function H(e=2){if(!S||!o)return;const t=c();p.gain.cancelScheduledValues(t),p.gain.setTargetAtTime(N,t,e/3),V||ae(t+.05,.6),clearInterval(z),z=setInterval(()=>{V&&a.state==="running"&&c()>F-1.5&&ae(F,K)},400)}const K=5;function ae(e,t){const n=a.createBufferSource(),r=a.createGain(),i=S.duration-.05;n.buffer=S,e=Math.max(c(),e),r.gain.setValueAtTime(0,e),r.gain.linearRampToValueAtTime(1,e+t),r.gain.setValueAtTime(1,e+i-K),r.gain.linearRampToValueAtTime(0,e+i),n.connect(r).connect(p),n.start(e,.03),n.stop(e+i),n.onended=()=>r.disconnect(),V=n,F=e+i-K}function g(){const e=y?.querySelector(".pp-sound");e&&(e.setAttribute("aria-pressed",String(o)),e.toggleAttribute("data-wait",o&&(!A||a?.state!=="running")))}function se(){if(Z||!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return;Z=!0;const e=y.querySelector(".pp-silent");e.hidden=!1,setTimeout(()=>{e.hidden=!0},4500)}async function ue(e){o=!0,B("1"),_(),g();const t=a.resume();clearTimeout(R),s.gain.cancelScheduledValues(c()),s.gain.setTargetAtTime(1,c(),.03);try{await Promise.all([ee(),t])}catch{o=!1,B("0"),g();return}g(),o&&(e&&(se(),window.dropAgain?.()),H(4))}function le(){o=!1,B("0"),g(),a&&(D(M),M=null,s.gain.cancelScheduledValues(c()),s.gain.setTargetAtTime(0,c(),.1),R=setTimeout(()=>{if(!o){clearInterval(z);try{V?.stop()}catch{}V=null,a.suspend()}},700))}const O=(e=.1)=>{a&&o&&(s.gain.cancelScheduledValues(c()),s.gain.setTargetAtTime(0,c(),e))};function P(){if(!o||document.hidden)return;a||_();const e=()=>{!o||document.hidden||a.state!=="running"||(s.gain.cancelScheduledValues(c()),s.gain.setTargetAtTime(1,c(),.4),ee().then(()=>{g(),H(3)}).catch(()=>{}))};a.resume().then(e,()=>{}),g()}document.addEventListener("visibilitychange",()=>{!o||!a||(clearTimeout(R),document.hidden?(O(),R=setTimeout(()=>{document.hidden&&a.suspend()},450)):P())}),addEventListener("pagehide",()=>O(.05)),addEventListener("pageshow",e=>{e.persisted&&P()});for(const e of["pointerup","keydown","touchend"])addEventListener(e,()=>{o&&a?.state!=="running"&&P()},{passive:!0});const h=()=>o&&A&&a.state==="running";window.sound={contact(e,t=e){if(x.add(e).add(t),!h())return;const n=I[e],r=x.size===9&&!x.said;if(oe.matches)return te(e,{gain:.8});if(L(n,{gain:f([.9,.95,.5,.9][n],.1),wet:.3,rate:f(n===1?.94:1,.03)}),te(e,{gain:n===3?.82:.95}),n!==3){const i=y?.dir==="rtl"?1:-1;re[e].forEach((d,u)=>l("n"+d,{gain:f(.1-u*.02,.15),rate:d<5&&d!==6?2:1,at:c()+[.46,.57,.69][u]+Math.random()*.02,pan:[i*.5,-i*.35,-i*.55][u],wet:.8,tone:4200}))}r&&(x.said=!0,setTimeout(de,2600))},release(){},rise(){h()&&l("rise"+k(2),{gain:.42,wet:.35,rate:f(1,.03),soft:.08})},drip(){h()&&l("tap"+k(6),{gain:f(.45,.3),wet:.6,rate:f(1.05,.12),pan:Math.random()*.2-.1})},touch(e){h()&&L(I[e],{gain:.4,wet:.4,rate:f(1.12,.04),tone:2600})},ring(e,t){if(!h())return;const n=performance.now(),r=e>=1;if(!r&&n-G<180)return;const i=Math.max(.35,1-Math.max(0,6e3-(n-G))/12e3);G=n;const d=Y=(Y+1+k(4))%6;l("tap"+d,{gain:r?.75:.3*i*(.5+e),pan:(t-.5)*1.2,wet:.6,rate:f(1,.1),tone:r?0:2200+e*3200})},wipe(){h()&&(l("wipe",{gain:1,wet:.5}),l("oil"+k(3),{gain:.5,wet:.6}))},leave(){h()&&(l("wipe",{gain:.7,wet:.3,rate:1.25}),O(.16))}};function de(){if(!h())return;D(M);let e=c()+.1;[0,1,2,3,4,5,6,7,8].forEach((t,n)=>{l("n"+t,{gain:.82+(n===5||n===8?.12:0),at:e,wet:.7,pan:n%2?.22:-.22}),n===8&&l("n0",{gain:.4,at:e+.03,wet:.8}),e+=[.62,.62,.93,.62,.62,1.24,.62,.78][n]||0}),ne()}window.soundUI=(e,t)=>{y=e,g(),y.querySelector(".pp-sound").addEventListener("click",()=>o?le():ue(!0),{signal:t})},ce()&&(o=!0,addEventListener("load",P))})();
-(() => {
+<script>(() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const stage = document.getElementById('stage');
   let live = null, shown = -1;
@@ -564,7 +551,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (!plainClick(event) || still.matches) return;
     event.preventDefault(); leave(a.href);
   }));
-  window.soundUI?.(ui, signal);
   }
 
   const pages = new Map();
@@ -604,7 +590,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!quiet) mask(next, 'linear-gradient(#0000,#0000)');
       window.sceneUI?.(next);
       if (!quiet) {
-        window.ripple?.(.8); window.sound?.wipe();
+        window.ripple?.(.8);
         setTimeout(() => window.openUI(1.25, false), 330);
         await ring(1150, g => { mask(next, g + ', #000 97%, #0000 100%)'); mask(old, g + ', #0000 97%, #000 100%)'); });
       } else delete next.dataset.intro;
@@ -618,7 +604,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function leave(url) {
     if (document.querySelector('.pp-leave')) return;
     const page = document.createElement('div'); page.className = 'pp-leave'; mask(page, 'linear-gradient(#0000,#0000)'); stage.append(page);
-    window.sound?.leave();
     ring(620, g => mask(page, g + ', #000 98%, #0000 100%)')).then(() => { location.href = url; });
     setTimeout(() => page.remove(), 6000);
   }
