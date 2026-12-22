@@ -5,35 +5,253 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الصفحة غير موجودة | Page not found | Para Pharma</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1f0410">
+<meta name="theme-color" content="#2b0913">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<style>
+<style>/* every size limit is written in this unit: one pixel up to a 1920 window, then it grows with the window, so a large screen shows the same page, larger */
+:root{--px:max(1px,min(100vw/1920,100svh/950));--edge-to-edge:min(91.8%,max(1760px,320svh))}
+/* ---------- the header: one place, one size and one behaviour on every page ---------- */
+.pp-header{--ink:#fff9ee;--lit:#ebc46e;--back:26,3,12;--sheet:#26060f;--rule:#dfad6233;color:var(--ink);display:flex;justify-content:space-between;align-items:center;position:absolute;top:max(env(safe-area-inset-top),calc(var(--u) * 2.1));height:calc(var(--u) * 7.2);inset-inline:4.2%;z-index:3;font-size:clamp(15px,min(1.7vw,3.15vh),34*var(--px));font-weight:500;line-height:normal}
+[data-tone=light] .pp-header{--ink:#2a0a16;--lit:#7a2a42;--back:255,255,255;--sheet:#fff;--rule:#ecdfe4}
+/* the file has 2% of air on each side of the letters: taken back, so the P stands on the page edge */
+.pp-logo{--lw:min(17.6vw,34vh);width:var(--lw);margin-inline-start:calc(var(--lw) * -.0204)}
+.pp-header img{display:block;pointer-events:none;-webkit-user-drag:none}
+.pp-logo{position:relative}.pp-logo:after{content:"";position:absolute;inset:-10px 0}
+.pp-logo img{width:100%;height:auto}
+#pp-navigation{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:53.4%;display:flex;justify-content:flex-end;gap:1.75vw;align-items:center;font-size:max(min(16px,1.62vw),.86em)}
+#pp-navigation a,.pp-store,.pp-side>*{display:flex;align-items:center;min-height:44px;white-space:nowrap;gap:1vw;transition:color .3s}
+#pp-navigation a{position:relative}
+#pp-navigation [aria-current]:after{content:"";position:absolute;inset:auto 0 calc(50% - 1em);height:2px;background:var(--lit)}
+[dir=ltr] #pp-navigation{inset-inline-end:52.6%;font-size:max(min(16px,1.46vw),.79em);gap:1.4vw}
+#pp-menu-toggle{display:none;color:inherit}
+#pp-menu-toggle svg{display:block;pointer-events:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.55}
+/* the two languages: one channel, the one in use is the lit piece. English left, Arabic right, on every page */
+.pp-langs{direction:ltr;padding:3px;border-radius:9em;background:#1b030dcc;box-shadow:inset 0 2px 5px #0c0006,inset 0 0 0 1px #dfad6273}
+[data-tone=light] .pp-langs{background:#f6eef1;box-shadow:inset 0 0 0 1px #d9c3cc}
+.pp-side .pp-langs{gap:0;min-height:0}
+.pp-langs a{position:relative}.pp-langs a:after{content:"";position:absolute;inset:-7px 0}
+.pp-langs>*{display:flex;align-items:center;justify-content:center;height:max(32px,1.8em);padding:0 1em .1em;border-radius:9em;white-space:nowrap;transition:color .3s,background .3s}
+.pp-langs [lang=ar]{font-family:Alexandria,sans-serif}.pp-langs [lang=en]{font-family:Inter,sans-serif}
+.pp-langs span{color:#fff9ee;background:linear-gradient(#8f3a55,#6d2340 45%,#551630);box-shadow:inset 0 1px 1px #e9a3b480,0 3px 10px #0c000680}
+[data-tone=light] .pp-langs span{box-shadow:inset 0 1px 1px #e9a3b480}
+.pp-langs b{font-weight:inherit}.pp-langs i{display:none;font-style:normal}
+.pp-side{display:flex;align-items:center;gap:1.9vw;font-size:max(min(16px,1.62vw),.86em)}
+[dir=ltr] .pp-side{font-size:max(min(16px,1.46vw),.79em)}
+.pp-store img{width:min(12.4vw,24vh);height:auto}
+.pp-store .on-light,[data-tone=light] .pp-store .on-dark{display:none}
+[data-tone=light] .pp-store .on-light{display:block}
+@media(hover:hover){#pp-navigation a:hover,.pp-store:hover,.pp-langs a:hover{color:var(--lit)}}
+/* at the top it is part of the picture; further down it waits above the window and comes back on the way up */
+.pp-header:after{content:"";position:absolute;inset:-60px -4.58% -36px;background:linear-gradient(rgb(var(--back)) 66%,rgb(var(--back),.8) 80%,rgb(var(--back),0));z-index:-1;opacity:0;transition:opacity .4s;pointer-events:none}
+:is([data-head="away"],[data-head="shown"]) .pp-header{position:fixed;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+:is([data-head="away"],[data-head="shown"]) .pp-header:after{opacity:1}
+[data-head="away"]:not([data-menu]) .pp-header:not(:focus-within){transform:translateY(-250%)}
+@media(max-width:1100px) and (min-aspect-ratio:6/5){.pp-logo{--lw:min(15.4vw,34vh)}}
+@media(max-aspect-ratio:6/5){
+ .pp-header{font-size:clamp(13px,2.1vw,22*var(--px))}
+ .pp-header #pp-navigation{inset-inline-start:calc(20vw + 2.2vw);inset-inline-end:auto;gap:1.5vw;font-size:.9em}
+ .pp-side{gap:1.4vw}
+ .pp-logo{--lw:20vw}
+}
+@media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait),(max-height:480px) and (orientation:landscape){
+ .pp-header{top:max(env(safe-area-inset-top),calc(.7 * var(--u)));inset-inline:5% 3%;font-size:clamp(14px,min(3.9vw,2.3vh),26*var(--px));gap:0}
+ .pp-logo{--lw:min(34.5vw,21vh);margin-inline-end:auto}
+ .pp-side,[dir=ltr] .pp-side{gap:1.6vw;font-size:1em}
+ .pp-langs span,.pp-langs b{display:none}
+ .pp-langs i{display:block}
+ /* the way to the other language, always in the header */
+ .pp-side .pp-langs,[data-tone=light] .pp-side .pp-langs{padding:0;background:none;box-shadow:none}
+ [dir=ltr] .pp-langs{margin-right:1.2vw}[dir=rtl] .pp-langs{margin-left:1.2vw}
+ .pp-langs a{height:34px;min-width:44px;padding:0 .7em .08em;font-size:clamp(13px,4vw,20*var(--px));background:#1b030d;box-shadow:inset 0 0 0 1.5px #dfad62cc;position:relative}
+ [data-tone=light] .pp-langs a{background:#fff;color:#651d32;box-shadow:inset 0 0 0 1.5px #651d32}
+ .pp-langs a:after{content:"";position:absolute;inset:-6px}
+ #pp-menu-toggle{order:3;width:10vw;min-width:44px;height:44px;margin-inline-end:-2px;display:grid;place-items:center}
+ #pp-menu-toggle svg{width:min(6.4vw,34*var(--px));height:auto}
+ .pp-store img{width:min(25vw,15vh)}
+ /* the menu: one solid sheet over the full width, with the header. The page behind it goes quiet */
+ .pp-header #pp-navigation{display:none;font-size:1.3em;top:100%;inset-inline:-5vw -3vw;gap:0;transform:none;flex-direction:column;align-items:stretch;background:var(--sheet);padding:6px 5vw 14px;box-shadow:0 0 0 100vmax #170109c7;clip-path:inset(0 0 -100vmax 0);animation:pp-sheet .24s ease-out}
+ [data-menu="open"] .pp-header:before{content:"";position:absolute;inset:-80px -5vw 0 -5vw;background:var(--sheet);z-index:-1}
+ #pp-menu-toggle path{transition:transform .25s ease}#pp-menu-toggle path:first-child{transform-origin:14px 10px}#pp-menu-toggle path:last-child{transform-origin:14px 18px}
+ [data-menu="open"] #pp-menu-toggle path:first-child{transform:translateY(4px) rotate(45deg)}[data-menu="open"] #pp-menu-toggle path:last-child{transform:translateY(-4px) rotate(-45deg)}
+ #pp-navigation a{padding:.45em 0;min-height:60px}
+ #pp-navigation a+a{border-top:1px solid var(--rule)}
+ #pp-navigation [aria-current]:after{inset:auto auto calc(50% - 1.05em) 0;inset-inline:0 auto;width:1.6em}
+ [data-menu="open"] .pp-header #pp-navigation{display:flex}
+}
+@media(max-width:350px) and (orientation:portrait){.pp-logo{--lw:32vw}.pp-langs a{padding-inline:.55em;min-width:40px}#pp-menu-toggle{min-width:40px}}
+@media(max-height:480px) and (orientation:landscape){
+ .pp-header{top:8px;inset-inline:max(4.1%,env(safe-area-inset-right)) max(3.6%,env(safe-area-inset-left));font-size:16px}
+ .pp-logo{--lw:122px}.pp-store img{width:92px}.pp-side,[dir=ltr] .pp-side{gap:14px}
+ .pp-langs a{font-size:15px}#pp-menu-toggle{width:44px}#pp-menu-toggle svg{width:26px}
+ .pp-header #pp-navigation{font-size:20px;flex-direction:row;justify-content:space-between;padding-bottom:10px}
+ #pp-navigation a{min-height:52px}#pp-navigation a+a{border-top:0}
+}
+@keyframes pp-sheet{from{opacity:0}}
+/* ---------- the bed of the pool: every page ends here ---------- */
+.floor{position:relative;width:var(--page);margin:calc(24 * var(--v)) auto 0;min-height:calc(112 * var(--v));display:flex;flex-direction:column;justify-content:flex-end;gap:calc(7 * var(--v));padding-bottom:max(calc(3 * var(--v)),env(safe-area-inset-bottom));color:#fff9ee}
+.floor-talk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,26*var(--px));align-items:start;font-size:clamp(16px,1.2vw,21*var(--px));line-height:1.75;font-weight:400}
+.floor-door{grid-column:span 2}
+.floor-door h2{margin:0;font-size:min(5.1vw,calc(9 * var(--v)));line-height:1;font-weight:400;color:inherit}
+.floor-door .t{display:block;overflow:visible;fill:#fff9ee;stroke:none;width:calc(var(--w) * 1em);height:auto;margin-bottom:.02em}
+.floor-door p{margin:calc(1.2 * var(--v)) 0 0;max-width:25em;text-wrap:balance}
+.floor-who{list-style:none;margin:0;padding:0;display:grid;gap:.9em}
+.floor-who a{display:block}
+.floor-who b,.floor-who span{display:block}
+.floor-who b{font-weight:500;font-size:1.12em;text-decoration:underline;text-decoration-color:#ebc46e80;text-decoration-thickness:1.5px;text-underline-offset:.4em}
+.floor address{font-style:normal}
+.floor a{text-decoration:none;color:inherit}
+.floor-name{display:block;position:relative;margin-top:calc(var(--lamp,80) * 1px);width:100%;aspect-ratio:575.3/102.5}
+.floor-name img{display:block;position:absolute;width:104.29%;max-width:none;height:auto;left:-2.14%;top:-12%;transition:opacity .5s}
+.live .floor-name img{opacity:0}
+.floor-legal{display:flex;flex-wrap:wrap;gap:.4em 2.4em;align-items:center;font-size:clamp(16px,1.05vw,18*var(--px));line-height:1.5;font-weight:400;color:#fff9eee0}
+.floor-pages{display:flex;gap:1.6em;margin-inline-end:auto}
+.floor-legal a{display:inline-flex;align-items:center;min-height:44px}
+.floor a:focus-visible{outline:2px solid #ebc46e;outline-offset:5px}
+.floor-talk,.floor-legal{text-shadow:0 0 12px #24040fc7,0 0 4px #24040f8c}
+@media(hover:hover){.floor a:hover b{color:#ffe7ae;text-decoration-color:#ebc46e}.floor-legal a:hover{color:#ebc46e}}
+@media(max-width:1180px){.floor-talk{grid-template-columns:repeat(2,minmax(0,1fr)) auto auto;column-gap:3vw}.floor address{white-space:nowrap}}
+@media(max-height:480px) and (orientation:landscape){.floor-talk{grid-template-columns:1fr 1fr;row-gap:22px}}
+@media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
+ .floor{margin-top:calc(20 * var(--v));min-height:calc(108 * var(--v));gap:calc(4.6 * var(--v))}
+ .floor-door{grid-column:auto}
+ .floor-talk{grid-template-columns:1fr;gap:max(14px,calc(2.6 * var(--v)));font-size:clamp(16px,4.3vw,30*var(--px));line-height:1.62}
+ .floor-who{grid-template-columns:1.14fr 1fr;gap:10px}
+ .floor-who b{white-space:nowrap;font-size:1.04em}
+ .floor-door h2{font-size:min(11.5vw,calc(8 * var(--v)))}
+ .floor-door .t{max-width:100%}
+ .floor-legal{font-size:16px;gap:.2em 1.6em}
+ .floor-pages{width:100%;gap:1.5em}
+}
+/* ---------- the end of an inner page: the page stops, the pool begins ---------- */
+.end{position:relative;display:flow-root;--gold:#ebc46e;background:linear-gradient(#a3405f 0,#6f1a32 10%,#58162b 38%,#38101f 70%,#1e060f) 0 58px/100% calc(100% - 58px) no-repeat}
+.end>canvas{position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 64px);pointer-events:none;z-index:1}
+.end .floor{z-index:2}
+.end[data-pool=deep]{background:none}
+.end[data-pool=deep]>canvas{top:0;height:100%}
+.end[data-pool=deep] .floor{margin-top:calc(10 * var(--v));min-height:calc(84 * var(--v))}
+/* ---------- from page to page: the pool rises over the old page and leaves the new one behind it ---------- */
+@view-transition{navigation:auto}
+html[data-wave]::view-transition{background:linear-gradient(#7d2440,#571029 45%,#36091c)}
+html[data-wave]::view-transition-group(root){animation:none}
+html[data-wave]::view-transition-image-pair(root){isolation:auto;filter:drop-shadow(0 2.5px 0 #f0cf8e) drop-shadow(0 -2px 0 #c76f88)}
+html[data-wave]::view-transition-old(root),html[data-wave]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html[data-wave=turn]::view-transition-image-pair(root){filter:none}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 @font-face{font-family:Alexandria;src:url(/a/Alexandria.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Inter;src:url(/a/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(/a/Inter-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-*{box-sizing:border-box;margin:0}
-html{color-scheme:dark;overflow-x:clip;background:#1f0410}
-body{min-height:100svh;background:#1f0410 url(/img/contact/pool.webp) 50% 100%/cover;color:#fff9ee;font:400 18px/1.8 Alexandria,system-ui,sans-serif;display:flex;flex-direction:column}
-[lang=en]{font-family:Inter,Alexandria,system-ui,sans-serif;line-height:1.6}
-header{padding:clamp(20px,3svh,32px) 4.1% 0}
-header img{display:block;width:clamp(150px,17.6vw,260px);height:auto}
-main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:12svh 4.1% 40px;max-width:1500px;width:100%;margin-inline:auto}
-section{display:grid;align-content:start;justify-items:start;gap:14px}
-section[lang=en]{justify-self:end;min-width:min(100%,25em)}
-h1,h2{position:relative;font-size:clamp(33px,3.7vw,64px);line-height:1;font-weight:400}
+@font-face{font-family:Inter;src:url(/a/Inter-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{
+  --ink:#2a0a16;--text:#4b343d;--wine:#651d32;--light:#fff9ee;--gold:#ebc46e;
+  --face:Alexandria,system-ui,sans-serif;--lead:1.85;
+  /* one edge for everything: header, titles, pictures, text and the golden name */
+  --page:var(--edge-to-edge);--gap:clamp(92px,11.5vw,220*var(--px));--between:clamp(10px,1.4vw,26*var(--px));
+  /* three sizes of text. Everything larger is drawn in the lettering of the home headline */
+  --t-lead:clamp(20px,1.75vw,32*var(--px));--t-body:clamp(17px,1.28vw,22*var(--px));--t-small:clamp(16px,1.12vw,19*var(--px));
+  --d-1:min(8.4vw,150*var(--px));--d-2:min(5vw,90*var(--px));--d-3:min(3.5vw,62*var(--px));
+}
+[lang=en]{--face:Inter,Alexandria,system-ui,sans-serif;--lead:1.62}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{font:400 var(--t-body)/var(--lead) var(--face);color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#site{position:relative;--u:1svh;--v:1svh}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{font-weight:400;color:var(--wine)}
+p{text-wrap:pretty}
+img{display:block;max-width:100%}
+a,button{color:inherit;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offset:5px}
+[data-tone=dark] .pp-header :focus-visible,.end :focus-visible,[data-dark] :focus-visible{outline-color:var(--gold)}
+.page{width:var(--page);margin-inline:auto}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.t{display:block;overflow:visible;width:calc(var(--w) * 1em);max-width:100%;height:auto;fill:currentColor}
-a.go{margin-top:14px;display:inline-flex;align-items:center;min-height:52px;padding:0 1.6em .1em;border-radius:9em;font-weight:500;text-decoration:none;color:#fff9ee;background:linear-gradient(176deg,#84344f,#692340 48%,#551931);box-shadow:inset 0 1px 0 #d98ea266,0 10px 24px -12px #000000b3}
-a:focus-visible{outline:2px solid #ebc46e;outline-offset:4px}
-@media (max-width:700px){main{grid-template-columns:1fr;padding-top:7svh;gap:44px;align-content:start}section[lang=en]{justify-self:stretch;min-width:0}}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.nw{white-space:nowrap}
+.skip{position:fixed;z-index:40;top:8px;inset-inline-start:8px;background:var(--wine);color:#fff;padding:12px 20px;transform:translateY(-200%)}
+.skip:focus{transform:none}
+/* headings: every word is a drawing with the baseline of a letter, so they break and balance like text */
+.w{display:block;line-height:1.02;word-spacing:-.03em;text-wrap:balance}
+[lang=ar] .w{line-height:1.3;word-spacing:0}
+.w .t{display:inline-block;width:calc(var(--w) * 1em);height:auto;margin-block:-.5em;vertical-align:calc(var(--b) + .5em);fill:currentColor;overflow:visible}
+/* the button of the home page */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:1.5em;min-height:max(56px,2.5em);padding:0 1.5em .1em;border-radius:9em;font:500 var(--t-body)/1.3 var(--face);white-space:nowrap;transition:transform .35s cubic-bezier(.2,.8,.3,1),filter .35s;color:#3a0a18;background:linear-gradient(176deg,#f7e0a0,#eecb7b 42%,#e2b45c);box-shadow:inset 0 1px 0 #fff6da}
+.btn svg{flex:none;width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn:active{transform:scale(.97);filter:brightness(.94);transition-duration:.08s}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}}
+/* the first picture fills the window */
+.open{position:relative;height:100svh;min-height:300px;overflow:clip;background:#2b0913;color:var(--light)}
+.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open h1{color:var(--light)}
+.open:after{content:"";position:absolute;inset:0 0 auto;height:27%;background:linear-gradient(#1a030cc4,#1a030c73 46%,#1a030c00);pointer-events:none}
+.open-text{position:absolute;z-index:1;inset-inline:calc((100% - var(--page)) / 2)}
+@media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
+ :root{--page:90%;--gap:clamp(84px,24vw,170*var(--px));--t-lead:clamp(20px,5.3vw,34*var(--px));--t-body:clamp(17px,4.5vw,28*var(--px));--t-small:clamp(16px,4.1vw,24*var(--px));--d-1:min(15.4vw,130*var(--px));--d-2:min(11.4vw,96*var(--px));--d-3:min(9.4vw,80*var(--px))}
+}
+
+html,body{background:#1e060f}
+.lost{color:var(--light);min-height:100svh;overflow:clip;display:flex;flex-direction:column;background:linear-gradient(#5a1830,#3a1022 55%,#1e060f)}
+.lost :is(h1,h2){color:var(--light);font-size:min(5.6vw,10.4svh)}
+[lang=ar] .lost h1{font-size:min(5.4vw,10svh)}
+.lost main{width:var(--page);margin:0 auto;padding-top:17svh;display:grid;grid-template-columns:1fr 1fr;gap:36px 6vw}
+.lost section{display:flex;flex-direction:column;align-items:flex-start}
+.lost .btn{margin-top:auto}
+.lost section p{font-size:var(--t-lead);margin:.7em 0 1.3em}
+.lost section[lang=en]{font-family:Inter,Alexandria,sans-serif}.lost section[lang=en] .btn{font-family:inherit}
+.lost section[lang=en] .w{line-height:1.02;word-spacing:-.03em}
+.lost main{position:relative;z-index:2}
+.lost .end{position:static;flex:1;display:flex;align-items:flex-end}
+.lost .end[data-pool=deep] .floor{min-height:0;margin-top:0}
+@media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
+ .lost main{grid-template-columns:1fr;padding-top:max(76px,12svh);gap:5svh}
+ .lost :is(h1,h2),[lang=ar] .lost h1{font-size:min(10.6vw,7.4svh)}
+ .lost .end[data-pool=deep] .floor{margin-top:6svh}
+}
 </style>
+<script>(() => {
+  const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const page = u => { try { return new URL(u, location.href).pathname.replace(/^\/en(?=\/)/, ''); } catch { return ''; } };
+  const soft = t => (t = Math.min(1, Math.max(0, t)), t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
+  // one waterline at one moment, from the left edge to the right: it climbs like a wave, one side ahead of the other
+  const line = (t, w, h, flip, back) => { const out = [], a = h * .034 * Math.sin(Math.PI * Math.min(1, Math.max(0, t)));
+    for (let i = 0; i <= 22; i++) { const u = i / 22, x = flip ? 1 - u : u, y = (1 - soft(t * 1.22 - .22 * x)) * (h * 1.12) - h * .06 + a * (Math.sin(x * 7.4 - t * 9) + .55 * Math.sin(x * 15 + t * 13)); out.push([u * w, back ? h - y : y]); }
+    return out; };
+  const cut = (pts, w, edge) => 'polygon(' + [[-9, edge], ...pts.map((p, i) => [i ? i === pts.length - 1 ? w + 9 : p[0] : -9, p[1]]), [w + 9, edge]].map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',') + ')';
+  addEventListener('pagereveal', async e => {
+    const v = e.viewTransition; if (!v) return;
+    if (still.matches) { v.skipTransition(); return; }
+    const act = window.navigation && navigation.activation, from = act && act.from ? act.from.url : document.referrer, turn = !!from && page(from) === page(location.href) && new URL(from).pathname !== location.pathname;
+    const back = !!act && act.navigationType === 'traverse' && act.from && act.entry.index < act.from.index;
+    root.dataset.wave = turn ? 'turn' : '';
+    try {
+      await v.ready;
+      const w = innerWidth, h = Math.max(innerHeight, document.documentElement.clientHeight) * 1.04, flip = root.dir === 'rtl', on = (which, frames, o) => root.animate({clipPath: frames}, {fill: 'both', easing: 'linear', pseudoElement: '::view-transition-' + which + '(root)', ...o});
+      if (turn) {
+        const b = document.querySelector('.pp-langs'), r = b && b.getBoundingClientRect(), x = r ? r.left + r.width / 2 : w / 2, y = r ? r.top + r.height / 2 : 0, far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) * 1.05, f = [];
+        for (let i = 0; i <= 24; i++) { const k = (1 - Math.pow(1 - i / 24, 2.1)) * far; f.push(`ellipse(${k.toFixed(1)}px ${(k * (.5 + .5 * i / 24)).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`); }
+        on('new', f, {duration: 780});
+      } else {
+        const N = 26, GAP = .30, FROM = .13, TO = 1.24, a = [], b = [];
+        for (let i = 0; i <= N; i++) { const t = FROM + i / N * (TO - FROM); a.push(cut(line(t, w, h, flip, back), w, back ? h * 1.1 : -h * .1)); b.push(cut(line(t - GAP, w, h, flip, back), w, back ? -h * .1 : h * 1.1)); }
+        on('old', a, {duration: 900}); on('new', b, {duration: 900});
+      }
+      await v.finished;
+    } catch {}
+    delete root.dataset.wave;
+  });
+})();
+</script>
 </head>
 <body>
-<header><a href="/" aria-label="بارا فارما، الصفحة الرئيسية" style="display:inline-block"><img src="/img/parapharma-en.svg" width="583" height="106" alt="Para Pharma"></a></header>
-<main>
-  <section><h1><span class="vh">هذه الصفحة غير موجودة.</span><svg class="t" aria-hidden="true" viewBox="28 -800 9458 1065" style="--w:9.458;--b:-0.265em"><path d="M202 -71V-84L115 -171L28 -83V-72L115 17ZM410 -460H398L377 -329C335 -257 312 -194 312 -126C312 -48 348 13 451 13C516 13 595 -11 637 -36L670 -122C710 -229 683 -308 596 -371L603 -407ZM668 -157C637 -145 563 -126 480 -126C374 -126 336 -152 336 -188C336 -226 377 -279 417 -321C574 -288 640 -232 668 -157ZM627 -612C627 -613 627 -623 627 -624L555 -696L490 -630L424 -696L352 -623V-613L424 -540L490 -606L555 -540ZM955 -497H940L905 -370C1026 -302 1105 -209 1119 -156C1051 -144 944 -138 896 -138C778 -138 782 -176 772 -225H757C754 -187 751 -138 751 -114C751 -36 784 1 867 1C924 1 1018 -17 1086 -44L1115 -109C1159 -206 1138 -289 1079 -369L1097 -402L957 -495C956 -496 956 -496 955 -497ZM1589 0C1621 0 1638 -17 1638 -49V-139H1553C1549 -311 1466 -386 1382 -386C1298 -386 1215 -303 1215 -159C1215 -60 1264 0 1345 0H1523C1463 96 1329 163 1192 173V188L1385 265C1453 187 1512 106 1538 0ZM1230 -197C1230 -237 1278 -258 1338 -258C1409 -258 1493 -220 1523 -139H1345C1274 -139 1230 -162 1230 -197ZM1737 -294C1836 -294 1916 -219 2025 -181C1940 -151 1835 -139 1675 -139H1640C1608 -139 1591 -122 1591 -90V0C1696 0 1775 -25 1861 -93C1901 -125 1954 -159 2070 -159H2182L2217 -252L2213 -263H2160C1988 -263 1901 -420 1780 -420C1740 -420 1705 -403 1671 -374L1639 -289L1645 -281C1679 -288 1711 -294 1737 -294ZM1982 175C1983 175 1983 164 1982 163L1905 86L1828 164V175L1905 252ZM2640 0C2672 0 2689 -17 2689 -49V-139H2604C2600 -311 2517 -386 2433 -386C2349 -386 2266 -303 2266 -159C2266 -60 2315 0 2396 0H2574C2514 96 2380 163 2243 173V188L2436 265C2504 187 2563 106 2589 0ZM2281 -197C2281 -237 2329 -258 2389 -258C2460 -258 2544 -220 2574 -139H2396C2325 -139 2281 -162 2281 -197ZM2770 -144C2751 -140 2729 -139 2691 -139C2659 -139 2643 -123 2643 -91V0C2682 0 2717 -6 2735 -14L2779 -107L2843 -75C2913 -40 2981 -19 3077 -5C3105 -53 3126 -90 3142 -135L3145 -143C3188 -273 3122 -411 3015 -411C2941 -411 2877 -342 2823 -243ZM2823 -215 2831 -229C2855 -271 2893 -305 2940 -305C3014 -305 3093 -234 3108 -127C3038 -139 2927 -170 2823 -215ZM3506 -275C3557 -212 3616 -139 3635 -83C3591 41 3471 116 3302 132V147L3494 225C3584 125 3655 -27 3655 -152C3655 -156 3654 -160 3654 -164C3661 -162 3669 -161 3676 -161C3734 -161 3768 -227 3810 -299C3814 -306 3826 -326 3830 -334L3902 -324V-418H3872C3811 -328 3778 -279 3725 -279C3677 -279 3632 -319 3572 -393L3571 -392V-393H3556ZM3968 0C4000 0 4016 -16 4016 -48V-139C3929 -139 3903 -142 3903 -221V-418H3876L3822 -336V-325L3842 -161C3855 -55 3898 0 3966 0ZM3974 173C3974 172 3974 162 3974 161L3902 89L3837 155L3771 89L3699 162V172L3771 245L3837 179L3902 245ZM4017 -139C3988 -139 3968 -133 3968 -100V0C4122 0 4313 -26 4439 -69L4493 -172L4486 -184L4448 -176C4377 -163 4319 -157 4271 -157C4092 -157 4054 -232 4054 -261C4054 -296 4110 -341 4212 -341C4292 -341 4355 -313 4391 -282L4402 -288C4391 -339 4358 -469 4231 -469C4108 -469 4040 -347 4040 -248C4040 -203 4054 -167 4076 -139C4057 -139 4037 -139 4017 -139ZM4309 -640C4310 -640 4310 -651 4309 -652L4232 -729L4155 -651V-640L4232 -563ZM5068 -75 5106 -182C5129 -64 5163 0 5243 0C5275 0 5291 -16 5291 -49V-139C5213 -139 5177 -149 5164 -240L5121 -559H5106L5063 -449L4953 -386C4850 -330 4806 -250 4806 -175C4806 -103 4847 -44 4933 -44C4970 -44 5017 -54 5068 -75ZM4959 -172C4887 -172 4849 -201 4828 -240L5077 -355L5102 -207C5103 -203 5103 -199 5104 -195C5052 -178 4999 -172 4959 -172ZM5105 -673C5105 -674 5105 -684 5105 -685L5033 -757L4968 -691L4903 -757L4831 -684V-674L4903 -601L4968 -666L5033 -601ZM5893 0C5925 0 5942 -17 5942 -49V-139C5800 -139 5757 -144 5744 -183H5808V-184H5838L5873 -278L5869 -287H5822C5634 -287 5555 -420 5441 -420C5391 -420 5348 -394 5324 -374L5292 -288L5298 -281C5314 -283 5362 -294 5397 -294C5472 -294 5552 -243 5651 -210C5574 -168 5482 -139 5331 -139H5293C5261 -139 5244 -122 5244 -90V0C5354 0 5436 -21 5525 -107C5577 -157 5607 -183 5703 -183H5718V-171C5718 -60 5747 0 5893 0ZM6372 0C6404 0 6421 -17 6421 -49V-139C6362 -139 6310 -141 6266 -144C6313 -184 6343 -234 6343 -302C6343 -396 6286 -455 6202 -455C6087 -455 5988 -343 5988 -232C5988 -197 5998 -166 6015 -140C5992 -139 5969 -139 5944 -139C5911 -139 5895 -123 5895 -90V0C5933 0 5958 -3 5991 -12L6106 -61C6183 -19 6286 0 6372 0ZM6247 -626C6248 -626 6248 -637 6247 -638L6170 -715L6093 -637V-626L6170 -549ZM6003 -259C6032 -302 6092 -333 6156 -333C6243 -333 6307 -275 6297 -194L6175 -156C6085 -174 6034 -206 6003 -259ZM6590 -230 6587 -284H6570L6558 -194C6556 -181 6555 -168 6555 -157C6521 -148 6467 -139 6422 -139C6389 -139 6373 -123 6373 -90V0C6429 0 6483 -16 6523 -41L6555 -136C6561 -47 6619 0 6738 0H6739C6854 0 6980 -15 7082 -43C7129 -17 7180 0 7243 0C7275 0 7292 -17 7292 -49V-139C7245 -139 7206 -142 7173 -149L7187 -175C7239 -269 7166 -411 7015 -411C6882 -411 6776 -300 6671 -147C6618 -158 6592 -182 6590 -230ZM6689 -144C6765 -241 6853 -293 6953 -293C7066 -293 7140 -227 7175 -180C7083 -155 6944 -139 6794 -139H6783C6746 -139 6715 -140 6689 -144ZM7293 -139C7265 -139 7245 -119 7245 -91V0C7292 0 7337 -21 7360 -35C7402 -133 7435 -308 7435 -426V-525L7463 -562L7424 -748H7409L7343 -659L7366 -144C7337 -141 7312 -139 7293 -139ZM7661 -748H7646L7579 -659L7604 16H7621L7660 -137C7668 -166 7672 -195 7672 -225V-524L7700 -562ZM8129 -460H8117L8096 -329C8054 -257 8031 -194 8031 -126C8031 -48 8067 13 8170 13C8235 13 8314 -11 8356 -36L8389 -122C8429 -229 8402 -308 8315 -371L8322 -407ZM8387 -157C8356 -145 8282 -126 8199 -126C8093 -126 8055 -152 8055 -188C8055 -226 8096 -279 8136 -321C8293 -288 8359 -232 8387 -157ZM8492 -223H8477C8473 -182 8469 -133 8469 -108C8469 -19 8509 4 8570 4C8638 4 8713 -24 8755 -48L8787 -149L8793 -134C8832 -34 8861 0 8917 0C8949 0 8966 -17 8966 -49V-139C8902 -139 8876 -151 8855 -212L8759 -497H8744L8690 -395L8782 -160C8732 -149 8667 -135 8604 -135C8522 -135 8499 -160 8492 -223ZM8824 -668C8825 -668 8825 -679 8824 -680L8747 -757L8670 -679V-668L8747 -591ZM9123 -489 9115 -482 9098 -393C9035 -357 8998 -284 8998 -210C8998 -183 9002 -160 9012 -140C8997 -139 8982 -139 8967 -139C8934 -139 8918 -123 8918 -90V0C8980 0 9040 -14 9095 -38L9418 25L9470 -98C9521 -215 9447 -325 9323 -403L9331 -438ZM9154 -342C9223 -342 9288 -272 9273 -202C9246 -182 9202 -165 9146 -154L9011 -225C9047 -309 9104 -342 9154 -342ZM9289 -194C9311 -231 9315 -265 9306 -294C9391 -235 9447 -160 9457 -100L9241 -133C9261 -153 9277 -173 9289 -194Z"/></svg></h1><p>ربما تغيّر عنوانها.</p><a class="go" href="/">إلى الصفحة الرئيسية</a></section>
-  <section lang="en" dir="ltr"><h2><span class="vh">This page is not here.</span><svg class="t" aria-hidden="true" viewBox="29 -800 10128 1060" style="--w:10.128;--b:-0.260em"><path d="M479 0V-20C425 -23 400 -37 400 -63V-680H466C554 -680 598 -592 616 -508H633L623 -700H39L29 -508H47C64 -592 108 -680 196 -680H262V-63C262 -37 237 -23 183 -20V0ZM948 0V-20C904 -23 873 -37 873 -63V-368C927 -417 978 -453 1033 -453C1090 -453 1106 -417 1106 -362V-63C1106 -37 1075 -23 1031 -20V0H1306V-20C1262 -23 1231 -37 1231 -63V-359C1231 -481 1162 -533 1071 -533C1022 -533 986 -515 958 -498L873 -392V-767L673 -732V-712C722 -711 748 -708 748 -678V-64C748 -38 717 -23 673 -20V0ZM1611 0V-20C1567 -23 1536 -37 1536 -63V-533L1336 -498V-478C1385 -477 1411 -474 1411 -443V-64C1411 -37 1380 -23 1336 -20V0ZM1551 -656V-669L1463 -756L1376 -668V-657L1463 -569ZM1878 12C2026 12 2122 -60 2122 -172C2122 -248 2078 -300 1935 -334L1854 -353C1784 -369 1763 -400 1763 -433C1763 -483 1811 -513 1878 -513C1985 -513 2031 -428 2029 -341L2046 -336L2083 -478C2020 -517 1965 -533 1889 -533C1747 -533 1660 -477 1660 -385C1660 -321 1703 -262 1804 -239L1906 -215C1989 -196 2018 -172 2018 -120C2018 -57 1973 -8 1887 -8C1772 -8 1707 -97 1721 -211L1705 -216L1647 -67C1714 -16 1786 12 1878 12ZM2672 226V206C2628 201 2597 174 2597 125V-63C2631 -28 2683 12 2756 12C2904 12 2994 -96 2994 -267C2994 -427 2908 -533 2784 -533C2758 -533 2716 -527 2684 -506L2597 -409V-533L2397 -498V-478C2446 -477 2472 -474 2472 -444V162C2472 188 2441 203 2397 206V226ZM2709 -52C2663 -52 2629 -62 2597 -96V-386C2637 -420 2680 -451 2734 -451C2808 -451 2861 -398 2861 -259C2861 -134 2818 -52 2709 -52ZM3207 12C3261 12 3297 -3 3335 -31L3394 -114V-94C3394 -26 3434 12 3487 12C3548 12 3589 -38 3612 -67L3601 -77C3590 -66 3574 -50 3549 -50C3530 -50 3514 -59 3514 -91V-354C3514 -500 3404 -533 3300 -533C3228 -533 3157 -517 3099 -492L3109 -337H3126C3162 -461 3216 -513 3291 -513C3353 -513 3394 -477 3394 -373V-327L3332 -322C3165 -310 3032 -256 3032 -133C3032 -42 3106 12 3207 12ZM3256 -66C3194 -66 3159 -104 3159 -167C3159 -265 3242 -296 3343 -303L3394 -307V-144C3358 -88 3304 -66 3256 -66ZM3878 242C4041 242 4149 168 4149 53C4149 -25 4099 -73 3959 -82L3777 -94C3749 -95 3737 -105 3737 -119C3737 -134 3748 -147 3766 -162C3794 -154 3827 -148 3866 -148C4019 -148 4111 -229 4111 -349C4111 -421 4078 -476 4010 -508C4035 -526 4068 -533 4107 -533C4122 -533 4138 -532 4155 -530V-645C4097 -644 4044 -592 3997 -513C3968 -525 3933 -533 3884 -533C3733 -533 3636 -452 3636 -334C3636 -256 3679 -197 3747 -169L3659 -116C3644 -97 3637 -80 3637 -63C3637 -25 3671 8 3715 19L3628 114C3673 196 3749 242 3878 242ZM3891 -169C3822 -169 3765 -239 3765 -366C3765 -460 3796 -512 3856 -512C3925 -512 3983 -442 3983 -315C3983 -221 3951 -169 3891 -169ZM3909 218C3820 218 3720 169 3720 87C3720 72 3724 47 3733 22C3742 23 3751 23 3760 24L3932 35C4021 40 4059 63 4059 110C4059 169 3998 218 3909 218ZM4419 12C4530 12 4618 -58 4655 -171L4642 -177C4602 -100 4534 -75 4474 -75C4366 -75 4311 -144 4307 -283C4307 -292 4308 -302 4308 -309H4666C4666 -425 4594 -533 4442 -533C4290 -533 4177 -414 4177 -249C4177 -94 4275 12 4419 12ZM4309 -329C4320 -432 4356 -513 4433 -513C4516 -513 4537 -426 4542 -329ZM5219 0V-20C5175 -23 5144 -37 5144 -63V-533L4944 -498V-478C4993 -477 5019 -474 5019 -443V-64C5019 -37 4988 -23 4944 -20V0ZM5159 -656V-669L5071 -756L4984 -668V-657L5071 -569ZM5486 12C5634 12 5730 -60 5730 -172C5730 -248 5686 -300 5543 -334L5462 -353C5392 -369 5371 -400 5371 -433C5371 -483 5419 -513 5486 -513C5593 -513 5639 -428 5637 -341L5654 -336L5691 -478C5628 -517 5573 -533 5497 -533C5355 -533 5268 -477 5268 -385C5268 -321 5311 -262 5412 -239L5514 -215C5597 -196 5626 -172 5626 -120C5626 -57 5581 -8 5495 -8C5380 -8 5315 -97 5329 -211L5313 -216L5255 -67C5322 -16 5394 12 5486 12ZM6286 0V-20C6242 -23 6211 -37 6211 -63V-368C6265 -417 6316 -453 6371 -453C6428 -453 6444 -417 6444 -362V-63C6444 -37 6413 -23 6369 -20V0H6644V-20C6600 -23 6569 -37 6569 -63V-359C6569 -481 6500 -533 6409 -533C6360 -533 6324 -515 6296 -498L6211 -392V-533L6011 -498V-478C6060 -477 6086 -474 6086 -444V-49C6086 -32 6055 -22 6011 -20V0ZM6952 12C7120 12 7230 -94 7230 -261C7230 -425 7122 -533 6953 -533C6786 -533 6675 -428 6675 -261C6675 -96 6783 12 6952 12ZM6977 -10C6872 -10 6805 -131 6805 -312C6805 -440 6844 -512 6928 -512C7034 -512 7101 -392 7101 -211C7101 -82 7061 -10 6977 -10ZM7453 12C7527 12 7573 -38 7596 -67L7584 -80C7571 -66 7544 -50 7513 -50C7479 -50 7461 -71 7461 -113V-499H7557V-521H7461V-648H7441C7417 -577 7331 -523 7258 -516V-499H7336V-113C7336 -16 7399 12 7453 12ZM8133 0V-20C8089 -23 8058 -37 8058 -63V-368C8112 -417 8163 -453 8218 -453C8275 -453 8291 -417 8291 -362V-63C8291 -37 8260 -23 8216 -20V0H8491V-20C8447 -23 8416 -37 8416 -63V-359C8416 -481 8347 -533 8256 -533C8207 -533 8171 -515 8143 -498L8058 -392V-767L7858 -732V-712C7907 -711 7933 -708 7933 -678V-64C7933 -38 7902 -23 7858 -20V0ZM8764 12C8875 12 8963 -58 9000 -171L8987 -177C8947 -100 8879 -75 8819 -75C8711 -75 8656 -144 8652 -283C8652 -292 8653 -302 8653 -309H9011C9011 -425 8939 -533 8787 -533C8635 -533 8522 -414 8522 -249C8522 -94 8620 12 8764 12ZM8654 -329C8665 -432 8701 -513 8778 -513C8861 -513 8882 -426 8887 -329ZM9324 0V-20C9280 -23 9249 -37 9249 -63V-346C9302 -381 9384 -420 9439 -420L9440 -529C9405 -529 9378 -516 9350 -500L9249 -368V-533L9049 -498V-478C9098 -477 9124 -474 9124 -444V-65C9124 -38 9093 -23 9049 -20V0ZM9694 12C9805 12 9893 -58 9930 -171L9917 -177C9877 -100 9809 -75 9749 -75C9641 -75 9586 -144 9582 -283C9582 -292 9583 -302 9583 -309H9941C9941 -425 9869 -533 9717 -533C9565 -533 9452 -414 9452 -249C9452 -94 9550 12 9694 12ZM9584 -329C9595 -432 9631 -513 9708 -513C9791 -513 9812 -426 9817 -329ZM10157 -71V-84L10070 -171L9983 -83V-72L10070 17Z"/></svg></h2><p>Its address may have changed.</p><a class="go" href="/en/">Go to the home page</a></section>
-</main>
+<div id="site" class="lost" data-head="top" data-tone="dark">
+  <header class="pp-header"><a class="pp-logo" href="/" aria-label="بارا فارما، الصفحة الرئيسية"><img src="/assets/para-pharma.svg" width="600" height="127" alt="Para Pharma"></a></header>
+  <main data-dark>
+    <section><h1><span class="vh">هذه الصفحة غير موجودة.</span><span class="w" aria-hidden="true"><svg class="t" viewBox="37 -760 1455 1000" style="--w:1.455;--b:-0.240em"><path d="M135 -460H123L102 -329C60 -257 37 -194 37 -126C37 -48 73 13 176 13C241 13 320 -11 362 -36L395 -122C435 -229 408 -308 321 -371L328 -407ZM393 -157C362 -145 288 -126 205 -126C99 -126 61 -152 61 -188C61 -226 102 -279 142 -321C299 -288 365 -232 393 -157ZM498 -223H483C479 -182 475 -133 475 -108C475 -19 515 4 576 4C644 4 719 -24 761 -48L793 -149L799 -134C838 -34 867 0 923 0C955 0 972 -17 972 -49V-139C908 -139 882 -151 861 -212L765 -497H750L696 -395L788 -160C738 -149 673 -135 610 -135C528 -135 505 -160 498 -223ZM830 -668C831 -668 831 -679 830 -680L753 -757L676 -679V-668L753 -591ZM1129 -489 1121 -482 1104 -393C1041 -357 1004 -284 1004 -210C1004 -183 1008 -160 1018 -140C1003 -139 988 -139 973 -139C940 -139 924 -123 924 -90V0C986 0 1046 -14 1101 -38L1424 25L1476 -98C1527 -215 1453 -325 1329 -403L1337 -438ZM1160 -342C1229 -342 1294 -272 1279 -202C1252 -182 1208 -165 1152 -154L1017 -225C1053 -309 1110 -342 1160 -342ZM1295 -194C1317 -231 1321 -265 1312 -294C1397 -235 1453 -160 1463 -100L1247 -133C1267 -153 1283 -173 1295 -194Z"/></svg> <svg class="t" viewBox="38 -760 2894 1000" style="--w:2.894;--b:-0.240em"><path d="M300 -75 338 -182C361 -64 395 0 475 0C507 0 523 -16 523 -49V-139C445 -139 409 -149 396 -240L353 -559H338L295 -449L185 -386C82 -330 38 -250 38 -175C38 -103 79 -44 165 -44C202 -44 249 -54 300 -75ZM191 -172C119 -172 81 -201 60 -240L309 -355L334 -207C335 -203 335 -199 336 -195C284 -178 231 -172 191 -172ZM337 -673C337 -674 337 -684 337 -685L265 -757L200 -691L135 -757L63 -684V-674L135 -601L200 -666L265 -601ZM1125 0C1157 0 1174 -17 1174 -49V-139C1032 -139 989 -144 976 -183H1040V-184H1070L1105 -278L1101 -287H1054C866 -287 787 -420 673 -420C623 -420 580 -394 556 -374L524 -288L530 -281C546 -283 594 -294 629 -294C704 -294 784 -243 883 -210C806 -168 714 -139 563 -139H525C493 -139 476 -122 476 -90V0C586 0 668 -21 757 -107C809 -157 839 -183 935 -183H950V-171C950 -60 979 0 1125 0ZM1604 0C1636 0 1653 -17 1653 -49V-139C1594 -139 1542 -141 1498 -144C1545 -184 1575 -234 1575 -302C1575 -396 1518 -455 1434 -455C1319 -455 1220 -343 1220 -232C1220 -197 1230 -166 1247 -140C1224 -139 1201 -139 1176 -139C1143 -139 1127 -123 1127 -90V0C1165 0 1190 -3 1223 -12L1338 -61C1415 -19 1518 0 1604 0ZM1479 -626C1480 -626 1480 -637 1479 -638L1402 -715L1325 -637V-626L1402 -549ZM1235 -259C1264 -302 1324 -333 1388 -333C1475 -333 1539 -275 1529 -194L1407 -156C1317 -174 1266 -206 1235 -259ZM1822 -230 1819 -284H1802L1790 -194C1788 -181 1787 -168 1787 -157C1753 -148 1699 -139 1654 -139C1621 -139 1605 -123 1605 -90V0C1661 0 1715 -16 1755 -41L1787 -136C1793 -47 1851 0 1970 0H1971C2086 0 2212 -15 2314 -43C2361 -17 2412 0 2475 0C2507 0 2524 -17 2524 -49V-139C2477 -139 2438 -142 2405 -149L2419 -175C2471 -269 2398 -411 2247 -411C2114 -411 2008 -300 1903 -147C1850 -158 1824 -182 1822 -230ZM1921 -144C1997 -241 2085 -293 2185 -293C2298 -293 2372 -227 2407 -180C2315 -155 2176 -139 2026 -139H2015C1978 -139 1947 -140 1921 -144ZM2525 -139C2497 -139 2477 -119 2477 -91V0C2524 0 2569 -21 2592 -35C2634 -133 2667 -308 2667 -426V-525L2695 -562L2656 -748H2641L2575 -659L2598 -144C2569 -141 2544 -139 2525 -139ZM2893 -748H2878L2811 -659L2836 16H2853L2892 -137C2900 -166 2904 -195 2904 -225V-524L2932 -562Z"/></svg> <svg class="t" viewBox="-143 -760 1191 1005" style="--w:1.191;--b:-0.245em;margin-inline-end:-0.126em"><path d="M61 -275C112 -212 171 -139 190 -83C146 41 26 116 -143 132V147L49 225C139 125 210 -27 210 -152C210 -156 209 -160 209 -164C216 -162 224 -161 231 -161C289 -161 323 -227 365 -299C369 -306 381 -326 385 -334L457 -324V-418H427C366 -328 333 -279 280 -279C232 -279 187 -319 127 -393L126 -392V-393H111ZM523 0C555 0 571 -16 571 -48V-139C484 -139 458 -142 458 -221V-418H431L377 -336V-325L397 -161C410 -55 453 0 521 0ZM529 173C529 172 529 162 529 161L457 89L392 155L326 89L254 162V172L326 245L392 179L457 245ZM572 -139C543 -139 523 -133 523 -100V0C677 0 868 -26 994 -69L1048 -172L1041 -184L1003 -176C932 -163 874 -157 826 -157C647 -157 609 -232 609 -261C609 -296 665 -341 767 -341C847 -341 910 -313 946 -282L957 -288C946 -339 913 -469 786 -469C663 -469 595 -347 595 -248C595 -203 609 -167 631 -139C612 -139 592 -139 572 -139ZM864 -640C865 -640 865 -651 864 -652L787 -729L710 -651V-640L787 -563Z"/></svg> <svg class="t" viewBox="28 -760 3130 1025" style="--w:3.130;--b:-0.265em"><path d="M202 -71V-84L115 -171L28 -83V-72L115 17ZM410 -460H398L377 -329C335 -257 312 -194 312 -126C312 -48 348 13 451 13C516 13 595 -11 637 -36L670 -122C710 -229 683 -308 596 -371L603 -407ZM668 -157C637 -145 563 -126 480 -126C374 -126 336 -152 336 -188C336 -226 377 -279 417 -321C574 -288 640 -232 668 -157ZM627 -612C627 -613 627 -623 627 -624L555 -696L490 -630L424 -696L352 -623V-613L424 -540L490 -606L555 -540ZM955 -497H940L905 -370C1026 -302 1105 -209 1119 -156C1051 -144 944 -138 896 -138C778 -138 782 -176 772 -225H757C754 -187 751 -138 751 -114C751 -36 784 1 867 1C924 1 1018 -17 1086 -44L1115 -109C1159 -206 1138 -289 1079 -369L1097 -402L957 -495C956 -496 956 -496 955 -497ZM1589 0C1621 0 1638 -17 1638 -49V-139H1553C1549 -311 1466 -386 1382 -386C1298 -386 1215 -303 1215 -159C1215 -60 1264 0 1345 0H1523C1463 96 1329 163 1192 173V188L1385 265C1453 187 1512 106 1538 0ZM1230 -197C1230 -237 1278 -258 1338 -258C1409 -258 1493 -220 1523 -139H1345C1274 -139 1230 -162 1230 -197ZM1737 -294C1836 -294 1916 -219 2025 -181C1940 -151 1835 -139 1675 -139H1640C1608 -139 1591 -122 1591 -90V0C1696 0 1775 -25 1861 -93C1901 -125 1954 -159 2070 -159H2182L2217 -252L2213 -263H2160C1988 -263 1901 -420 1780 -420C1740 -420 1705 -403 1671 -374L1639 -289L1645 -281C1679 -288 1711 -294 1737 -294ZM1982 175C1983 175 1983 164 1982 163L1905 86L1828 164V175L1905 252ZM2640 0C2672 0 2689 -17 2689 -49V-139H2604C2600 -311 2517 -386 2433 -386C2349 -386 2266 -303 2266 -159C2266 -60 2315 0 2396 0H2574C2514 96 2380 163 2243 173V188L2436 265C2504 187 2563 106 2589 0ZM2281 -197C2281 -237 2329 -258 2389 -258C2460 -258 2544 -220 2574 -139H2396C2325 -139 2281 -162 2281 -197ZM2770 -144C2751 -140 2729 -139 2691 -139C2659 -139 2643 -123 2643 -91V0C2682 0 2717 -6 2735 -14L2779 -107L2843 -75C2913 -40 2981 -19 3077 -5C3105 -53 3126 -90 3142 -135L3145 -143C3188 -273 3122 -411 3015 -411C2941 -411 2877 -342 2823 -243ZM2823 -215 2831 -229C2855 -271 2893 -305 2940 -305C3014 -305 3093 -234 3108 -127C3038 -139 2927 -170 2823 -215Z"/></svg></span></h1><p>ربما تغيّر عنوانها.</p><a class="btn" href="/">إلى الصفحة الرئيسية</a></section>
+    <section lang="en" dir="ltr"><h2><span class="vh">This page is not here.</span><span class="w" aria-hidden="true"><svg class="t" viewBox="29 -767 2093 1007" style="--w:2.093;--b:-0.240em"><path d="M479 0V-20C425 -23 400 -37 400 -63V-680H466C554 -680 598 -592 616 -508H633L623 -700H39L29 -508H47C64 -592 108 -680 196 -680H262V-63C262 -37 237 -23 183 -20V0ZM948 0V-20C904 -23 873 -37 873 -63V-368C927 -417 978 -453 1033 -453C1090 -453 1106 -417 1106 -362V-63C1106 -37 1075 -23 1031 -20V0H1306V-20C1262 -23 1231 -37 1231 -63V-359C1231 -481 1162 -533 1071 -533C1022 -533 986 -515 958 -498L873 -392V-767L673 -732V-712C722 -711 748 -708 748 -678V-64C748 -38 717 -23 673 -20V0ZM1611 0V-20C1567 -23 1536 -37 1536 -63V-533L1336 -498V-478C1385 -477 1411 -474 1411 -443V-64C1411 -37 1380 -23 1336 -20V0ZM1551 -656V-669L1463 -756L1376 -668V-657L1463 -569ZM1878 12C2026 12 2122 -60 2122 -172C2122 -248 2078 -300 1935 -334L1854 -353C1784 -369 1763 -400 1763 -433C1763 -483 1811 -513 1878 -513C1985 -513 2031 -428 2029 -341L2046 -336L2083 -478C2020 -517 1965 -533 1889 -533C1747 -533 1660 -477 1660 -385C1660 -321 1703 -262 1804 -239L1906 -215C1989 -196 2018 -172 2018 -120C2018 -57 1973 -8 1887 -8C1772 -8 1707 -97 1721 -211L1705 -216L1647 -67C1714 -16 1786 12 1878 12Z"/></svg> <svg class="t" viewBox="18 -760 2269 1002" style="--w:2.269;--b:-0.242em"><path d="M293 226V206C249 201 218 174 218 125V-63C252 -28 304 12 377 12C525 12 615 -96 615 -267C615 -427 529 -533 405 -533C379 -533 337 -527 305 -506L218 -409V-533L18 -498V-478C67 -477 93 -474 93 -444V162C93 188 62 203 18 206V226ZM330 -52C284 -52 250 -62 218 -96V-386C258 -420 301 -451 355 -451C429 -451 482 -398 482 -259C482 -134 439 -52 330 -52ZM828 12C882 12 918 -3 956 -31L1015 -114V-94C1015 -26 1055 12 1108 12C1169 12 1210 -38 1233 -67L1222 -77C1211 -66 1195 -50 1170 -50C1151 -50 1135 -59 1135 -91V-354C1135 -500 1025 -533 921 -533C849 -533 778 -517 720 -492L730 -337H747C783 -461 837 -513 912 -513C974 -513 1015 -477 1015 -373V-327L953 -322C786 -310 653 -256 653 -133C653 -42 727 12 828 12ZM877 -66C815 -66 780 -104 780 -167C780 -265 863 -296 964 -303L1015 -307V-144C979 -88 925 -66 877 -66ZM1499 242C1662 242 1770 168 1770 53C1770 -25 1720 -73 1580 -82L1398 -94C1370 -95 1358 -105 1358 -119C1358 -134 1369 -147 1387 -162C1415 -154 1448 -148 1487 -148C1640 -148 1732 -229 1732 -349C1732 -421 1699 -476 1631 -508C1656 -526 1689 -533 1728 -533C1743 -533 1759 -532 1776 -530V-645C1718 -644 1665 -592 1618 -513C1589 -525 1554 -533 1505 -533C1354 -533 1257 -452 1257 -334C1257 -256 1300 -197 1368 -169L1280 -116C1265 -97 1258 -80 1258 -63C1258 -25 1292 8 1336 19L1249 114C1294 196 1370 242 1499 242ZM1512 -169C1443 -169 1386 -239 1386 -366C1386 -460 1417 -512 1477 -512C1546 -512 1604 -442 1604 -315C1604 -221 1572 -169 1512 -169ZM1530 218C1441 218 1341 169 1341 87C1341 72 1345 47 1354 22C1363 23 1372 23 1381 24L1553 35C1642 40 1680 63 1680 110C1680 169 1619 218 1530 218ZM2040 12C2151 12 2239 -58 2276 -171L2263 -177C2223 -100 2155 -75 2095 -75C1987 -75 1932 -144 1928 -283C1928 -292 1929 -302 1929 -309H2287C2287 -425 2215 -533 2063 -533C1911 -533 1798 -414 1798 -249C1798 -94 1896 12 2040 12ZM1930 -329C1941 -432 1977 -513 2054 -513C2137 -513 2158 -426 2163 -329Z"/></svg> <svg class="t" viewBox="24 -760 786 1000" style="--w:0.786;--b:-0.240em"><path d="M299 0V-20C255 -23 224 -37 224 -63V-533L24 -498V-478C73 -477 99 -474 99 -443V-64C99 -37 68 -23 24 -20V0ZM239 -656V-669L151 -756L64 -668V-657L151 -569ZM566 12C714 12 810 -60 810 -172C810 -248 766 -300 623 -334L542 -353C472 -369 451 -400 451 -433C451 -483 499 -513 566 -513C673 -513 719 -428 717 -341L734 -336L771 -478C708 -517 653 -533 577 -533C435 -533 348 -477 348 -385C348 -321 391 -262 492 -239L594 -215C677 -196 706 -172 706 -120C706 -57 661 -8 575 -8C460 -8 395 -97 409 -211L393 -216L335 -67C402 -16 474 12 566 12Z"/></svg> <svg class="t" viewBox="24 -760 1585 1000" style="--w:1.585;--b:-0.240em"><path d="M299 0V-20C255 -23 224 -37 224 -63V-368C278 -417 329 -453 384 -453C441 -453 457 -417 457 -362V-63C457 -37 426 -23 382 -20V0H657V-20C613 -23 582 -37 582 -63V-359C582 -481 513 -533 422 -533C373 -533 337 -515 309 -498L224 -392V-533L24 -498V-478C73 -477 99 -474 99 -444V-49C99 -32 68 -22 24 -20V0ZM965 12C1133 12 1243 -94 1243 -261C1243 -425 1135 -533 966 -533C799 -533 688 -428 688 -261C688 -96 796 12 965 12ZM990 -10C885 -10 818 -131 818 -312C818 -440 857 -512 941 -512C1047 -512 1114 -392 1114 -211C1114 -82 1074 -10 990 -10ZM1466 12C1540 12 1586 -38 1609 -67L1597 -80C1584 -66 1557 -50 1526 -50C1492 -50 1474 -71 1474 -113V-499H1570V-521H1474V-648H1454C1430 -577 1344 -523 1271 -516V-499H1349V-113C1349 -16 1412 12 1466 12Z"/></svg> <svg class="t" viewBox="20 -767 2299 1007" style="--w:2.299;--b:-0.240em"><path d="M295 0V-20C251 -23 220 -37 220 -63V-368C274 -417 325 -453 380 -453C437 -453 453 -417 453 -362V-63C453 -37 422 -23 378 -20V0H653V-20C609 -23 578 -37 578 -63V-359C578 -481 509 -533 418 -533C369 -533 333 -515 305 -498L220 -392V-767L20 -732V-712C69 -711 95 -708 95 -678V-64C95 -38 64 -23 20 -20V0ZM926 12C1037 12 1125 -58 1162 -171L1149 -177C1109 -100 1041 -75 981 -75C873 -75 818 -144 814 -283C814 -292 815 -302 815 -309H1173C1173 -425 1101 -533 949 -533C797 -533 684 -414 684 -249C684 -94 782 12 926 12ZM816 -329C827 -432 863 -513 940 -513C1023 -513 1044 -426 1049 -329ZM1486 0V-20C1442 -23 1411 -37 1411 -63V-346C1464 -381 1546 -420 1601 -420L1602 -529C1567 -529 1540 -516 1512 -500L1411 -368V-533L1211 -498V-478C1260 -477 1286 -474 1286 -444V-65C1286 -38 1255 -23 1211 -20V0ZM1856 12C1967 12 2055 -58 2092 -171L2079 -177C2039 -100 1971 -75 1911 -75C1803 -75 1748 -144 1744 -283C1744 -292 1745 -302 1745 -309H2103C2103 -425 2031 -533 1879 -533C1727 -533 1614 -414 1614 -249C1614 -94 1712 12 1856 12ZM1746 -329C1757 -432 1793 -513 1870 -513C1953 -513 1974 -426 1979 -329ZM2319 -71V-84L2232 -171L2145 -83V-72L2232 17Z"/></svg></span></h2><p>Its address may have changed.</p><a class="btn" href="/en/">Go to the home page</a></section>
+  </main>
+  <footer class="end" data-pool="deep"><canvas aria-hidden="true"></canvas><div class="floor"><div class="floor-name"><img src="/assets/para-pharma.svg" width="600" height="127" alt=""></div></div></footer>
+</div>
+<script src="/pool.js?v=641afc1d" defer></script>
 </body>
 </html>

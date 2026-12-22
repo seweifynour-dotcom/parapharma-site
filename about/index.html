@@ -20,359 +20,433 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="امرأة سعودية تضحك قرب نافذة مشربية، وشالها الخمري يتطاير">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#2b0913">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" href="/a/Alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/about/who-we-are.webp" imagesrcset="/img/about/who-we-are-1376.webp 1376w, /img/about/who-we-are.webp 2752w" imagesizes="100vw" type="image/webp" fetchpriority="high">
-<style>@font-face{font-family:Alexandria;src:url(/a/Alexandria.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Inter;src:url(/a/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(/a/Inter-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Inter;src:url(/a/Inter-SemiBold.woff2) format("woff2");font-weight:600 700;font-display:swap}
-:root{
-  --paper:#FFFFFF;--panel:#F4F2F3;--line:#E4DEE1;--ink:#1C040D;--text:#4A3A40;--mute:#6F5D64;
-  --wine:#651D32;--wine-deep:#43091E;--blush:#F3E4E9;--gold:#B98A35;--white:#FFFFFF;
-  --shade:rgba(12,0,5,.45);--shade-2:rgba(12,0,5,.18);--shade-deep:rgba(12,0,5,.82);--card-shadow:0 18px 50px rgba(28,4,13,.10);
-  --studio:#FFFFFF;--frame:#000000;--soft-text:#5C4A51;
-  --face:Alexandria,system-ui,sans-serif;--thin:300;--lead:1.85;--r:18px;--head:84px;
-  /* one edge for everything: header, titles, panels, cards and footer start and end on the same line as the home page */
-  --page:min(1760px,91.8%);--in:clamp(24px,5vw,96px);
-  /* seven sizes, nothing in between and nothing under 16 */
-  --t-title:clamp(46px,5.1vw,98px);--t-head:clamp(30px,2.8vw,50px);--t-name:clamp(21px,1.6vw,28px);--t-lead:clamp(18px,1.4vw,24px);--t-body:clamp(17px,1.25vw,21px);--t-small:clamp(16px,1.12vw,19px);--t-big:clamp(60px,5.6vw,100px);
+<link rel="preload" as="image" href="/img/about/who-we-are-phone.webp" media="(max-aspect-ratio:4/5)" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/about/who-we-are.webp" imagesrcset="/img/about/who-we-are-1376.webp 1376w, /img/about/who-we-are.webp 2752w" imagesizes="(max-aspect-ratio:8/5) 180vh, 110vw" media="(min-aspect-ratio:4/5)" type="image/webp" fetchpriority="high">
+<style>/* every size limit is written in this unit: one pixel up to a 1920 window, then it grows with the window, so a large screen shows the same page, larger */
+:root{--px:max(1px,min(100vw/1920,100svh/950));--edge-to-edge:min(91.8%,max(1760px,320svh))}
+/* ---------- the header: one place, one size and one behaviour on every page ---------- */
+.pp-header{--ink:#fff9ee;--lit:#ebc46e;--back:26,3,12;--sheet:#26060f;--rule:#dfad6233;color:var(--ink);display:flex;justify-content:space-between;align-items:center;position:absolute;top:max(env(safe-area-inset-top),calc(var(--u) * 2.1));height:calc(var(--u) * 7.2);inset-inline:4.2%;z-index:3;font-size:clamp(15px,min(1.7vw,3.15vh),34*var(--px));font-weight:500;line-height:normal}
+[data-tone=light] .pp-header{--ink:#2a0a16;--lit:#7a2a42;--back:255,255,255;--sheet:#fff;--rule:#ecdfe4}
+/* the file has 2% of air on each side of the letters: taken back, so the P stands on the page edge */
+.pp-logo{--lw:min(17.6vw,34vh);width:var(--lw);margin-inline-start:calc(var(--lw) * -.0204)}
+.pp-header img{display:block;pointer-events:none;-webkit-user-drag:none}
+.pp-logo{position:relative}.pp-logo:after{content:"";position:absolute;inset:-10px 0}
+.pp-logo img{width:100%;height:auto}
+#pp-navigation{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:53.4%;display:flex;justify-content:flex-end;gap:1.75vw;align-items:center;font-size:max(min(16px,1.62vw),.86em)}
+#pp-navigation a,.pp-store,.pp-side>*{display:flex;align-items:center;min-height:44px;white-space:nowrap;gap:1vw;transition:color .3s}
+#pp-navigation a{position:relative}
+#pp-navigation [aria-current]:after{content:"";position:absolute;inset:auto 0 calc(50% - 1em);height:2px;background:var(--lit)}
+[dir=ltr] #pp-navigation{inset-inline-end:52.6%;font-size:max(min(16px,1.46vw),.79em);gap:1.4vw}
+#pp-menu-toggle{display:none;color:inherit}
+#pp-menu-toggle svg{display:block;pointer-events:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.55}
+/* the two languages: one channel, the one in use is the lit piece. English left, Arabic right, on every page */
+.pp-langs{direction:ltr;padding:3px;border-radius:9em;background:#1b030dcc;box-shadow:inset 0 2px 5px #0c0006,inset 0 0 0 1px #dfad6273}
+[data-tone=light] .pp-langs{background:#f6eef1;box-shadow:inset 0 0 0 1px #d9c3cc}
+.pp-side .pp-langs{gap:0;min-height:0}
+.pp-langs a{position:relative}.pp-langs a:after{content:"";position:absolute;inset:-7px 0}
+.pp-langs>*{display:flex;align-items:center;justify-content:center;height:max(32px,1.8em);padding:0 1em .1em;border-radius:9em;white-space:nowrap;transition:color .3s,background .3s}
+.pp-langs [lang=ar]{font-family:Alexandria,sans-serif}.pp-langs [lang=en]{font-family:Inter,sans-serif}
+.pp-langs span{color:#fff9ee;background:linear-gradient(#8f3a55,#6d2340 45%,#551630);box-shadow:inset 0 1px 1px #e9a3b480,0 3px 10px #0c000680}
+[data-tone=light] .pp-langs span{box-shadow:inset 0 1px 1px #e9a3b480}
+.pp-langs b{font-weight:inherit}.pp-langs i{display:none;font-style:normal}
+.pp-side{display:flex;align-items:center;gap:1.9vw;font-size:max(min(16px,1.62vw),.86em)}
+[dir=ltr] .pp-side{font-size:max(min(16px,1.46vw),.79em)}
+.pp-store img{width:min(12.4vw,24vh);height:auto}
+.pp-store .on-light,[data-tone=light] .pp-store .on-dark{display:none}
+[data-tone=light] .pp-store .on-light{display:block}
+@media(hover:hover){#pp-navigation a:hover,.pp-store:hover,.pp-langs a:hover{color:var(--lit)}}
+/* at the top it is part of the picture; further down it waits above the window and comes back on the way up */
+.pp-header:after{content:"";position:absolute;inset:-60px -4.58% -36px;background:linear-gradient(rgb(var(--back)) 66%,rgb(var(--back),.8) 80%,rgb(var(--back),0));z-index:-1;opacity:0;transition:opacity .4s;pointer-events:none}
+:is([data-head="away"],[data-head="shown"]) .pp-header{position:fixed;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+:is([data-head="away"],[data-head="shown"]) .pp-header:after{opacity:1}
+[data-head="away"]:not([data-menu]) .pp-header:not(:focus-within){transform:translateY(-250%)}
+@media(max-width:1100px) and (min-aspect-ratio:6/5){.pp-logo{--lw:min(15.4vw,34vh)}}
+@media(max-aspect-ratio:6/5){
+ .pp-header{font-size:clamp(13px,2.1vw,22*var(--px))}
+ .pp-header #pp-navigation{inset-inline-start:calc(20vw + 2.2vw);inset-inline-end:auto;gap:1.5vw;font-size:.9em}
+ .pp-side{gap:1.4vw}
+ .pp-logo{--lw:20vw}
 }
-[lang=en]{--face:Inter,Alexandria,system-ui,sans-serif;--thin:400;--lead:1.65}
+@media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait),(max-height:480px) and (orientation:landscape){
+ .pp-header{top:max(env(safe-area-inset-top),calc(.7 * var(--u)));inset-inline:5% 3%;font-size:clamp(14px,min(3.9vw,2.3vh),26*var(--px));gap:0}
+ .pp-logo{--lw:min(34.5vw,21vh);margin-inline-end:auto}
+ .pp-side,[dir=ltr] .pp-side{gap:1.6vw;font-size:1em}
+ .pp-langs span,.pp-langs b{display:none}
+ .pp-langs i{display:block}
+ /* the way to the other language, always in the header */
+ .pp-side .pp-langs,[data-tone=light] .pp-side .pp-langs{padding:0;background:none;box-shadow:none}
+ [dir=ltr] .pp-langs{margin-right:1.2vw}[dir=rtl] .pp-langs{margin-left:1.2vw}
+ .pp-langs a{height:34px;min-width:44px;padding:0 .7em .08em;font-size:clamp(13px,4vw,20*var(--px));background:#1b030d;box-shadow:inset 0 0 0 1.5px #dfad62cc;position:relative}
+ [data-tone=light] .pp-langs a{background:#fff;color:#651d32;box-shadow:inset 0 0 0 1.5px #651d32}
+ .pp-langs a:after{content:"";position:absolute;inset:-6px}
+ #pp-menu-toggle{order:3;width:10vw;min-width:44px;height:44px;margin-inline-end:-2px;display:grid;place-items:center}
+ #pp-menu-toggle svg{width:min(6.4vw,34*var(--px));height:auto}
+ .pp-store img{width:min(25vw,15vh)}
+ /* the menu: one solid sheet over the full width, with the header. The page behind it goes quiet */
+ .pp-header #pp-navigation{display:none;font-size:1.3em;top:100%;inset-inline:-5vw -3vw;gap:0;transform:none;flex-direction:column;align-items:stretch;background:var(--sheet);padding:6px 5vw 14px;box-shadow:0 0 0 100vmax #170109c7;clip-path:inset(0 0 -100vmax 0);animation:pp-sheet .24s ease-out}
+ [data-menu="open"] .pp-header:before{content:"";position:absolute;inset:-80px -5vw 0 -5vw;background:var(--sheet);z-index:-1}
+ #pp-menu-toggle path{transition:transform .25s ease}#pp-menu-toggle path:first-child{transform-origin:14px 10px}#pp-menu-toggle path:last-child{transform-origin:14px 18px}
+ [data-menu="open"] #pp-menu-toggle path:first-child{transform:translateY(4px) rotate(45deg)}[data-menu="open"] #pp-menu-toggle path:last-child{transform:translateY(-4px) rotate(-45deg)}
+ #pp-navigation a{padding:.45em 0;min-height:60px}
+ #pp-navigation a+a{border-top:1px solid var(--rule)}
+ #pp-navigation [aria-current]:after{inset:auto auto calc(50% - 1.05em) 0;inset-inline:0 auto;width:1.6em}
+ [data-menu="open"] .pp-header #pp-navigation{display:flex}
+}
+@media(max-width:350px) and (orientation:portrait){.pp-logo{--lw:32vw}.pp-langs a{padding-inline:.55em;min-width:40px}#pp-menu-toggle{min-width:40px}}
+@media(max-height:480px) and (orientation:landscape){
+ .pp-header{top:8px;inset-inline:max(4.1%,env(safe-area-inset-right)) max(3.6%,env(safe-area-inset-left));font-size:16px}
+ .pp-logo{--lw:122px}.pp-store img{width:92px}.pp-side,[dir=ltr] .pp-side{gap:14px}
+ .pp-langs a{font-size:15px}#pp-menu-toggle{width:44px}#pp-menu-toggle svg{width:26px}
+ .pp-header #pp-navigation{font-size:20px;flex-direction:row;justify-content:space-between;padding-bottom:10px}
+ #pp-navigation a{min-height:52px}#pp-navigation a+a{border-top:0}
+}
+@keyframes pp-sheet{from{opacity:0}}
+/* ---------- the bed of the pool: every page ends here ---------- */
+.floor{position:relative;width:var(--page);margin:calc(24 * var(--v)) auto 0;min-height:calc(112 * var(--v));display:flex;flex-direction:column;justify-content:flex-end;gap:calc(7 * var(--v));padding-bottom:max(calc(3 * var(--v)),env(safe-area-inset-bottom));color:#fff9ee}
+.floor-talk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,26*var(--px));align-items:start;font-size:clamp(16px,1.2vw,21*var(--px));line-height:1.75;font-weight:400}
+.floor-door{grid-column:span 2}
+.floor-door h2{margin:0;font-size:min(5.1vw,calc(9 * var(--v)));line-height:1;font-weight:400;color:inherit}
+.floor-door .t{display:block;overflow:visible;fill:#fff9ee;stroke:none;width:calc(var(--w) * 1em);height:auto;margin-bottom:.02em}
+.floor-door p{margin:calc(1.2 * var(--v)) 0 0;max-width:25em;text-wrap:balance}
+.floor-who{list-style:none;margin:0;padding:0;display:grid;gap:.9em}
+.floor-who a{display:block}
+.floor-who b,.floor-who span{display:block}
+.floor-who b{font-weight:500;font-size:1.12em;text-decoration:underline;text-decoration-color:#ebc46e80;text-decoration-thickness:1.5px;text-underline-offset:.4em}
+.floor address{font-style:normal}
+.floor a{text-decoration:none;color:inherit}
+.floor-name{display:block;position:relative;margin-top:calc(var(--lamp,80) * 1px);width:100%;aspect-ratio:575.3/102.5}
+.floor-name img{display:block;position:absolute;width:104.29%;max-width:none;height:auto;left:-2.14%;top:-12%;transition:opacity .5s}
+.live .floor-name img{opacity:0}
+.floor-legal{display:flex;flex-wrap:wrap;gap:.4em 2.4em;align-items:center;font-size:clamp(16px,1.05vw,18*var(--px));line-height:1.5;font-weight:400;color:#fff9eee0}
+.floor-pages{display:flex;gap:1.6em;margin-inline-end:auto}
+.floor-legal a{display:inline-flex;align-items:center;min-height:44px}
+.floor a:focus-visible{outline:2px solid #ebc46e;outline-offset:5px}
+.floor-talk,.floor-legal{text-shadow:0 0 12px #24040fc7,0 0 4px #24040f8c}
+@media(hover:hover){.floor a:hover b{color:#ffe7ae;text-decoration-color:#ebc46e}.floor-legal a:hover{color:#ebc46e}}
+@media(max-width:1180px){.floor-talk{grid-template-columns:repeat(2,minmax(0,1fr)) auto auto;column-gap:3vw}.floor address{white-space:nowrap}}
+@media(max-height:480px) and (orientation:landscape){.floor-talk{grid-template-columns:1fr 1fr;row-gap:22px}}
+@media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
+ .floor{margin-top:calc(20 * var(--v));min-height:calc(108 * var(--v));gap:calc(4.6 * var(--v))}
+ .floor-door{grid-column:auto}
+ .floor-talk{grid-template-columns:1fr;gap:max(14px,calc(2.6 * var(--v)));font-size:clamp(16px,4.3vw,30*var(--px));line-height:1.62}
+ .floor-who{grid-template-columns:1.14fr 1fr;gap:10px}
+ .floor-who b{white-space:nowrap;font-size:1.04em}
+ .floor-door h2{font-size:min(11.5vw,calc(8 * var(--v)))}
+ .floor-door .t{max-width:100%}
+ .floor-legal{font-size:16px;gap:.2em 1.6em}
+ .floor-pages{width:100%;gap:1.5em}
+}
+/* ---------- the end of an inner page: the page stops, the pool begins ---------- */
+.end{position:relative;display:flow-root;--gold:#ebc46e;background:linear-gradient(#a3405f 0,#6f1a32 10%,#58162b 38%,#38101f 70%,#1e060f) 0 58px/100% calc(100% - 58px) no-repeat}
+.end>canvas{position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 64px);pointer-events:none;z-index:1}
+.end .floor{z-index:2}
+.end[data-pool=deep]{background:none}
+.end[data-pool=deep]>canvas{top:0;height:100%}
+.end[data-pool=deep] .floor{margin-top:calc(10 * var(--v));min-height:calc(84 * var(--v))}
+/* ---------- from page to page: the pool rises over the old page and leaves the new one behind it ---------- */
+@view-transition{navigation:auto}
+html[data-wave]::view-transition{background:linear-gradient(#7d2440,#571029 45%,#36091c)}
+html[data-wave]::view-transition-group(root){animation:none}
+html[data-wave]::view-transition-image-pair(root){isolation:auto;filter:drop-shadow(0 2.5px 0 #f0cf8e) drop-shadow(0 -2px 0 #c76f88)}
+html[data-wave]::view-transition-old(root),html[data-wave]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html[data-wave=turn]::view-transition-image-pair(root){filter:none}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@font-face{font-family:Alexandria;src:url(/a/Alexandria.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(/a/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/a/Inter-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{
+  --ink:#2a0a16;--text:#4b343d;--wine:#651d32;--light:#fff9ee;--gold:#ebc46e;
+  --face:Alexandria,system-ui,sans-serif;--lead:1.85;
+  /* one edge for everything: header, titles, pictures, text and the golden name */
+  --page:var(--edge-to-edge);--gap:clamp(92px,11.5vw,220*var(--px));--between:clamp(10px,1.4vw,26*var(--px));
+  /* three sizes of text. Everything larger is drawn in the lettering of the home headline */
+  --t-lead:clamp(20px,1.75vw,32*var(--px));--t-body:clamp(17px,1.28vw,22*var(--px));--t-small:clamp(16px,1.12vw,19*var(--px));
+  --d-1:min(8.4vw,150*var(--px));--d-2:min(5vw,90*var(--px));--d-3:min(3.5vw,62*var(--px));
+}
+[lang=en]{--face:Inter,Alexandria,system-ui,sans-serif;--lead:1.62}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);overflow-x:clip}
-html{scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
-body{font-family:var(--face);color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:var(--t-body);line-height:var(--lead)}
-h1,h2,h3,p,ul{margin:0}
-h1,h2,h3{color:var(--ink);text-wrap:balance;overflow-wrap:break-word;min-width:0}
-[lang=en] :is(h1,h2,h3){letter-spacing:-.018em}
+html,body{margin:0;background:#fff;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{font:400 var(--t-body)/var(--lead) var(--face);color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#site{position:relative;--u:1svh;--v:1svh}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{font-weight:400;color:var(--wine)}
 p{text-wrap:pretty}
 img{display:block;max-width:100%}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offset:4px;border-radius:6px}
-.wrap{width:var(--page);margin-inline:auto}
+a,button{color:inherit;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offset:5px}
+[data-tone=dark] .pp-header :focus-visible,.end :focus-visible,[data-dark] :focus-visible{outline-color:var(--gold)}
+.page{width:var(--page);margin-inline:auto}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* the titles are drawn in the lettering of the home headline */
-.t{display:block;overflow:visible;width:calc(var(--w) * 1em);max-width:100%;height:auto;fill:currentColor}
-:is(h1,h2):has(.t){position:relative;font-size:var(--t-title)!important;line-height:1!important}
-[lang=en] .t{margin-bottom:-.1em}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
-.skip{position:fixed;z-index:40;top:8px;inset-inline-start:8px;background:var(--wine);color:#fff;padding:12px 20px;border-radius:12px;transform:translateY(-200%)}
-.skip:focus{transform:none}
-
-/* header: the order of the home page. Para Pharma and the menu on the reading side, the language and eloria across */
-header{position:sticky;top:0;z-index:20;background:var(--paper);height:var(--head);view-transition-name:head}
-header.moved{box-shadow:0 1px 0 var(--line)}
-.bar{display:flex;align-items:center;height:100%;width:var(--page);margin-inline:auto;font-size:clamp(16px,1.36vw,21px)}
-.pp img{width:clamp(170px,15.6vw,248px);height:auto}
-.el img{width:clamp(126px,11vw,176px);height:auto}
-.pp,.el{display:flex;align-items:center;min-height:44px}
-nav ul{list-style:none;display:flex;gap:clamp(18px,2vw,36px);padding:0;margin-inline-start:clamp(24px,2.8vw,48px)}
-nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink);white-space:nowrap;transition:color .25s}
-nav a span{padding-block:3px;box-shadow:0 2px 0 transparent}
-nav a[aria-current] span{color:var(--wine);position:relative}nav a[aria-current] span:after{content:"";position:absolute;inset:100% 0 auto;height:2px;background:var(--wine)}
-/* the two languages, as on the home page: the one in use is lit */
-.langs{direction:ltr;display:flex;margin:0 clamp(20px,2vw,34px) 0 auto;padding:3px;border-radius:9em;background:var(--panel);box-shadow:inset 0 0 0 1px #d8c9cf}
-.langs>*{display:flex;align-items:center;height:38px;padding:0 1em .1em;border-radius:9em;font-size:.94em;color:var(--ink);text-decoration:none;white-space:nowrap}
-[dir=rtl] .langs{margin:0 auto 0 clamp(20px,2vw,34px)}
-.langs [lang=ar]{font-family:Alexandria,sans-serif}.langs [lang=en]{font-family:Inter,sans-serif}
-.langs span{color:#fff9ee;background:linear-gradient(176deg,#84344f,#692340 48%,#551931)}
-.langs b{font-weight:inherit}.langs i{display:none;font-style:normal}
-.langs a:focus-visible{border-radius:9em}
-.menu{display:none}
-@media (hover:hover){nav a:hover,.langs a:hover{color:var(--wine)}}
-
-/* buttons: the two of the home page. Gold buys, wine explores */
-.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:1.5em;min-height:52px;padding:0 1.35em .1em;border:0;border-radius:9em;font:500 var(--t-lead)/1.3 var(--face);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.3,1),filter .35s;color:#fff9ee;background:linear-gradient(176deg,#84344f,#692340 48%,#551931);box-shadow:inset 0 1px 0 #d98ea266,0 10px 24px -14px #1c040d99}
-.btn.gold{color:#3a0a18;background:linear-gradient(176deg,#f7e0a0,#eecb7b 42%,#e2b45c);box-shadow:inset 0 1px 0 #fff6da,0 10px 24px -14px #1c040d80}
-.btn.light{color:var(--ink);background:linear-gradient(176deg,#fff,#fbf4f6 48%,#efe0e5);box-shadow:inset 0 1px 0 #fff,0 10px 24px -14px #000}
-.btn svg{flex:none;width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.btn:focus-visible{border-radius:9em}
-.btn:active{transform:scale(.97);filter:brightness(.94);transition-duration:.08s}
-@media (hover:hover){.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}}
-
-.crumb{padding:26px 0 22px;font-size:var(--t-small);color:var(--mute)}
-.crumb a{text-decoration:none;padding-block:10px}
-.crumb a:hover{color:var(--wine)}
-.crumb b{color:var(--ink);font-weight:600}
-
-/* footer: the open door */
-footer{margin-top:56px;border-top:1px solid var(--line);background:var(--paper);position:relative}
-.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding:48px 0 40px}
-.foot h2{font-weight:600;font-size:var(--t-head);line-height:1.35}
-.foot .door p{margin-top:8px;max-width:26em;text-wrap:balance}
-.foot h3{font-size:var(--t-lead);font-weight:600;line-height:1.6}
-.foot ul{list-style:none;padding:0;margin-top:4px}
-.foot a,.legal a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.foot li a{line-height:1.5;text-wrap:balance}
-.foot a:hover,.legal a:hover{color:var(--wine)}
-.foot address{font-style:normal;margin-top:10px}
-.legal{padding:12px 0 24px;font-size:var(--t-small);color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:0 32px}
-.foot+.legal{border-top:1px solid var(--line)}
-.legal a{color:var(--ink)}
-.legal .pages{display:flex;flex-wrap:wrap;gap:0 28px;margin-inline-end:auto}
-
-@media (max-width:1000px){.foot{grid-template-columns:minmax(0,1fr);gap:32px}.legal .pages{width:100%}}
-/* phones: Para Pharma, then eloria and the menu, as on the home page */
-@media (max-width:760px){
-  :root{--head:64px}
-  :root{--page:90%;--in:18px;--t-head:clamp(22px,7.1vw,36px)}
-  .bar{width:auto;margin-inline:5% calc(5% - 9px);font-size:20px}
-  .pp img{width:min(34.5vw,180px)}
-  .langs{margin:0 0 0 auto}[dir=rtl] .langs{margin:0 auto 0 0}
-  .el{margin-inline-start:3.1vw}
-  .langs{padding:0;background:none;box-shadow:none}
-  .langs span,.langs b{display:none}.langs i{display:block}
-  .langs a{position:relative;height:34px;min-width:44px;justify-content:center;padding:0 10px 1px;font-size:15px;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--wine);color:var(--wine)}
-  .langs a:after{content:"";position:absolute;inset:-6px}
-  .el img{width:min(25vw,130px)}
-  .js .menu{display:grid;place-items:center;width:44px;height:44px;margin-inline-start:1px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
-  .menu:focus-visible{outline-offset:-4px}
-  .menu path{transition:transform .25s ease}
-  .menu path:first-child{transform-origin:13px 9px}.menu path:last-child{transform-origin:13px 17px}
-  .menu[aria-expanded="true"] path:first-child{transform:translateY(4px) rotate(45deg)}
-  .menu[aria-expanded="true"] path:last-child{transform:translateY(-4px) rotate(-45deg)}
-  nav{order:4}
-  .js nav{position:absolute;inset:var(--head) 0 auto 0;background:var(--paper);box-shadow:0 1px 0 var(--line),0 24px 40px -24px #1c040d40;padding:4px 5% 16px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
-  .js .open nav{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease}
-  nav ul{display:grid;gap:0;margin:0}
-  nav a{min-height:56px}
-  nav li+li{border-top:1px solid var(--line)}
-}
-@media (min-width:761px) and (max-width:900px){.pp img{width:138px}.el img{width:102px}nav ul{gap:16px;margin-inline-start:20px}.bar{font-size:15px}.langs{margin-right:14px}[dir=rtl] .langs{margin:0 auto 0 14px}.langs>*{height:34px;padding-inline:.72em}}
-
-/* from one white page to the next only the content changes */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}@view-transition{navigation:none}}
-
-@media (max-width:350px){.pp img{width:31vw}.el img{width:23vw}.langs a{min-width:38px;padding-inline:7px;font-size:14px}}
-
-/* hero: one photograph, the title low on the start side with one button */
-.hero{position:relative;height:min(74svh,780px);min-height:520px;overflow:hidden;background:var(--wine-deep)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 38%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--shade) 0%,transparent 45%),linear-gradient(270deg,var(--shade-2) 0%,transparent 50%)}
-.hero .wrap{position:absolute;inset:auto 0 12% 0;z-index:1}
-.hero h1{color:var(--white);filter:drop-shadow(0 2px 18px var(--shade))}
-.hero .btn{margin-top:20px}
-
-
-/* the story panel */
-.panel{background:var(--panel);border-radius:var(--r);width:var(--page);margin:0 auto;padding:clamp(48px,5vw,88px) 0}
-.panel .wrap{width:calc(100% - 2 * var(--in))}
-.panel .head{text-align:center;max-width:1080px;margin-inline:auto}
-.panel h2{font-weight:600;font-size:var(--t-head);line-height:1.3}
-.panel .head p{margin:16px auto 0;max-width:43em;font-size:var(--t-lead)}
-.panel .head p.lead{margin-top:10px;color:var(--ink);font-weight:600}
-.media{margin:40px auto 0;max-width:1080px;aspect-ratio:16/9;border-radius:6px;overflow:hidden}
-.media img,.card img{width:100%;height:100%;object-fit:cover}
-.card img{object-position:50% 30%}
-/* two readable columns, on the edges of the picture */
-.copy{max-width:1080px;margin:36px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px clamp(32px,4.4vw,72px)}
-.copy b{color:var(--ink);font-weight:600}
-
-/* values: four cards, a photograph each, the name low on the start side */
-.values{padding:72px 0 64px}
-.values h2{text-align:center;font-weight:600;font-size:var(--t-head);line-height:1.3}
-.values .sub{text-align:center;margin-top:10px;color:var(--mute);font-size:var(--t-lead)}
-.cards{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.card{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--wine-deep)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--shade-deep) 0%,var(--shade) 32%,transparent 64%)}
-.card .txt{position:absolute;inset:auto clamp(20px,1.7vw,30px) clamp(18px,1.6vw,28px);z-index:1;color:var(--white)}
-.card h3{color:var(--white);font-weight:600;font-size:clamp(25px,2vw,34px);line-height:1.4}
-.card p{margin-top:4px;font-size:var(--t-body);line-height:1.6;color:var(--white)}
-
-/* figures: four true numbers from the profile */
-.figures{background:var(--panel);border-radius:var(--r);width:var(--page);margin:0 auto;padding:clamp(36px,3.4vw,60px) 0}
-.figures .wrap{width:100%}
-.figures ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,auto)}
-.figures li{display:grid;grid-template-rows:subgrid;grid-row:span 3;justify-items:center;text-align:center;padding-inline:12px}
-.figures li+li{border-inline-start:1px solid #d8cdd2}
-.figures .n{direction:ltr;font-weight:600;font-size:var(--t-big);line-height:1.1;color:var(--wine);font-variant-numeric:tabular-nums}
-.figures .l{margin-top:10px;color:var(--ink);font-weight:600;font-size:var(--t-lead);line-height:1.5;text-wrap:balance}
-.figures .s{margin-top:4px;font-size:var(--t-small);line-height:1.6;color:var(--mute);text-wrap:balance}
 .nw{white-space:nowrap}
-
-/* the chief executive's word: a portrait and his letter on a white card */
-.word{padding:72px 0 40px}
-.leader{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:56px;background:var(--paper);border-radius:var(--r);box-shadow:var(--card-shadow);padding:44px 56px 44px 44px;max-width:1040px;margin-inline:auto}
-.leader.solo{grid-template-columns:minmax(0,1fr);max-width:1080px;padding:clamp(48px,4.6vw,76px) clamp(48px,5.2vw,88px)}
-.leader .portrait{aspect-ratio:4/5;border-radius:14px;overflow:hidden}
-.leader h2{font-weight:600;font-size:var(--t-head);line-height:1.3}
-.leader .belief{margin-top:12px;color:var(--ink);font-weight:600;font-size:var(--t-lead)}
-.leader .letter{margin-top:14px}
-.leader .sign{margin-top:20px;color:var(--ink)}
-.leader .sign span{display:block;font-size:var(--t-small);color:var(--mute)}
-
-
-/* small laptops: taller cards, so the words stay under the faces */
-@media (min-width:1001px) and (max-width:1300px){.card{aspect-ratio:3/5}}
-@media (max-width:1000px){
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .figures ul{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;row-gap:0}
-  .figures li{grid-column:span 2;row-gap:0;padding-block:18px}
-  .figures li:nth-child(n+4){grid-column:span 3;border-top:1px solid #d8cdd2}.figures li:nth-child(4){border-inline-start:0}
+.skip{position:fixed;z-index:40;top:8px;inset-inline-start:8px;background:var(--wine);color:#fff;padding:12px 20px;transform:translateY(-200%)}
+.skip:focus{transform:none}
+/* headings: every word is a drawing with the baseline of a letter, so they break and balance like text */
+.w{display:block;line-height:1.02;word-spacing:-.03em;text-wrap:balance}
+[lang=ar] .w{line-height:1.3;word-spacing:0}
+.w .t{display:inline-block;width:calc(var(--w) * 1em);height:auto;margin-block:-.5em;vertical-align:calc(var(--b) + .5em);fill:currentColor;overflow:visible}
+/* the button of the home page */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:1.5em;min-height:max(56px,2.5em);padding:0 1.5em .1em;border-radius:9em;font:500 var(--t-body)/1.3 var(--face);white-space:nowrap;transition:transform .35s cubic-bezier(.2,.8,.3,1),filter .35s;color:#3a0a18;background:linear-gradient(176deg,#f7e0a0,#eecb7b 42%,#e2b45c);box-shadow:inset 0 1px 0 #fff6da}
+.btn svg{flex:none;width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn:active{transform:scale(.97);filter:brightness(.94);transition-duration:.08s}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}}
+/* the first picture fills the window */
+.open{position:relative;height:100svh;min-height:300px;overflow:clip;background:#2b0913;color:var(--light)}
+.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open h1{color:var(--light)}
+.open:after{content:"";position:absolute;inset:0 0 auto;height:27%;background:linear-gradient(#1a030cc4,#1a030c73 46%,#1a030c00);pointer-events:none}
+.open-text{position:absolute;z-index:1;inset-inline:calc((100% - var(--page)) / 2)}
+@media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
+ :root{--page:90%;--gap:clamp(84px,24vw,170*var(--px));--t-lead:clamp(20px,5.3vw,34*var(--px));--t-body:clamp(17px,4.5vw,28*var(--px));--t-small:clamp(16px,4.1vw,24*var(--px));--d-1:min(15.4vw,130*var(--px));--d-2:min(11.4vw,96*var(--px));--d-3:min(9.4vw,80*var(--px))}
 }
-@media (max-width:640px){
-  .cards{grid-template-columns:minmax(0,1fr)}
+/* ---------- who we are: photographs and words ---------- */
+/* she stands across from the words in both languages. The picture is placed by two points in it, her face (27.5% of its width)
+   and the tip of her scarf (54.2%), and the title takes the room that is left: the words never run over her, whatever the window */
+.about .open{--edge:max(4.1vw,50vw - max(880px,160svh));--iw:max(110vw,179.2svh);--x0:clamp(100vw - var(--iw),max(16vw - .275 * var(--iw),51vw - .542 * var(--iw)),0px)}
+.about .open img{inset:auto;inset-inline-end:var(--x0);top:calc((100svh - var(--iw) / 1.7917) * .47);width:var(--iw);max-width:none;height:auto;aspect-ratio:2752/1536;transform:scaleX(var(--turn,1))}
+[dir=ltr] .about .open{--turn:-1}
+.about .open-text{bottom:7svh}
+.about .open h1{font-size:min(8.4vw,15.4svh,(97.5vw - var(--edge) - var(--x0) - .455 * var(--iw)) / 6.36)}
+[lang=ar] .about .open h1{font-size:max(7vw,min(12.4vw,24svh,(97.5vw - var(--edge) - var(--x0) - .542 * var(--iw)) / 3.43))}
+@media(min-aspect-ratio:21/10){[lang=en] .about .open h1{font-size:min(15.4svh,(49.5vw - var(--edge)) / 6.36)}}
+[lang=ar] .about .open .w{line-height:1.16}
+.story{padding-block:var(--gap)}
+.story h2{font-size:min(8vw,144*var(--px))}
+[lang=ar] .story h2{font-size:min(10vw,176*var(--px))}
+.story-text{margin-top:clamp(36px,4.4vw,84*var(--px));margin-inline-start:calc(50% + var(--between) / 2);font-size:var(--t-lead);display:grid;gap:1em;color:var(--ink)}
+.wide{height:min(100svh,56vw);overflow:clip}
+.wide picture{display:contents}
+.wide img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.aims{padding-block:var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:0 var(--between)}
+.aims h2{font-size:var(--d-2)}
+.aims p{margin-top:.9em;font-size:var(--t-lead);color:var(--ink);max-width:min(27em,100% - 5vw);text-wrap:balance}
+/* the sentence is a beam, the four photographs are its pillars: they grow out of the ground and lift it into place */
+.hold{container-type:inline-size;--tall:calc((100cqw - 3 * var(--between)) / 4 / .56)}
+.beam{font-size:calc(100cqw / 11.02)}
+[lang=ar] .beam{font-size:calc(100cqw / 8.36);margin-bottom:.02em}
+.beam{margin-bottom:.07em}
+.beam .w{display:flex;justify-content:space-between;line-height:1;text-wrap:nowrap}
+.beam .t{flex:none;margin-block:0;vertical-align:0;height:auto;align-self:flex-end}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--between);position:relative}
+.ph{aspect-ratio:.56;overflow:clip}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pillars h3{font-size:var(--d-3);margin-top:.5em}
+.pillars p{margin-top:.5em;max-width:17em;text-wrap:balance}
+.hold-sub{margin-top:clamp(36px,4vw,76*var(--px));font-size:var(--t-lead);color:var(--ink)}
+/* five facts, each one line. The numbers, the words and the notes stand on three straight edges */
+.facts{padding-block:var(--gap)}
+.facts ul{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.34em;font-size:min(4.9vw,88*var(--px));color:var(--wine)}
+.facts li{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:baseline}
+.facts .w{white-space:nowrap}
+.facts .s{font-size:min(1.5vw,27*var(--px));font-size:clamp(18px,1.5vw,27*var(--px));line-height:1.45;color:var(--ink);text-wrap:balance;padding-inline-start:1em}
+/* the letter keeps the promise of its title: all of it is printed large */
+.letter{padding-bottom:var(--gap)}
+.letter h2{font-size:min(13vw,232*var(--px))}
+.letter p{font-size:clamp(25px,3.1vw,56*var(--px));line-height:1.42;color:var(--ink);margin-top:.9em;letter-spacing:-.012em}
+[lang=ar] .letter p{line-height:1.72;letter-spacing:0;font-size:clamp(24px,2.9vw,52*var(--px))}
+.letter h2+p{margin-top:1.5em;text-wrap:balance}
+.letter .sign{margin-top:1.5em;color:var(--wine)}
+.sign .w{font-size:var(--d-2)}
+.sign span:last-child{display:block;font-size:var(--t-lead);margin-top:.5em;color:var(--ink)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .open img,.wide img{animation:pp-slow linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+ .about .open img{animation-name:pp-slow-turned}
+ .hold{view-timeline:--hold block}
+ @media(min-aspect-ratio:4/5) and (min-width:621px){
+  .beam{animation:pp-lift linear forwards;animation-timeline:--hold;animation-range:entry 0% contain 0%}
+  .ph img{animation:pp-grow linear forwards;animation-timeline:--hold;animation-range:entry 0% contain 0%}
+ }
+}}
+@keyframes pp-slow{to{transform:translateY(16%)}}
+@keyframes pp-slow-turned{to{transform:translateY(16svh) scaleX(var(--turn,1))}}
+/* before they come near the window they stand complete, so nothing is missing without scrolling */
+@keyframes pp-lift{0%,18%{transform:translateY(calc(.74 * var(--tall)))}}
+@keyframes pp-grow{0%,18%{transform:translateY(74%)}}
+@media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
+ .about .open img{inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:24% 50%;transform:none;animation-name:pp-slow}
+ .about .open:before{content:"";position:absolute;z-index:1;inset:auto 0 0;height:46%;background:linear-gradient(#2b091300,#2b0913b8 58%,#2b0913e6)}
+ .about .open-text{bottom:5svh}
+ .about .open h1,[lang=en] .about .open h1{font-size:min(14vw,17svh)}
+ [lang=ar] .about .open h1{font-size:min(25vw,20svh)}
+ .story h2{font-size:min(14.6vw,124*var(--px))}
+ [lang=ar] .story h2{font-size:min(18vw,150*var(--px))}
+ .story-text{margin-inline-start:0;margin-top:8vw}
+ .wide{height:auto;aspect-ratio:1/1.06}
+ .wide img{object-position:50%}
+ .aims{grid-template-columns:1fr;row-gap:17vw}
+ .aims p{max-width:27em}
+ .hold{--between:3.4vw}
+ .beam{font-size:var(--d-1)}
+ [lang=ar] .beam{font-size:calc(100cqw / 4.94)}
+ .beam .w{display:block;line-height:1.02;text-wrap:balance}
+ [lang=ar] .beam .w{line-height:1.2}
+ .beam .t{margin-block:-.5em;vertical-align:calc(var(--b) + .5em)}
+ .pillars{grid-template-columns:1fr 1fr;row-gap:11vw;margin-top:5.5vw}
+ .facts ul{grid-template-columns:auto minmax(0,1fr);column-gap:.26em;font-size:min(13vw,112*var(--px))}
+ .facts li{row-gap:.12em}
+ .facts li+li{margin-top:.42em}
+ .facts .l .w{white-space:normal;text-wrap:balance}
+ .facts .s{grid-column:2;padding:0;font-size:var(--t-lead)}
+ .letter h2{font-size:min(21vw,180*var(--px))}
+ [lang=ar] .letter h2{font-size:min(22.4vw,190*var(--px))}
 }
-/* the signature sits at the end of the letter */
-.leader .sign{width:fit-content;margin-inline-start:auto;text-align:end}
-.card::after{background:linear-gradient(to top,var(--shade-deep) 0%,rgba(12,0,5,.74) 30%,transparent 68%)}
-@media (max-width:700px){
-  .hero{min-height:480px}
-  .hero::after{background:linear-gradient(to top,rgba(12,0,5,.78) 0%,rgba(12,0,5,.5) 34%,transparent 66%)}
-  .hero .wrap{bottom:32px}
-  .panel{padding:44px 0 40px}
-  .panel h2{line-height:1.4}
-  .media{margin-top:28px}
-  .values{padding:56px 0}
-  .card{aspect-ratio:4/5}
-  .figures{padding:8px 0}
-  .figures .wrap{width:calc(100% - 2 * var(--in))}
-  .figures ul{display:block}
-  .figures li{grid-template:auto auto/58px minmax(0,1fr);align-items:center;justify-items:start;column-gap:16px;text-align:start;border:0!important;padding:20px 0}
-  .figures li+li{border-top:1px solid #d8cdd2!important}
-  .figures .n{grid-row:1/3;font-size:60px;justify-self:center}
-  .figures .l{margin-top:0;align-self:end}
-  .figures .s{align-self:start}
-  .word{padding:56px 0 24px}
-  .leader.solo{padding:36px 22px 30px}
-  .leader h2{line-height:1.4}
-}
-/* a phone held sideways: the title stays on the first screen */
-@media (max-height:500px){.hero{min-height:0;height:calc(100svh - var(--head))}.hero .wrap{bottom:24px}.hero h1:has(.t){font-size:44px!important}.hero .btn{margin-top:12px}}
-
-/* English: the picture is never turned, so the title keeps the empty wall on the right */
-@media (min-width:701px){[dir=ltr] .hero .wrap{display:grid;justify-items:start;justify-content:end}}
-.panel .head p{text-wrap:balance}
-/* the four names stand on one line, whatever the length of the words under them */
-@media (min-width:1001px){.card p{min-height:4.8em}}
-[lang=en] .figures .l{line-height:1.4}
-.copy p{font-size:var(--t-body)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script>(() => {
+  const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const page = u => { try { return new URL(u, location.href).pathname.replace(/^\/en(?=\/)/, ''); } catch { return ''; } };
+  const soft = t => (t = Math.min(1, Math.max(0, t)), t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
+  // one waterline at one moment, from the left edge to the right: it climbs like a wave, one side ahead of the other
+  const line = (t, w, h, flip, back) => { const out = [], a = h * .034 * Math.sin(Math.PI * Math.min(1, Math.max(0, t)));
+    for (let i = 0; i <= 22; i++) { const u = i / 22, x = flip ? 1 - u : u, y = (1 - soft(t * 1.22 - .22 * x)) * (h * 1.12) - h * .06 + a * (Math.sin(x * 7.4 - t * 9) + .55 * Math.sin(x * 15 + t * 13)); out.push([u * w, back ? h - y : y]); }
+    return out; };
+  const cut = (pts, w, edge) => 'polygon(' + [[-9, edge], ...pts.map((p, i) => [i ? i === pts.length - 1 ? w + 9 : p[0] : -9, p[1]]), [w + 9, edge]].map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',') + ')';
+  addEventListener('pagereveal', async e => {
+    const v = e.viewTransition; if (!v) return;
+    if (still.matches) { v.skipTransition(); return; }
+    const act = window.navigation && navigation.activation, from = act && act.from ? act.from.url : document.referrer, turn = !!from && page(from) === page(location.href) && new URL(from).pathname !== location.pathname;
+    const back = !!act && act.navigationType === 'traverse' && act.from && act.entry.index < act.from.index;
+    root.dataset.wave = turn ? 'turn' : '';
+    try {
+      await v.ready;
+      const w = innerWidth, h = Math.max(innerHeight, document.documentElement.clientHeight) * 1.04, flip = root.dir === 'rtl', on = (which, frames, o) => root.animate({clipPath: frames}, {fill: 'both', easing: 'linear', pseudoElement: '::view-transition-' + which + '(root)', ...o});
+      if (turn) {
+        const b = document.querySelector('.pp-langs'), r = b && b.getBoundingClientRect(), x = r ? r.left + r.width / 2 : w / 2, y = r ? r.top + r.height / 2 : 0, far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) * 1.05, f = [];
+        for (let i = 0; i <= 24; i++) { const k = (1 - Math.pow(1 - i / 24, 2.1)) * far; f.push(`ellipse(${k.toFixed(1)}px ${(k * (.5 + .5 * i / 24)).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`); }
+        on('new', f, {duration: 780});
+      } else {
+        const N = 26, GAP = .30, FROM = .13, TO = 1.24, a = [], b = [];
+        for (let i = 0; i <= N; i++) { const t = FROM + i / N * (TO - FROM); a.push(cut(line(t, w, h, flip, back), w, back ? h * 1.1 : -h * .1)); b.push(cut(line(t - GAP, w, h, flip, back), w, back ? -h * .1 : h * 1.1)); }
+        on('old', a, {duration: 900}); on('new', b, {duration: 900});
+      }
+      await v.finished;
+    } catch {}
+    delete root.dataset.wave;
+  });
+})();
+</script>
+<script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/about/"},{"href_matches":"/en/about/"},{"href_matches":"/contact/"},{"href_matches":"/en/contact/"}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">إلى محتوى الصفحة</a>
-<header>
-  <div class="bar">
-    <a class="pp" href="/" aria-label="بارا فارما، الصفحة الرئيسية"><img src="/img/parapharma-en.svg" width="583" height="106" alt="Para Pharma"></a>
-    <nav id="site-nav" aria-label="القائمة الرئيسية">
-      <ul>
-        <li><a href="/about/" aria-current="page"><span>من نحن</span></a></li>
-        <li><a href="/products/"><span>منتجاتنا</span></a></li>
-        <li><a href="/contact/"><span>تواصل معنا</span></a></li>
+<div id="site" class="about" data-head="top" data-tone="dark">
+  <header class="pp-header">
+    <a class="pp-logo" href="/" aria-label="بارا فارما، الصفحة الرئيسية"><img src="/assets/para-pharma.svg" width="600" height="127" alt="Para Pharma" fetchpriority="high"></a>
+    <button id="pp-menu-toggle" type="button" aria-expanded="false" aria-controls="pp-navigation" aria-label="القائمة الرئيسية"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M2 10h24"/><path d="M2 18h24"/></svg></button>
+    <nav id="pp-navigation" aria-label="القائمة الرئيسية"><a href="/about/" aria-current="page">من نحن</a><a href="/products/">منتجاتنا</a><a href="/contact/">تواصل معنا</a></nav>
+    <div class="pp-side">
+      <div class="pp-langs" role="group" aria-label="اللغة، Language"><a class="pp-lang" href="/en/about/" lang="en" hreflang="en" aria-label="English"><b>English</b><i>EN</i></a><span lang="ar" aria-current="true">العربية</span></div>
+      <a class="pp-store" href="https://eloriacare.com/ar/" target="_blank" rel="noopener" aria-label="متجر إيلوريا"><img class="on-dark" src="/assets/eloria.svg" width="656" height="159" alt=""><img class="on-light" src="/assets/eloria-wine.svg" width="656" height="159" alt=""></a>
+    </div>
+  </header>
+  <main id="main">
+<section class="open" data-dark aria-label="من نحن">
+  <picture>
+    <source media="(max-aspect-ratio:4/5)" srcset="/img/about/who-we-are-phone.webp" width="1229" height="1536">
+    <img src="/img/about/who-we-are.webp" srcset="/img/about/who-we-are-1376.webp 1376w, /img/about/who-we-are.webp 2752w" sizes="(max-aspect-ratio:8/5) 180vh, 110vw" width="2752" height="1536" alt="امرأة سعودية تضحك قرب نافذة مشربية، وشالها الخمري يتطاير" fetchpriority="high">
+  </picture>
+  <div class="open-text"><h1><span class="vh">تعرّف على بارا فارما</span><span class="w" aria-hidden="true"><svg class="t" viewBox="38 -834 1782 1089" style="--w:1.782;--b:-0.255em"><path d="M74 -290C74 -312 78 -342 82 -374H67C48 -304 38 -244 38 -194C38 -32 149 16 296 16C437 16 626 -28 699 -48L721 -134C790 -422 671 -573 557 -573C475 -573 394 -493 394 -350C394 -278 434 -207 526 -207C600 -207 670 -253 704 -288C715 -251 719 -209 715 -166C713 -165 711 -165 709 -164C634 -151 482 -123 339 -123C180 -123 74 -158 74 -290ZM629 -745C630 -745 630 -756 629 -757L552 -834L475 -756V-745L552 -668ZM536 -320C454 -320 409 -347 409 -378C409 -411 456 -445 522 -445C596 -445 652 -402 685 -338C645 -329 583 -320 536 -320ZM999 -568 978 -525C995 -503 1010 -477 1015 -458C1004 -457 983 -458 976 -458C937 -460 930 -485 933 -530H924C914 -495 894 -453 850 -453C820 -453 804 -471 812 -520H804L794 -485C779 -433 795 -394 836 -394C875 -394 900 -431 908 -465C906 -439 925 -405 959 -405C996 -405 1030 -444 1030 -492C1030 -519 1020 -549 1007 -568ZM859 -200 957 -46C920 44 831 148 646 163V175L838 255C908 170 960 66 974 -42C1002 -11 1025 0 1055 0C1087 0 1104 -17 1104 -49V-139C1030 -139 1009 -142 978 -199L921 -307H906ZM1120 -304C1153 -244 1187 -191 1227 -145C1195 -141 1157 -139 1104 -139L1056 -105V0C1101 0 1140 -7 1181 -20L1290 -85C1357 -32 1438 0 1546 0C1583 0 1594 -13 1594 -37V-139H1507C1468 -139 1435 -140 1406 -142C1483 -185 1515 -242 1515 -302C1515 -402 1432 -447 1332 -447C1274 -447 1212 -432 1168 -415L1120 -314ZM1202 -284 1184 -312C1229 -318 1288 -324 1338 -324C1419 -324 1495 -306 1495 -268C1495 -229 1380 -186 1314 -163C1270 -183 1237 -219 1202 -284ZM1733 -425H1718L1667 -305C1711 -253 1756 -191 1770 -158C1715 -147 1651 -139 1595 -139C1563 -139 1546 -122 1546 -90V0C1618 0 1687 -18 1743 -47L1778 -143C1791 -179 1797 -215 1795 -250L1815 -298L1737 -419C1735 -421 1734 -423 1733 -425ZM1820 -578C1820 -579 1820 -589 1820 -590L1748 -662L1683 -596L1617 -662L1545 -589V-579L1617 -506L1683 -572L1748 -506Z"/></svg> <svg class="t" viewBox="9 -760 1388 1000" style="--w:1.388;--b:-0.240em"><path d="M343 -121 349 -108 640 -44C547 10 403 79 263 79C156 79 42 40 42 -111C42 -162 58 -229 75 -285H61C31 -205 9 -120 9 -38C9 122 94 216 252 216C370 216 514 164 628 45L653 -41C682 -139 614 -172 449 -203L372 -220ZM372 -220 397 -144C428 -140 457 -139 483 -139C562 -139 622 -153 674 -169L732 -251L735 -209C743 -65 784 0 871 0C903 0 920 -17 920 -49V-139C844 -139 804 -146 804 -206V-745H788L712 -636V-633L711 -635L730 -266C668 -236 563 -219 372 -220ZM921 -139C892 -139 872 -133 872 -100V0C1026 0 1217 -26 1343 -69L1397 -172L1390 -184L1352 -176C1281 -163 1223 -157 1175 -157C996 -157 958 -232 958 -261C958 -296 1014 -341 1116 -341C1196 -341 1259 -313 1295 -282L1306 -288C1295 -339 1262 -469 1135 -469C1012 -469 944 -347 944 -248C944 -203 958 -167 980 -139C961 -139 941 -139 921 -139Z"/></svg><br><span class="nw"><svg class="t" viewBox="75 -760 905 1012" style="--w:0.905;--b:-0.252em"><path d="M157 -748H142L75 -659L100 16H117L156 -137C164 -166 168 -195 168 -225V-524L196 -562ZM301 -269C352 -206 411 -133 430 -77C386 47 266 122 97 138V153L289 231C379 131 450 -21 450 -146C450 -158 449 -170 447 -182L471 -238L366 -387H351ZM710 0C742 0 759 -17 759 -49V-139C683 -139 643 -146 643 -206V-745H627L551 -636L574 -209C582 -65 623 0 710 0ZM711 0C783 0 852 -18 908 -47L943 -143C956 -179 962 -215 960 -250L980 -298L902 -419C900 -421 899 -423 898 -425H883L832 -305C876 -253 921 -191 935 -158C880 -147 816 -139 760 -139C728 -139 711 -122 711 -90ZM887 175C888 175 888 164 887 163L810 86L733 164V175L810 252Z"/></svg> <svg class="t" viewBox="57 -828 1595 1068" style="--w:1.595;--b:-0.240em"><path d="M216 0C248 0 265 -17 265 -49V-139C189 -139 149 -146 149 -206V-745H133L57 -636L80 -209C88 -65 129 0 216 0ZM345 -144C326 -140 304 -139 266 -139C234 -139 218 -123 218 -91V0C257 0 292 -6 310 -14L354 -107L418 -75C488 -40 556 -19 652 -5C680 -53 701 -90 717 -135L720 -143C763 -273 697 -411 590 -411C516 -411 452 -342 398 -243ZM398 -215 406 -229C430 -271 468 -305 515 -305C589 -305 668 -234 683 -127C613 -139 502 -170 398 -215ZM831 -269C882 -206 941 -133 960 -77C916 47 796 122 627 138V153L819 231C909 131 980 -21 980 -146C980 -158 979 -170 977 -182L1001 -238L896 -387H881ZM1240 0C1272 0 1289 -17 1289 -49V-139C1213 -139 1173 -146 1173 -206V-745H1157L1081 -636L1104 -209C1112 -65 1153 0 1240 0ZM1290 -139C1258 -139 1241 -122 1241 -90V0H1283C1407 0 1524 -19 1612 -61L1631 -134C1701 -422 1581 -568 1468 -568C1385 -568 1304 -488 1304 -345C1304 -273 1344 -202 1436 -202C1511 -202 1581 -249 1615 -284C1626 -246 1629 -204 1625 -161C1566 -149 1462 -139 1351 -139ZM1539 -739C1540 -739 1540 -750 1539 -751L1462 -828L1385 -750V-739L1462 -662ZM1446 -315C1364 -315 1319 -342 1319 -373C1319 -406 1366 -440 1432 -440C1507 -440 1564 -397 1596 -334C1556 -324 1494 -315 1446 -315Z"/></svg></span></span></h1></div>
+</section>
+
+<section class="story page">
+  <h2><span class="vh">بارا فارما شركة سعودية لمستحضرات التجميل.</span><span class="w" aria-hidden="true"><span class="nw"><svg class="t" viewBox="75 -760 905 1012" style="--w:0.905;--b:-0.252em"><path d="M157 -748H142L75 -659L100 16H117L156 -137C164 -166 168 -195 168 -225V-524L196 -562ZM301 -269C352 -206 411 -133 430 -77C386 47 266 122 97 138V153L289 231C379 131 450 -21 450 -146C450 -158 449 -170 447 -182L471 -238L366 -387H351ZM710 0C742 0 759 -17 759 -49V-139C683 -139 643 -146 643 -206V-745H627L551 -636L574 -209C582 -65 623 0 710 0ZM711 0C783 0 852 -18 908 -47L943 -143C956 -179 962 -215 960 -250L980 -298L902 -419C900 -421 899 -423 898 -425H883L832 -305C876 -253 921 -191 935 -158C880 -147 816 -139 760 -139C728 -139 711 -122 711 -90ZM887 175C888 175 888 164 887 163L810 86L733 164V175L810 252Z"/></svg> <svg class="t" viewBox="57 -828 1595 1068" style="--w:1.595;--b:-0.240em"><path d="M216 0C248 0 265 -17 265 -49V-139C189 -139 149 -146 149 -206V-745H133L57 -636L80 -209C88 -65 129 0 216 0ZM345 -144C326 -140 304 -139 266 -139C234 -139 218 -123 218 -91V0C257 0 292 -6 310 -14L354 -107L418 -75C488 -40 556 -19 652 -5C680 -53 701 -90 717 -135L720 -143C763 -273 697 -411 590 -411C516 -411 452 -342 398 -243ZM398 -215 406 -229C430 -271 468 -305 515 -305C589 -305 668 -234 683 -127C613 -139 502 -170 398 -215ZM831 -269C882 -206 941 -133 960 -77C916 47 796 122 627 138V153L819 231C909 131 980 -21 980 -146C980 -158 979 -170 977 -182L1001 -238L896 -387H881ZM1240 0C1272 0 1289 -17 1289 -49V-139C1213 -139 1173 -146 1173 -206V-745H1157L1081 -636L1104 -209C1112 -65 1153 0 1240 0ZM1290 -139C1258 -139 1241 -122 1241 -90V0H1283C1407 0 1524 -19 1612 -61L1631 -134C1701 -422 1581 -568 1468 -568C1385 -568 1304 -488 1304 -345C1304 -273 1344 -202 1436 -202C1511 -202 1581 -249 1615 -284C1626 -246 1629 -204 1625 -161C1566 -149 1462 -139 1351 -139ZM1539 -739C1540 -739 1540 -750 1539 -751L1462 -828L1385 -750V-739L1462 -662ZM1446 -315C1364 -315 1319 -342 1319 -373C1319 -406 1366 -440 1432 -440C1507 -440 1564 -397 1596 -334C1556 -324 1494 -315 1446 -315Z"/></svg></span> <svg class="t" viewBox="38 -761 1745 1001" style="--w:1.745;--b:-0.240em"><path d="M300 -75 338 -182C361 -64 395 0 475 0C507 0 523 -16 523 -49V-139C445 -139 409 -149 396 -240L353 -559H338L295 -449L185 -386C82 -330 38 -250 38 -175C38 -103 79 -44 165 -44C202 -44 249 -54 300 -75ZM191 -172C119 -172 81 -201 60 -240L309 -355L334 -207C335 -203 335 -199 336 -195C284 -178 231 -172 191 -172ZM337 -673C337 -674 337 -684 337 -685L265 -757L200 -691L135 -757L63 -684V-674L135 -601L200 -666L265 -601ZM524 -139C492 -139 476 -123 476 -92V0H555C660 0 761 -14 834 -47L858 -112C919 -281 791 -393 635 -485L576 -519L1010 -632L1079 -749L1071 -761L605 -632L527 -426L585 -394C738 -304 864 -205 859 -166C779 -149 683 -139 573 -139ZM1365 0C1397 0 1414 -17 1414 -49V-139C1327 -139 1298 -158 1311 -207L1335 -299L1321 -319L1014 -267L978 -171C1026 -134 1077 -89 1109 -41C1057 54 949 117 787 133V148L979 226C1063 138 1126 30 1126 -56C1126 -90 1116 -125 1097 -160L1288 -202C1282 -173 1277 -141 1277 -111C1277 -44 1302 -1 1365 0ZM1723 -394H1708L1662 -277C1703 -228 1731 -190 1752 -136L1546 -182L1572 -282L1548 -288L1507 -145C1477 -140 1449 -139 1415 -139C1383 -139 1366 -122 1366 -90V0C1409 0 1438 -4 1473 -23L1490 -65L1726 -10L1764 -132C1795 -229 1792 -291 1723 -394ZM1638 -462C1638 -463 1638 -473 1638 -474L1566 -546L1501 -480L1436 -546L1364 -473V-463L1436 -390L1501 -455L1566 -390ZM1570 -605C1570 -605 1570 -615 1570 -616L1500 -685L1430 -615V-605L1500 -535Z"/></svg> <svg class="t" viewBox="38 -760 2774 1025" style="--w:2.774;--b:-0.265em"><path d="M300 -75 338 -182C361 -64 395 0 475 0C507 0 523 -16 523 -49V-139C445 -139 409 -149 396 -240L353 -559H338L295 -449L185 -386C82 -330 38 -250 38 -175C38 -103 79 -44 165 -44C202 -44 249 -54 300 -75ZM191 -172C119 -172 81 -201 60 -240L309 -355L334 -207C335 -203 335 -199 336 -195C284 -178 231 -172 191 -172ZM337 -673C337 -674 337 -684 337 -685L265 -757L200 -691L135 -757L63 -684V-674L135 -601L200 -666L265 -601ZM476 0C548 0 617 -18 673 -47L708 -143C721 -179 727 -215 725 -250L745 -298L667 -419C665 -421 664 -423 663 -425H648L597 -305C641 -253 686 -191 700 -158C645 -147 581 -139 525 -139C493 -139 476 -122 476 -90ZM712 173C712 172 712 162 712 161L640 89L575 155L509 89L437 162V172L509 245L575 179L640 245ZM1003 -497H988L953 -370C1074 -302 1153 -209 1167 -156C1099 -144 992 -138 944 -138C826 -138 830 -176 820 -225H805C802 -187 799 -138 799 -114C799 -36 832 1 915 1C972 1 1066 -17 1134 -44L1163 -109C1207 -206 1186 -289 1127 -369L1145 -402L1005 -495C1004 -496 1004 -496 1003 -497ZM1637 0C1669 0 1686 -17 1686 -49V-139H1601C1597 -311 1514 -386 1430 -386C1346 -386 1263 -303 1263 -159C1263 -60 1312 0 1393 0H1571C1511 96 1377 163 1240 173V188L1433 265C1501 187 1560 106 1586 0ZM1278 -197C1278 -237 1326 -258 1386 -258C1457 -258 1541 -220 1571 -139H1393C1322 -139 1278 -162 1278 -197ZM1703 -304C1736 -244 1770 -191 1810 -145C1778 -141 1740 -139 1687 -139L1639 -105V0C1684 0 1723 -7 1764 -20L1873 -85C1940 -32 2021 0 2129 0C2166 0 2177 -13 2177 -37V-139H2090C2051 -139 2018 -140 1989 -142C2066 -185 2098 -242 2098 -302C2098 -402 2015 -447 1915 -447C1857 -447 1795 -432 1751 -415L1703 -314ZM1785 -284 1767 -312C1812 -318 1871 -324 1921 -324C2002 -324 2078 -306 2078 -268C2078 -229 1963 -186 1897 -163C1853 -183 1820 -219 1785 -284ZM2752 -394H2737L2691 -277C2732 -228 2760 -190 2781 -136L2575 -182L2601 -282L2577 -288L2540 -159C2512 -142 2478 -135 2448 -135C2409 -135 2353 -148 2312 -170L2355 -247L2334 -260L2267 -152C2237 -142 2220 -139 2178 -139C2145 -139 2129 -123 2129 -90V0C2166 0 2199 -5 2231 -25L2253 -65C2288 -26 2336 0 2397 0C2458 0 2502 -26 2519 -65L2755 -10L2793 -132C2824 -229 2821 -291 2752 -394Z"/></svg> <svg class="t" viewBox="37 -760 4522 1000" style="--w:4.522;--b:-0.240em"><path d="M682 -434H667L616 -317C652 -273 701 -207 719 -164C647 -147 472 -125 329 -125C165 -125 73 -155 73 -288C73 -312 77 -343 82 -380H67C45 -303 37 -242 37 -196C37 -41 128 13 297 13C436 13 611 -24 688 -44L728 -152C741 -187 746 -223 744 -259L764 -307ZM510 -452C510 -453 510 -463 510 -464L438 -536L373 -470L307 -536L235 -463V-453L307 -380L373 -446L438 -380ZM950 -748H935L868 -659L893 16H910L949 -137C957 -166 961 -195 961 -225V-524L989 -562ZM1477 0C1509 0 1526 -17 1526 -49V-139C1439 -139 1410 -158 1423 -207L1447 -299L1433 -319L1126 -267L1090 -171C1138 -134 1189 -89 1221 -41C1169 54 1061 117 899 133V148L1091 226C1175 138 1238 30 1238 -56C1238 -90 1228 -125 1209 -160L1400 -202C1394 -173 1389 -141 1389 -111C1389 -44 1414 -1 1477 0ZM1478 -139V0H1567C1683 0 1810 -15 1913 -44C1960 -17 2011 0 2075 0C2107 0 2124 -17 2124 -49V-139C2075 -139 2036 -142 2002 -149L2016 -175C2068 -269 1995 -411 1844 -411C1709 -411 1602 -296 1495 -139ZM1514 -139C1591 -239 1680 -293 1782 -293C1895 -293 1969 -227 2004 -180C1912 -155 1773 -139 1623 -139ZM1676 -532C1677 -532 1677 -543 1676 -544L1599 -621L1522 -543V-532L1599 -455ZM2726 0C2758 0 2775 -17 2775 -49V-139C2633 -139 2590 -144 2577 -183H2641V-184H2671L2706 -278L2702 -287H2655C2467 -287 2388 -420 2274 -420C2224 -420 2181 -394 2157 -374L2125 -288L2131 -281C2147 -283 2195 -294 2230 -294C2305 -294 2385 -243 2484 -210C2407 -168 2315 -139 2164 -139H2126C2094 -139 2077 -122 2077 -90V0C2187 0 2269 -21 2358 -107C2410 -157 2440 -183 2536 -183H2551V-171C2551 -60 2580 0 2726 0ZM2777 -139C2745 -139 2728 -122 2728 -90V0C2770 0 2828 -11 2846 -25L2887 -123C2907 -32 2949 0 3027 0C3060 0 3076 -16 3076 -49V-139C2969 -139 2949 -161 2949 -216V-373H2933L2870 -285L2876 -202C2878 -181 2880 -162 2883 -145C2853 -141 2820 -139 2777 -139ZM3025 -535C3025 -536 3025 -546 3025 -547L2953 -619L2888 -553L2822 -619L2750 -546V-536L2822 -463L2888 -529L2953 -463ZM3762 0C3794 0 3810 -16 3810 -48V-139C3736 -139 3661 -147 3660 -232L3658 -311H3637L3620 -206C3619 -199 3618 -191 3617 -185L3611 -147L3470 -174L3496 -273L3471 -278L3437 -158C3410 -142 3376 -135 3347 -135C3308 -135 3252 -148 3211 -170L3254 -247L3233 -260L3166 -152C3136 -142 3119 -139 3077 -139C3044 -139 3028 -123 3028 -90V0C3065 0 3098 -5 3130 -25L3152 -65C3187 -26 3235 0 3296 0C3351 0 3393 -21 3413 -55L3586 -18L3615 -117C3625 -28 3688 0 3762 0ZM3924 -194C3915 -178 3910 -163 3908 -148C3885 -141 3862 -139 3812 -139C3780 -139 3764 -123 3764 -91V0C3803 0 3838 -6 3856 -14L3908 -124C3912 -94 3933 -69 3969 -52C4035 -22 4103 0 4191 14L4234 -97C4259 -44 4289 0 4340 0C4360 -5 4382 -14 4388 -32V-139C4240 -139 4270 -392 4123 -392C4042 -392 3980 -299 3941 -226ZM3943 -199C3984 -256 4026 -285 4073 -285C4159 -285 4191 -190 4228 -109C4114 -133 4023 -165 3943 -199ZM4389 -139C4361 -139 4341 -119 4341 -91V0C4388 0 4433 -21 4456 -35C4498 -133 4531 -308 4531 -426V-525L4559 -562L4520 -748H4505L4439 -659L4462 -144C4433 -141 4408 -139 4389 -139Z"/></svg> <svg class="t" viewBox="28 -760 3194 1012" style="--w:3.194;--b:-0.252em"><path d="M202 -71V-84L115 -171L28 -83V-72L115 17ZM742 12C751 -9 758 -31 765 -53C787 -17 820 0 865 0C897 0 914 -17 914 -49V-139C838 -139 798 -146 798 -206V-745H782L706 -636V-619L735 -22C684 12 585 36 508 36C403 36 316 -8 316 -125C316 -157 322 -203 333 -253H318C302 -200 284 -129 284 -52C284 78 335 173 481 173C571 173 658 136 705 109ZM915 -139C882 -139 866 -123 866 -91V0C926 0 988 -14 1031 -41L1057 -134C1060 -32 1124 0 1201 0C1233 0 1250 -17 1250 -49V-139C1171 -139 1103 -158 1101 -243L1099 -311H1081L1064 -216C1060 -194 1058 -174 1057 -156C1024 -149 962 -139 915 -139ZM1154 173C1154 172 1154 162 1154 161L1082 89L1017 155L952 89L880 162V172L952 245L1017 180L1082 245ZM1363 -194C1354 -178 1349 -163 1347 -148C1324 -141 1301 -139 1251 -139C1219 -139 1203 -123 1203 -91V0C1242 0 1277 -6 1295 -14L1347 -124C1351 -94 1372 -69 1408 -52C1474 -22 1542 0 1630 14L1673 -97C1698 -44 1728 0 1779 0C1799 -5 1821 -14 1827 -32V-139C1679 -139 1709 -392 1562 -392C1481 -392 1419 -299 1380 -226ZM1382 -199C1423 -256 1465 -285 1512 -285C1598 -285 1630 -190 1667 -109C1553 -133 1462 -165 1382 -199ZM2428 0C2460 0 2477 -17 2477 -49V-139C2335 -139 2292 -144 2279 -183H2343V-184H2373L2408 -278L2404 -287H2357C2169 -287 2090 -420 1976 -420C1926 -420 1883 -394 1859 -374L1827 -288L1833 -281C1849 -283 1897 -294 1932 -294C2007 -294 2087 -243 2186 -210C2109 -168 2017 -139 1866 -139H1828C1796 -139 1779 -122 1779 -90V0C1889 0 1971 -21 2060 -107C2112 -157 2142 -183 2238 -183H2253V-171C2253 -60 2282 0 2428 0ZM2231 175C2232 175 2232 164 2231 163L2154 86L2077 164V175L2154 252ZM2479 -139C2446 -139 2430 -123 2430 -91V0C2490 0 2552 -14 2595 -41L2621 -134C2624 -32 2688 0 2765 0C2797 0 2814 -17 2814 -49V-139C2735 -139 2667 -158 2665 -243L2663 -311H2645L2628 -216C2624 -194 2622 -174 2621 -156C2588 -149 2526 -139 2479 -139ZM2748 -470C2748 -471 2748 -481 2748 -482L2676 -554L2611 -488L2546 -554L2474 -481V-471L2546 -398L2611 -463L2676 -398ZM2815 -139C2787 -139 2767 -119 2767 -91V0C2814 0 2859 -21 2882 -35C2924 -133 2957 -308 2957 -426V-525L2985 -562L2946 -748H2931L2865 -659L2888 -144C2859 -141 2834 -139 2815 -139ZM3183 -748H3168L3101 -659L3126 16H3143L3182 -137C3190 -166 3194 -195 3194 -225V-524L3222 -562Z"/></svg></span></h2>
+  <div class="story-text"><p>نأخذ طقوس العناية التي تثق بها النساء والرجال، ونجعلها بسيطة وصادقة وفي المتناول.</p><p>شركة سعودية فتيّة تركّز على علامة واحدة: إيلوريا.</p></div>
+</section>
+
+<div class="wide"><picture><source media="(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait)" srcset="/img/about/sisters-phone.webp" width="1300" height="1378"><img src="/img/about/sisters.webp" srcset="/img/about/sisters-1376.webp 1376w, /img/about/sisters.webp 2752w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" width="2752" height="1536" loading="lazy" decoding="async" alt="أختان سعوديتان تضحكان في مجلس البيت، الصغرى تمشّط شعر الكبرى"></picture></div>
+
+<section class="aims page">
+  <div><h2><span class="vh">رؤيتنا</span><span class="w" aria-hidden="true"><svg class="t" viewBox="57 -760 1835 1005" style="--w:1.835;--b:-0.245em"><path d="M216 0C248 0 265 -17 265 -49V-139C189 -139 149 -146 149 -206V-745H133L57 -636L80 -209C88 -65 129 0 216 0ZM266 -139C233 -139 217 -123 217 -91V0C300 0 359 -77 400 -142L405 -151C439 -68 489 0 563 0C596 0 613 -17 613 -49V-139C543 -139 498 -171 467 -230H454C385 -146 342 -139 266 -139ZM504 -452C505 -452 505 -463 504 -464L427 -541L350 -463V-452L427 -375ZM614 -139C581 -139 565 -123 565 -91V0C625 0 687 -14 730 -41L756 -134C759 -32 823 0 900 0C932 0 949 -17 949 -49V-139C870 -139 802 -158 800 -243L798 -311H780L763 -216C759 -194 757 -174 756 -156C723 -149 661 -139 614 -139ZM883 -470C883 -471 883 -481 883 -482L811 -554L746 -488L681 -554L609 -481V-471L681 -398L746 -463L811 -398ZM901 0C973 0 1042 -18 1098 -47L1133 -143C1146 -179 1152 -215 1150 -250L1170 -298L1092 -419C1090 -421 1089 -423 1088 -425H1073L1022 -305C1066 -253 1111 -191 1125 -158C1070 -147 1006 -139 950 -139C918 -139 901 -122 901 -90ZM1137 173C1137 172 1137 162 1137 161L1065 89L1000 155L934 89L862 162V172L934 245L1000 179L1065 245ZM1407 229C1504 123 1575 4 1575 -150C1575 -299 1508 -417 1404 -417C1319 -417 1237 -336 1237 -202C1237 -99 1286 -40 1366 -40C1427 -40 1511 -70 1558 -122C1558 -118 1559 -114 1559 -109C1559 4 1419 121 1214 137V152ZM1287 -457 1292 -449 1471 -501 1499 -560 1492 -568 1456 -560 1457 -561C1441 -558 1427 -556 1414 -556C1352 -556 1331 -592 1334 -607C1337 -619 1365 -631 1389 -631C1419 -631 1437 -611 1451 -590L1463 -592L1464 -596C1483 -644 1459 -694 1413 -694C1370 -694 1340 -652 1326 -620C1307 -576 1314 -540 1345 -516C1339 -511 1334 -505 1327 -499ZM1383 -167C1293 -167 1252 -189 1252 -226C1252 -265 1300 -289 1351 -289C1421 -289 1500 -246 1537 -184C1505 -176 1443 -167 1383 -167ZM1722 -269C1773 -206 1832 -133 1851 -77C1807 47 1687 122 1518 138V153L1710 231C1800 131 1871 -21 1871 -146C1871 -158 1870 -170 1868 -182L1892 -238L1787 -387H1772Z"/></svg></span></h2><p>أن نكون الاسم الأكثر ثقةً في العناية اليومية بالجمال في المملكة، وأول ما تمتد إليه أيدي النساء والرجال في البيت وعلى رفّ كل صيدلية في أرجاء المملكة.</p></div>
+  <div><h2><span class="vh">رسالتنا</span><span class="w" aria-hidden="true"><svg class="t" viewBox="57 -760 2291 1000" style="--w:2.291;--b:-0.240em"><path d="M216 0C248 0 265 -17 265 -49V-139C189 -139 149 -146 149 -206V-745H133L57 -636L80 -209C88 -65 129 0 216 0ZM266 -139C233 -139 217 -123 217 -91V0C300 0 359 -77 400 -142L405 -151C439 -68 489 0 563 0C596 0 613 -17 613 -49V-139C543 -139 498 -171 467 -230H454C385 -146 342 -139 266 -139ZM504 -452C505 -452 505 -463 504 -464L427 -541L350 -463V-452L427 -375ZM614 -139C581 -139 565 -123 565 -91V0C625 0 687 -14 730 -41L756 -134C759 -32 823 0 900 0C932 0 949 -17 949 -49V-139C870 -139 802 -158 800 -243L798 -311H780L763 -216C759 -194 757 -174 756 -156C723 -149 661 -139 614 -139ZM883 -470C883 -471 883 -481 883 -482L811 -554L746 -488L681 -554L609 -481V-471L681 -398L746 -463L811 -398ZM950 -139C922 -139 902 -119 902 -91V0C949 0 994 -21 1017 -35C1059 -133 1092 -308 1092 -426V-525L1120 -562L1081 -748H1066L1000 -659L1023 -144C994 -141 969 -139 950 -139ZM1387 0C1419 0 1436 -17 1436 -49V-139C1360 -139 1320 -146 1320 -206V-745H1304L1228 -636L1251 -209C1259 -65 1300 0 1387 0ZM2011 -394H1996L1950 -277C1991 -228 2019 -190 2040 -136L1834 -182L1860 -282L1836 -288L1799 -159C1771 -142 1737 -135 1707 -135C1668 -135 1612 -148 1571 -170L1614 -247L1593 -260L1526 -152C1496 -142 1479 -139 1437 -139C1404 -139 1388 -123 1388 -90V0C1425 0 1458 -5 1490 -25L1512 -65C1547 -26 1595 0 1656 0C1717 0 1761 -26 1778 -65L2014 -10L2052 -132C2083 -229 2080 -291 2011 -394ZM2178 -269C2229 -206 2288 -133 2307 -77C2263 47 2143 122 1974 138V153L2166 231C2256 131 2327 -21 2327 -146C2327 -158 2326 -170 2324 -182L2348 -238L2243 -387H2228Z"/></svg></span></h2><p>أن نصنع عناية طبيعية وصادقة بالجمال يعتمد عليها النساء والرجال كل يوم، ونجعلها في متناولهم عبر الصيدليات والمتاجر التي يثقون بها.</p></div>
+</section>
+
+<section class="hold page" aria-labelledby="values-h">
+  <h2 id="values-h" class="beam"><span class="vh">أربع قيم تحملنا.</span><span class="w" aria-hidden="true"><svg class="t" viewBox="27 -938 1298 1311" style="--w:1.298;--b:-0.373em"><path d="M41 -304C79 -236 118 -175 165 -126C90 -70 27 8 27 117C27 282 141 373 293 373L519 255V240H324C148 240 42 190 42 107C42 31 133 -26 220 -78C285 -29 364 0 467 0C504 0 515 -13 515 -37V-139H428C389 -139 356 -140 327 -142C404 -185 436 -242 436 -302C436 -402 353 -447 253 -447C195 -447 133 -432 89 -415L41 -314ZM123 -284 105 -312C150 -318 209 -324 259 -324C340 -324 416 -306 416 -268C416 -229 301 -186 235 -163C191 -183 158 -219 123 -284ZM674 -425H659L609 -306C652 -249 695 -192 711 -158C654 -147 579 -139 516 -139C484 -139 467 -122 467 -90V0C547 0 628 -18 684 -47L719 -143C732 -179 738 -215 736 -250L756 -298L678 -419C676 -421 675 -423 674 -425ZM663 175C664 175 664 164 663 163L586 86L509 164V175L586 252ZM905 -269C956 -206 1015 -133 1034 -77C990 47 870 122 701 138V153L893 231C983 131 1054 -21 1054 -146C1054 -158 1053 -170 1051 -182L1075 -238L970 -387H955ZM1262 -668H1245L1244 -666V-668L1173 -576L1200 16H1220L1256 -137C1264 -165 1268 -195 1268 -225V-445L1303 -487ZM1113 -701 1118 -693 1297 -745 1325 -804 1318 -812 1282 -804 1283 -805C1267 -802 1253 -800 1240 -800C1178 -800 1157 -836 1160 -851C1163 -863 1191 -875 1215 -875C1245 -875 1263 -855 1277 -834L1289 -836L1290 -840C1309 -888 1285 -938 1239 -938C1196 -938 1166 -896 1152 -864C1133 -820 1140 -784 1171 -760C1165 -755 1160 -749 1153 -743Z"/></svg> <svg class="t" viewBox="26 -811 1337 1122" style="--w:1.337;--b:-0.311em"><path d="M202 -194C168 -132 185 -81 247 -52C313 -22 381 0 469 14L512 -97C537 -44 567 0 618 0C638 -5 660 -14 666 -32V-139C518 -139 548 -392 401 -392L400 -391V-392C279 -392 192 -341 107 -256C46 -193 19 -119 28 -32L57 311H71L111 179C123 141 126 101 123 62L96 -224C140 -245 194 -264 247 -275C236 -258 227 -241 219 -226ZM221 -199C262 -256 304 -285 351 -285C437 -285 469 -190 506 -109C392 -133 301 -165 221 -199ZM666 -139C633 -139 617 -123 617 -91V0C677 0 739 -14 782 -41L808 -134C811 -32 875 0 952 0C984 0 1001 -17 1001 -49V-139C922 -139 854 -158 852 -243L850 -311H832L815 -216C811 -194 809 -174 808 -156C775 -149 713 -139 666 -139ZM905 173C905 172 905 162 905 161L833 89L768 155L703 89L631 162V172L703 245L768 180L833 245ZM1002 -139C970 -139 953 -122 953 -90V0H995C1119 0 1236 -19 1324 -61L1343 -134C1413 -422 1293 -568 1180 -568C1097 -568 1016 -488 1016 -345C1016 -273 1056 -202 1148 -202C1223 -202 1293 -249 1327 -284C1338 -246 1341 -204 1337 -161C1278 -149 1174 -139 1063 -139ZM1158 -315C1076 -315 1031 -342 1031 -373C1031 -406 1078 -440 1144 -440C1219 -440 1276 -397 1308 -334C1268 -324 1206 -315 1158 -315ZM1311 -727C1311 -728 1311 -738 1311 -739L1239 -811L1174 -745L1109 -811L1037 -738V-728L1109 -655L1174 -720L1239 -655Z"/></svg> <svg class="t" viewBox="28 -760 4756 1000" style="--w:4.756;--b:-0.240em"><path d="M202 -71V-84L115 -171L28 -83V-72L115 17ZM491 0C523 0 540 -17 540 -49V-139C464 -139 424 -146 424 -206V-745H408L332 -636L355 -209C363 -65 404 0 491 0ZM541 -139C508 -139 492 -123 492 -91V0C552 0 614 -14 657 -41L683 -134C686 -32 750 0 827 0C859 0 876 -17 876 -49V-139C797 -139 729 -158 727 -243L725 -311H707L690 -216C686 -194 684 -174 683 -156C650 -149 588 -139 541 -139ZM750 -482C751 -482 751 -493 750 -494L673 -571L596 -493V-482L673 -405ZM1102 0C1134 0 1151 -17 1151 -49V-139C1075 -139 1035 -146 1035 -206V-745H1019L943 -636L966 -209C967 -187 969 -166 972 -148C945 -141 919 -139 877 -139C845 -139 828 -122 828 -90V0C875 0 916 -8 938 -28L976 -123C994 -39 1034 0 1102 0ZM1151 -139C1119 -139 1102 -122 1102 -90V0H1319C1351 0 1368 -17 1368 -49V-139ZM1369 -139C1337 -139 1320 -122 1320 -90V0H1537C1569 0 1586 -17 1586 -49V-139ZM1587 -139C1555 -139 1538 -122 1538 -90V0H1755C1787 0 1804 -17 1804 -49V-139ZM1805 -139C1773 -139 1756 -122 1756 -90V0H1973C2005 0 2022 -17 2022 -49V-139ZM2023 -139C1991 -139 1974 -122 1974 -90V0H2191C2223 0 2240 -17 2240 -49V-139ZM2241 -139C2209 -139 2192 -122 2192 -90V0H2409C2441 0 2458 -17 2458 -49V-139ZM2459 -139C2427 -139 2410 -122 2410 -90V0H2627C2659 0 2676 -17 2676 -49V-139ZM2677 -139C2645 -139 2628 -122 2628 -90V0H2845C2877 0 2894 -17 2894 -49V-139ZM2895 -139C2863 -139 2846 -122 2846 -90V0H3063C3095 0 3112 -17 3112 -49V-139ZM3113 -139C3081 -139 3064 -122 3064 -90V0H3281C3313 0 3330 -17 3330 -49V-139ZM3443 -194C3434 -178 3429 -163 3427 -148C3404 -141 3381 -139 3331 -139C3299 -139 3283 -123 3283 -91V0C3322 0 3357 -6 3375 -14L3427 -124C3431 -94 3452 -69 3488 -52C3554 -22 3622 0 3710 14L3753 -97C3778 -44 3808 0 3859 0C3879 -5 3901 -14 3907 -32V-139C3759 -139 3789 -392 3642 -392C3561 -392 3499 -299 3460 -226ZM3462 -199C3503 -256 3545 -285 3592 -285C3678 -285 3710 -190 3747 -109C3633 -133 3542 -165 3462 -199ZM4508 0C4540 0 4557 -17 4557 -49V-139C4415 -139 4372 -144 4359 -183H4423V-184H4453L4488 -278L4484 -287H4437C4249 -287 4170 -420 4056 -420C4006 -420 3963 -394 3939 -374L3907 -288L3913 -281C3929 -283 3977 -294 4012 -294C4087 -294 4167 -243 4266 -210C4189 -168 4097 -139 3946 -139H3908C3876 -139 3859 -122 3859 -90V0C3969 0 4051 -21 4140 -107C4192 -157 4222 -183 4318 -183H4333V-171C4333 -60 4362 0 4508 0ZM4697 -425H4682L4631 -305C4675 -253 4720 -191 4734 -158C4679 -147 4615 -139 4559 -139C4527 -139 4510 -122 4510 -90V0C4582 0 4651 -18 4707 -47L4742 -143C4755 -179 4761 -215 4759 -250L4779 -298L4701 -419C4699 -421 4698 -423 4697 -425ZM4784 -578C4784 -579 4784 -589 4784 -590L4712 -662L4647 -596L4581 -662L4509 -589V-579L4581 -506L4647 -572L4712 -506Z"/></svg></span></h2>
+  <ul class="pillars">
+    <li><div class="ph care"><img src="/img/about/care-720.webp" srcset="/img/about/care-720.webp 720w, /img/about/care.webp 1200w" sizes="(max-aspect-ratio:4/5) 60vw, 31vw" width="1200" height="1607" loading="lazy" decoding="async" alt="أم تدلّك شعر ابنتها بقطرات من الزيت"></div><h3><span class="vh">العناية</span><span class="w" aria-hidden="true"><svg class="t" viewBox="38 -760 2234 1005" style="--w:2.234;--b:-0.245em"><path d="M300 -75 338 -182C361 -64 395 0 475 0C507 0 523 -16 523 -49V-139C445 -139 409 -149 396 -240L353 -559H338L295 -449L185 -386C82 -330 38 -250 38 -175C38 -103 79 -44 165 -44C202 -44 249 -54 300 -75ZM191 -172C119 -172 81 -201 60 -240L309 -355L334 -207C335 -203 335 -199 336 -195C284 -178 231 -172 191 -172ZM337 -673C337 -674 337 -684 337 -685L265 -757L200 -691L135 -757L63 -684V-674L135 -601L200 -666L265 -601ZM476 0C548 0 617 -18 673 -47L708 -143C721 -179 727 -215 725 -250L745 -298L667 -419C665 -421 664 -423 663 -425H648L597 -305C641 -253 686 -191 700 -158C645 -147 581 -139 525 -139C493 -139 476 -122 476 -90ZM712 173C712 172 712 162 712 161L640 89L575 155L509 89L437 162V172L509 245L575 179L640 245ZM989 0C1021 0 1038 -17 1038 -49V-139C962 -139 922 -146 922 -206V-745H906L830 -636L853 -209C861 -65 902 0 989 0ZM1039 -139C1006 -139 990 -123 990 -91V0C1050 0 1112 -14 1155 -41L1181 -134C1184 -32 1248 0 1325 0C1357 0 1374 -17 1374 -49V-139C1295 -139 1227 -158 1225 -243L1223 -311H1205L1188 -216C1184 -194 1182 -174 1181 -156C1148 -149 1086 -139 1039 -139ZM1248 -482C1249 -482 1249 -493 1248 -494L1171 -571L1094 -493V-482L1171 -405ZM1390 -304C1423 -244 1457 -191 1497 -145C1465 -141 1427 -139 1374 -139L1326 -105V0C1371 0 1410 -7 1451 -20L1560 -85C1627 -32 1708 0 1816 0C1853 0 1864 -13 1864 -37V-139H1777C1738 -139 1705 -140 1676 -142C1753 -185 1785 -242 1785 -302C1785 -402 1702 -447 1602 -447C1544 -447 1482 -432 1438 -415L1390 -314ZM1472 -284 1454 -312C1499 -318 1558 -324 1608 -324C1689 -324 1765 -306 1765 -268C1765 -229 1650 -186 1584 -163C1540 -183 1507 -219 1472 -284ZM1865 -139C1837 -139 1817 -119 1817 -91V0C1864 0 1909 -21 1932 -35C1974 -133 2007 -308 2007 -426V-525L2035 -562L1996 -748H1981L1915 -659L1938 -144C1909 -141 1884 -139 1865 -139ZM2233 -748H2218L2151 -659L2176 16H2193L2232 -137C2240 -166 2244 -195 2244 -225V-524L2272 -562Z"/></svg></span></h3><p>صُنعت للروتين اليومي الحقيقي: الشعر والعينان والبشرة والجسم.</p></li>
+    <li><div class="ph nature"><img src="/img/about/nature-720.webp" srcset="/img/about/nature-720.webp 720w, /img/about/nature.webp 1200w" sizes="(max-aspect-ratio:4/5) 60vw, 31vw" width="1200" height="1607" loading="lazy" decoding="async" alt="زهر اللوز وأغصان الروزماري وحبات اللوز والأرجان"></div><h3><span class="vh">الطبيعة</span><span class="w" aria-hidden="true"><svg class="t" viewBox="38 -760 2668 1012" style="--w:2.668;--b:-0.252em"><path d="M300 -75 338 -182C361 -64 395 0 475 0C507 0 523 -16 523 -49V-139C445 -139 409 -149 396 -240L353 -559H338L295 -449L185 -386C82 -330 38 -250 38 -175C38 -103 79 -44 165 -44C202 -44 249 -54 300 -75ZM191 -172C119 -172 81 -201 60 -240L309 -355L334 -207C335 -203 335 -199 336 -195C284 -178 231 -172 191 -172ZM337 -673C337 -674 337 -684 337 -685L265 -757L200 -691L135 -757L63 -684V-674L135 -601L200 -666L265 -601ZM540 -304C573 -244 607 -191 647 -145C615 -141 577 -139 524 -139L476 -105V0C521 0 560 -7 601 -20L710 -85C777 -32 858 0 966 0C1003 0 1014 -13 1014 -37V-139H927C888 -139 855 -140 826 -142C903 -185 935 -242 935 -302C935 -402 852 -447 752 -447C694 -447 632 -432 588 -415L540 -314ZM622 -284 604 -312C649 -318 708 -324 758 -324C839 -324 915 -306 915 -268C915 -229 800 -186 734 -163C690 -183 657 -219 622 -284ZM1015 -139C983 -139 966 -122 966 -90V0C1008 0 1066 -11 1084 -25L1125 -123C1145 -32 1187 0 1265 0C1298 0 1314 -16 1314 -49V-139C1207 -139 1187 -161 1187 -216V-373H1171L1108 -285L1114 -202C1116 -181 1118 -162 1121 -145C1091 -141 1058 -139 1015 -139ZM1246 173C1246 172 1246 162 1246 161L1174 89L1109 155L1044 89L972 162V172L1044 245L1109 180L1174 245ZM1315 -139C1282 -139 1266 -123 1266 -91V0C1326 0 1388 -14 1431 -41L1457 -134C1460 -32 1524 0 1601 0C1633 0 1650 -17 1650 -49V-139C1571 -139 1503 -158 1501 -243L1499 -311H1481L1464 -216C1460 -194 1458 -174 1457 -156C1424 -149 1362 -139 1315 -139ZM1495 175C1496 175 1496 164 1495 163L1418 86L1341 164V175L1418 252ZM1778 -371C1789 -408 1794 -447 1794 -486V-522L1824 -562L1785 -748H1770L1769 -746V-748L1708 -660L1725 -215C1707 -191 1689 -165 1671 -139H1641C1615 -139 1602 -126 1602 -100V0H1743C1858 0 1984 -15 2087 -43C2134 -17 2185 0 2248 0C2280 0 2297 -17 2297 -49V-139C2250 -139 2211 -142 2178 -149L2192 -175C2244 -269 2171 -411 2020 -411C1917 -411 1830 -344 1748 -243L1742 -246ZM1958 -293C2071 -293 2145 -227 2180 -180C2088 -155 1949 -139 1799 -139H1690C1767 -239 1856 -293 1958 -293ZM2299 -139C2271 -139 2251 -119 2251 -91V0C2298 0 2343 -21 2366 -35C2408 -133 2441 -308 2441 -426V-525L2469 -562L2430 -748H2415L2349 -659L2372 -144C2343 -141 2318 -139 2299 -139ZM2667 -748H2652L2585 -659L2610 16H2627L2666 -137C2674 -166 2678 -195 2678 -225V-524L2706 -562Z"/></svg></span></h3><p>الروزماري والأرجان واللوز الحلو، وكلٌّ منها مدعّم بفيتامين E.</p></li>
+    <li><div class="ph honesty"><img src="/img/about/honesty-720.webp" srcset="/img/about/honesty-720.webp 720w, /img/about/honesty.webp 1200w" sizes="(max-aspect-ratio:4/5) 60vw, 31vw" width="1200" height="1607" loading="lazy" decoding="async" alt="امرأة سعودية تضحك وتنظر مباشرة إلى الكاميرا"></div><h3><span class="vh">الصدق</span><span class="w" aria-hidden="true"><svg class="t" viewBox="9 -760 2440 1000" style="--w:2.440;--b:-0.240em"><path d="M587 21C522 56 399 92 285 92C128 92 43 27 43 -87C43 -121 50 -168 64 -225H49C30 -164 9 -84 9 -9C9 162 114 229 261 229C371 229 489 191 562 141C596 68 612 2 612 -96C612 -340 513 -417 425 -417C318 -417 260 -300 260 -196C260 -113 294 -40 392 -40C455 -40 531 -71 575 -116C583 -78 588 -33 587 21ZM565 -577C565 -578 565 -588 565 -589L493 -661L428 -595L363 -661L291 -588V-578L363 -505L428 -570L493 -505ZM386 -167C326 -167 275 -183 275 -225C275 -257 316 -289 386 -289C453 -289 516 -260 553 -182C519 -176 447 -167 386 -167ZM696 -223H681C677 -182 673 -133 673 -108C673 -19 713 4 774 4C842 4 917 -24 959 -48L991 -149L997 -134C1036 -34 1065 0 1121 0C1153 0 1170 -17 1170 -49V-139C1106 -139 1080 -151 1059 -212L963 -497H948L894 -395L986 -160C936 -149 871 -135 808 -135C726 -135 703 -160 696 -223ZM1339 -230 1336 -284H1319L1307 -194C1305 -181 1304 -168 1304 -157C1270 -148 1216 -139 1171 -139C1138 -139 1122 -123 1122 -90V0C1178 0 1232 -16 1272 -41L1304 -136C1310 -47 1368 0 1487 0H1488C1603 0 1729 -15 1831 -43C1878 -17 1929 0 1992 0C2024 0 2041 -17 2041 -49V-139C1994 -139 1955 -142 1922 -149L1936 -175C1988 -269 1915 -411 1764 -411C1631 -411 1525 -300 1420 -147C1367 -158 1341 -182 1339 -230ZM1438 -144C1514 -241 1602 -293 1702 -293C1815 -293 1889 -227 1924 -180C1832 -155 1693 -139 1543 -139H1532C1495 -139 1464 -140 1438 -144ZM2042 -139C2014 -139 1994 -119 1994 -91V0C2041 0 2086 -21 2109 -35C2151 -133 2184 -308 2184 -426V-525L2212 -562L2173 -748H2158L2092 -659L2115 -144C2086 -141 2061 -139 2042 -139ZM2410 -748H2395L2328 -659L2353 16H2370L2409 -137C2417 -166 2421 -195 2421 -225V-524L2449 -562Z"/></svg></span></h3><p>كل وعدٍ مطبوع على العبوة، بالعربية والإنجليزية.</p></li>
+    <li><div class="ph quality"><img src="/img/about/quality-720.webp" srcset="/img/about/quality-720.webp 720w, /img/about/quality.webp 1200w" sizes="(max-aspect-ratio:4/5) 60vw, 31vw" width="1200" height="1607" loading="lazy" decoding="async" alt="زيت أرجان ذهبي يُسكب ببطء في وعاء نحاسي"></div><h3><span class="vh">الجودة</span><span class="w" aria-hidden="true"><svg class="t" viewBox="37 -760 2386 1025" style="--w:2.386;--b:-0.265em"><path d="M135 -460H123L102 -329C60 -257 37 -194 37 -126C37 -48 73 13 176 13C241 13 320 -11 362 -36L395 -122C435 -229 408 -308 321 -371L328 -407ZM393 -157C362 -145 288 -126 205 -126C99 -126 61 -152 61 -188C61 -226 102 -279 142 -321C299 -288 365 -232 393 -157ZM352 -612C352 -613 352 -623 352 -624L280 -696L215 -630L149 -696L77 -623V-613L149 -540L215 -606L280 -540ZM680 -497H665L630 -370C751 -302 830 -209 844 -156C776 -144 669 -138 621 -138C503 -138 507 -176 497 -225H482C479 -187 476 -138 476 -114C476 -36 509 1 592 1C649 1 743 -17 811 -44L840 -109C884 -206 863 -289 804 -369L822 -402L682 -495C681 -496 681 -496 680 -497ZM1314 0C1346 0 1363 -17 1363 -49V-139H1278C1274 -311 1191 -386 1107 -386C1023 -386 940 -303 940 -159C940 -60 989 0 1070 0H1248C1188 96 1054 163 917 173V188L1110 265C1178 187 1237 106 1263 0ZM955 -197C955 -237 1003 -258 1063 -258C1134 -258 1218 -220 1248 -139H1070C999 -139 955 -162 955 -197ZM1965 0C1997 0 2014 -17 2014 -49V-139C1872 -139 1829 -144 1816 -183H1880V-184H1910L1945 -278L1941 -287H1894C1706 -287 1627 -420 1513 -420C1463 -420 1420 -394 1396 -374L1364 -288L1370 -281C1386 -283 1434 -294 1469 -294C1544 -294 1624 -243 1723 -210C1646 -168 1554 -139 1403 -139H1365C1333 -139 1316 -122 1316 -90V0C1426 0 1508 -21 1597 -107C1649 -157 1679 -183 1775 -183H1790V-171C1790 -60 1819 0 1965 0ZM1768 175C1769 175 1769 164 1768 163L1691 86L1614 164V175L1691 252ZM2016 -139C1988 -139 1968 -119 1968 -91V0C2015 0 2060 -21 2083 -35C2125 -133 2158 -308 2158 -426V-525L2186 -562L2147 -748H2132L2066 -659L2089 -144C2060 -141 2035 -139 2016 -139ZM2384 -748H2369L2302 -659L2327 16H2344L2383 -137C2391 -166 2395 -195 2395 -225V-524L2423 -562Z"/></svg></span></h3><p>زيوتنا خالية من الزيوت المعدنية والبارابين، ونمنحها الوقت الذي تحتاجه التركيبة الجيدة.</p></li>
+  </ul>
+  <p class="hold-sub">إن غابت واحدة، لم يبقَ شيء قائماً.</p>
+</section>
+
+<section class="facts page" aria-label="بارا فارما في لمحة">
+  <ul>
+    <li><span class="n"><span class="vh">1</span><span class="w" aria-hidden="true"><svg class="t" viewBox="35 -760 286 1000" style="--w:0.286;--b:-0.240em"><path d="M321 0V-20C277 -23 246 -37 246 -63V-710H220L35 -590V-570L121 -586V-63C121 -37 90 -23 46 -20V0Z"/></svg></span></span> <span class="l"><span class="vh">شركة سعودية</span><span class="w" aria-hidden="true"><svg class="t" viewBox="38 -761 1745 1001" style="--w:1.745;--b:-0.240em"><path d="M300 -75 338 -182C361 -64 395 0 475 0C507 0 523 -16 523 -49V-139C445 -139 409 -149 396 -240L353 -559H338L295 -449L185 -386C82 -330 38 -250 38 -175C38 -103 79 -44 165 -44C202 -44 249 -54 300 -75ZM191 -172C119 -172 81 -201 60 -240L309 -355L334 -207C335 -203 335 -199 336 -195C284 -178 231 -172 191 -172ZM337 -673C337 -674 337 -684 337 -685L265 -757L200 -691L135 -757L63 -684V-674L135 -601L200 -666L265 -601ZM524 -139C492 -139 476 -123 476 -92V0H555C660 0 761 -14 834 -47L858 -112C919 -281 791 -393 635 -485L576 -519L1010 -632L1079 -749L1071 -761L605 -632L527 -426L585 -394C738 -304 864 -205 859 -166C779 -149 683 -139 573 -139ZM1365 0C1397 0 1414 -17 1414 -49V-139C1327 -139 1298 -158 1311 -207L1335 -299L1321 -319L1014 -267L978 -171C1026 -134 1077 -89 1109 -41C1057 54 949 117 787 133V148L979 226C1063 138 1126 30 1126 -56C1126 -90 1116 -125 1097 -160L1288 -202C1282 -173 1277 -141 1277 -111C1277 -44 1302 -1 1365 0ZM1723 -394H1708L1662 -277C1703 -228 1731 -190 1752 -136L1546 -182L1572 -282L1548 -288L1507 -145C1477 -140 1449 -139 1415 -139C1383 -139 1366 -122 1366 -90V0C1409 0 1438 -4 1473 -23L1490 -65L1726 -10L1764 -132C1795 -229 1792 -291 1723 -394ZM1638 -462C1638 -463 1638 -473 1638 -474L1566 -546L1501 -480L1436 -546L1364 -473V-463L1436 -390L1501 -455L1566 -390ZM1570 -605C1570 -605 1570 -615 1570 -616L1500 -685L1430 -615V-605L1500 -535Z"/></svg> <svg class="t" viewBox="38 -760 2774 1025" style="--w:2.774;--b:-0.265em"><path d="M300 -75 338 -182C361 -64 395 0 475 0C507 0 523 -16 523 -49V-139C445 -139 409 -149 396 -240L353 -559H338L295 -449L185 -386C82 -330 38 -250 38 -175C38 -103 79 -44 165 -44C202 -44 249 -54 300 -75ZM191 -172C119 -172 81 -201 60 -240L309 -355L334 -207C335 -203 335 -199 336 -195C284 -178 231 -172 191 -172ZM337 -673C337 -674 337 -684 337 -685L265 -757L200 -691L135 -757L63 -684V-674L135 -601L200 -666L265 -601ZM476 0C548 0 617 -18 673 -47L708 -143C721 -179 727 -215 725 -250L745 -298L667 -419C665 -421 664 -423 663 -425H648L597 -305C641 -253 686 -191 700 -158C645 -147 581 -139 525 -139C493 -139 476 -122 476 -90ZM712 173C712 172 712 162 712 161L640 89L575 155L509 89L437 162V172L509 245L575 179L640 245ZM1003 -497H988L953 -370C1074 -302 1153 -209 1167 -156C1099 -144 992 -138 944 -138C826 -138 830 -176 820 -225H805C802 -187 799 -138 799 -114C799 -36 832 1 915 1C972 1 1066 -17 1134 -44L1163 -109C1207 -206 1186 -289 1127 -369L1145 -402L1005 -495C1004 -496 1004 -496 1003 -497ZM1637 0C1669 0 1686 -17 1686 -49V-139H1601C1597 -311 1514 -386 1430 -386C1346 -386 1263 -303 1263 -159C1263 -60 1312 0 1393 0H1571C1511 96 1377 163 1240 173V188L1433 265C1501 187 1560 106 1586 0ZM1278 -197C1278 -237 1326 -258 1386 -258C1457 -258 1541 -220 1571 -139H1393C1322 -139 1278 -162 1278 -197ZM1703 -304C1736 -244 1770 -191 1810 -145C1778 -141 1740 -139 1687 -139L1639 -105V0C1684 0 1723 -7 1764 -20L1873 -85C1940 -32 2021 0 2129 0C2166 0 2177 -13 2177 -37V-139H2090C2051 -139 2018 -140 1989 -142C2066 -185 2098 -242 2098 -302C2098 -402 2015 -447 1915 -447C1857 -447 1795 -432 1751 -415L1703 -314ZM1785 -284 1767 -312C1812 -318 1871 -324 1921 -324C2002 -324 2078 -306 2078 -268C2078 -229 1963 -186 1897 -163C1853 -183 1820 -219 1785 -284ZM2752 -394H2737L2691 -277C2732 -228 2760 -190 2781 -136L2575 -182L2601 -282L2577 -288L2540 -159C2512 -142 2478 -135 2448 -135C2409 -135 2353 -148 2312 -170L2355 -247L2334 -260L2267 -152C2237 -142 2220 -139 2178 -139C2145 -139 2129 -123 2129 -90V0C2166 0 2199 -5 2231 -25L2253 -65C2288 -26 2336 0 2397 0C2458 0 2502 -26 2519 -65L2755 -10L2793 -132C2824 -229 2821 -291 2752 -394Z"/></svg></span></span> <span class="s">بارا فارما، ومقرّها الرياض.</span></li>
+    <li><span class="n"><span class="vh">9</span><span class="w" aria-hidden="true"><svg class="t" viewBox="36 -760 503 1000" style="--w:0.503;--b:-0.240em"><path d="M276 -714C114 -714 36 -593 36 -475C36 -366 103 -260 248 -260C320 -260 375 -287 411 -342C394 -165 278 -58 151 -4L158 12C379 -33 539 -195 539 -412C539 -574 450 -714 276 -714ZM268 -694C358 -694 406 -568 406 -461C406 -371 372 -289 293 -289C201 -289 156 -402 156 -508C156 -605 193 -694 268 -694Z"/></svg></span></span> <span class="l"><span class="vh">منتجات أساسية</span><span class="w" aria-hidden="true"><svg class="t" viewBox="37 -760 2776 1012" style="--w:2.776;--b:-0.252em"><path d="M682 -434H667L616 -317C652 -273 701 -207 719 -164C647 -147 472 -125 329 -125C165 -125 73 -155 73 -288C73 -312 77 -343 82 -380H67C45 -303 37 -242 37 -196C37 -41 128 13 297 13C436 13 611 -24 688 -44L728 -152C741 -187 746 -223 744 -259L764 -307ZM510 -452C510 -453 510 -463 510 -464L438 -536L373 -470L307 -536L235 -463V-453L307 -380L373 -446L438 -380ZM1009 0C1041 0 1058 -17 1058 -49V-139C982 -139 942 -146 942 -206V-745H926L850 -636L873 -209C881 -65 922 0 1009 0ZM1659 0C1691 0 1708 -17 1708 -49V-139C1566 -139 1523 -144 1510 -183H1574V-184H1604L1639 -278L1635 -287H1588C1400 -287 1321 -420 1207 -420C1157 -420 1114 -394 1090 -374L1058 -288L1064 -281C1080 -283 1128 -294 1163 -294C1238 -294 1318 -243 1417 -210C1340 -168 1248 -139 1097 -139H1059C1027 -139 1010 -122 1010 -90V0C1120 0 1202 -21 1291 -107C1343 -157 1373 -183 1469 -183H1484V-171C1484 -60 1513 0 1659 0ZM1462 175C1463 175 1463 164 1462 163L1385 86L1308 164V175L1385 252ZM1710 -139C1678 -139 1661 -122 1661 -90V0C1703 0 1761 -11 1779 -25L1820 -123C1840 -32 1882 0 1960 0C1993 0 2009 -16 2009 -49V-139C1902 -139 1882 -161 1882 -216V-373H1866L1803 -285L1809 -202C1811 -181 1813 -162 1816 -145C1786 -141 1753 -139 1710 -139ZM1958 -535C1958 -536 1958 -546 1958 -547L1886 -619L1821 -553L1755 -619L1683 -546V-536L1755 -463L1821 -529L1886 -463ZM2010 -139C1977 -139 1961 -123 1961 -91V0C2021 0 2083 -14 2126 -41L2152 -134C2155 -32 2219 0 2296 0C2328 0 2345 -17 2345 -49V-139C2266 -139 2198 -158 2196 -243L2194 -311H2176L2159 -216C2155 -194 2153 -174 2152 -156C2119 -149 2057 -139 2010 -139ZM2219 -482C2220 -482 2220 -493 2219 -494L2142 -571L2065 -493V-482L2142 -405ZM2425 -144C2406 -140 2384 -139 2346 -139C2314 -139 2298 -123 2298 -91V0C2337 0 2372 -6 2390 -14L2434 -107L2498 -75C2568 -40 2636 -19 2732 -5C2760 -53 2781 -90 2797 -135L2800 -143C2843 -273 2777 -411 2670 -411C2596 -411 2532 -342 2478 -243ZM2478 -215 2486 -229C2510 -271 2548 -305 2595 -305C2669 -305 2748 -234 2763 -127C2693 -139 2582 -170 2478 -215Z"/></svg> <svg class="t" viewBox="38 -938 2640 1183" style="--w:2.640;--b:-0.245em"><path d="M300 -75 338 -182C361 -64 395 0 475 0C507 0 523 -16 523 -49V-139C445 -139 409 -149 396 -240L353 -559H338L295 -449L185 -386C82 -330 38 -250 38 -175C38 -103 79 -44 165 -44C202 -44 249 -54 300 -75ZM191 -172C119 -172 81 -201 60 -240L309 -355L334 -207C335 -203 335 -199 336 -195C284 -178 231 -172 191 -172ZM337 -673C337 -674 337 -684 337 -685L265 -757L200 -691L135 -757L63 -684V-674L135 -601L200 -666L265 -601ZM525 -139C493 -139 476 -122 476 -90V0C518 0 576 -11 594 -25L635 -123C655 -32 697 0 775 0C808 0 824 -16 824 -49V-139C717 -139 697 -161 697 -216V-373H681L618 -285L624 -202C626 -181 628 -162 631 -145C601 -141 568 -139 525 -139ZM756 173C756 172 756 162 756 161L684 89L619 155L554 89L482 162V172L554 245L619 180L684 245ZM1399 -394H1384L1338 -277C1379 -228 1407 -190 1428 -136L1222 -182L1248 -282L1224 -288L1187 -159C1159 -142 1125 -135 1095 -135C1056 -135 1000 -148 959 -170L1002 -247L981 -260L914 -152C884 -142 867 -139 825 -139C792 -139 776 -123 776 -90V0C813 0 846 -5 878 -25L900 -65C935 -26 983 0 1044 0C1105 0 1149 -26 1166 -65L1402 -10L1440 -132C1471 -229 1468 -291 1399 -394ZM1721 0C1753 0 1770 -17 1770 -49V-139C1694 -139 1654 -146 1654 -206V-745H1638L1562 -636L1585 -209C1593 -65 1634 0 1721 0ZM2345 -394H2330L2284 -277C2325 -228 2353 -190 2374 -136L2168 -182L2194 -282L2170 -288L2133 -159C2105 -142 2071 -135 2041 -135C2002 -135 1946 -148 1905 -170L1948 -247L1927 -260L1860 -152C1830 -142 1813 -139 1771 -139C1738 -139 1722 -123 1722 -90V0C1759 0 1792 -5 1824 -25L1846 -65C1881 -26 1929 0 1990 0C2051 0 2095 -26 2112 -65L2348 -10L2386 -132C2417 -229 2414 -291 2345 -394ZM2615 -668H2598L2597 -666V-668L2526 -576L2553 16H2573L2609 -137C2617 -165 2621 -195 2621 -225V-445L2656 -487ZM2466 -701 2471 -693 2650 -745 2678 -804 2671 -812 2635 -804 2636 -805C2620 -802 2606 -800 2593 -800C2531 -800 2510 -836 2513 -851C2516 -863 2544 -875 2568 -875C2598 -875 2616 -855 2630 -834L2642 -836L2643 -840C2662 -888 2638 -938 2592 -938C2549 -938 2519 -896 2505 -864C2486 -820 2493 -784 2524 -760C2518 -755 2513 -749 2506 -743Z"/></svg></span></span> <span class="s">للشعر والعينين والبشرة والجسم.</span></li>
+    <li><span class="n"><span class="vh">3</span><span class="w" aria-hidden="true"><svg class="t" viewBox="35 -760 520 1000" style="--w:0.520;--b:-0.240em"><path d="M267 12C436 12 555 -80 555 -202C555 -326 434 -393 292 -387C400 -416 513 -478 513 -573C513 -658 425 -712 316 -712C204 -712 114 -653 58 -560L71 -552C113 -611 181 -638 252 -638C339 -638 388 -597 388 -532C388 -445 300 -396 193 -376L197 -351C338 -352 427 -297 427 -189C427 -98 364 -8 258 -8C149 -8 96 -104 109 -210L93 -216L35 -67C103 -16 175 12 267 12Z"/></svg></span></span> <span class="l"><span class="vh">زيوت طبيعية</span><span class="w" aria-hidden="true"><svg class="t" viewBox="37 -760 1820 1025" style="--w:1.820;--b:-0.265em"><path d="M682 -434H667L616 -317C652 -273 701 -207 719 -164C647 -147 472 -125 329 -125C165 -125 73 -155 73 -288C73 -312 77 -343 82 -380H67C45 -303 37 -242 37 -196C37 -41 128 13 297 13C436 13 611 -24 688 -44L728 -152C741 -187 746 -223 744 -259L764 -307ZM510 -452C510 -453 510 -463 510 -464L438 -536L373 -470L307 -536L235 -463V-453L307 -380L373 -446L438 -380ZM1207 0C1239 0 1256 -17 1256 -49V-139H1171C1167 -311 1084 -386 1000 -386C916 -386 833 -303 833 -159C833 -60 882 0 963 0H1141C1081 96 947 163 810 173V188L1003 265C1071 187 1130 106 1156 0ZM848 -197C848 -237 896 -258 956 -258C1027 -258 1111 -220 1141 -139H963C892 -139 848 -162 848 -197ZM1209 0C1281 0 1350 -18 1406 -47L1441 -143C1454 -179 1460 -215 1458 -250L1478 -298L1400 -419C1398 -421 1397 -423 1396 -425H1381L1330 -305C1374 -253 1419 -191 1433 -158C1378 -147 1314 -139 1258 -139C1226 -139 1209 -122 1209 -90ZM1445 173C1445 172 1445 162 1445 161L1373 89L1308 155L1242 89L1170 162V172L1242 245L1308 179L1373 245ZM1687 -269C1738 -206 1797 -133 1816 -77C1772 47 1652 122 1483 138V153L1675 231C1765 131 1836 -21 1836 -146C1836 -158 1835 -170 1833 -182L1857 -238L1752 -387H1737ZM1819 -563C1820 -563 1820 -574 1819 -575L1742 -652L1665 -574V-563L1742 -486Z"/></svg> <svg class="t" viewBox="38 -760 2507 1012" style="--w:2.507;--b:-0.252em"><path d="M300 -75 338 -182C361 -64 395 0 475 0C507 0 523 -16 523 -49V-139C445 -139 409 -149 396 -240L353 -559H338L295 -449L185 -386C82 -330 38 -250 38 -175C38 -103 79 -44 165 -44C202 -44 249 -54 300 -75ZM191 -172C119 -172 81 -201 60 -240L309 -355L334 -207C335 -203 335 -199 336 -195C284 -178 231 -172 191 -172ZM337 -673C337 -674 337 -684 337 -685L265 -757L200 -691L135 -757L63 -684V-674L135 -601L200 -666L265 -601ZM525 -139C492 -139 476 -123 476 -91V0C536 0 598 -14 641 -41L667 -134C670 -32 734 0 811 0C843 0 860 -17 860 -49V-139C781 -139 713 -158 711 -243L709 -311H691L674 -216C670 -194 668 -174 667 -156C634 -149 572 -139 525 -139ZM764 173C764 172 764 162 764 161L692 89L627 155L562 89L490 162V172L562 245L627 180L692 245ZM876 -304C909 -244 943 -191 983 -145C951 -141 913 -139 860 -139L812 -105V0C857 0 896 -7 937 -20L1046 -85C1113 -32 1194 0 1302 0C1339 0 1350 -13 1350 -37V-139H1263C1224 -139 1191 -140 1162 -142C1239 -185 1271 -242 1271 -302C1271 -402 1188 -447 1088 -447C1030 -447 968 -432 924 -415L876 -314ZM958 -284 940 -312C985 -318 1044 -324 1094 -324C1175 -324 1251 -306 1251 -268C1251 -229 1136 -186 1070 -163C1026 -183 993 -219 958 -284ZM1351 -139C1319 -139 1302 -122 1302 -90V0C1344 0 1402 -11 1420 -25L1461 -123C1481 -32 1523 0 1601 0C1634 0 1650 -16 1650 -49V-139C1543 -139 1523 -161 1523 -216V-373H1507L1444 -285L1450 -202C1452 -181 1454 -162 1457 -145C1427 -141 1394 -139 1351 -139ZM1582 173C1582 172 1582 162 1582 161L1510 89L1445 155L1380 89L1308 162V172L1380 245L1445 180L1510 245ZM1651 -139C1618 -139 1602 -123 1602 -91V0C1662 0 1724 -14 1767 -41L1793 -134C1796 -32 1860 0 1937 0C1969 0 1986 -17 1986 -49V-139C1907 -139 1839 -158 1837 -243L1835 -311H1817L1800 -216C1796 -194 1794 -174 1793 -156C1760 -149 1698 -139 1651 -139ZM1831 175C1832 175 1832 164 1831 163L1754 86L1677 164V175L1754 252ZM2114 -371C2125 -408 2130 -447 2130 -486V-522L2160 -562L2121 -748H2106L2105 -746V-748L2044 -660L2061 -215C2043 -191 2025 -165 2007 -139H1977C1951 -139 1938 -126 1938 -100V0H2079C2209 0 2353 -19 2463 -56L2528 -175C2580 -269 2507 -411 2356 -411C2253 -411 2166 -344 2084 -243L2078 -246ZM2026 -139C2103 -239 2192 -293 2294 -293C2407 -293 2481 -227 2516 -180C2424 -155 2285 -139 2135 -139Z"/></svg></span></span> <span class="s">الروزماري والأرجان واللوز الحلو.</span></li>
+    <li><span class="n"><span class="vh">2</span><span class="w" aria-hidden="true"><svg class="t" viewBox="23 -760 469 1000" style="--w:0.469;--b:-0.240em"><path d="M474 0 492 -175H477C450 -121 418 -100 342 -100H102L189 -177C349 -320 485 -416 485 -536C485 -623 415 -712 285 -712C167 -712 72 -638 23 -500L36 -494C74 -577 148 -617 225 -617C320 -617 367 -558 367 -478C367 -372 284 -291 177 -194L36 -66V0Z"/></svg></span></span> <span class="l"><span class="vh">لغتان</span><span class="w" aria-hidden="true"><svg class="t" viewBox="9 -760 1876 1000" style="--w:1.876;--b:-0.240em"><path d="M479 -364H464L415 -248C477 -164 521 -84 538 -26C488 4 361 39 250 39C92 39 43 -34 43 -125C43 -170 55 -232 64 -273H51C33 -216 9 -136 9 -65C9 54 65 174 238 174C339 174 457 133 508 95L551 -24C566 -67 570 -115 564 -163L587 -218ZM330 -428C331 -428 331 -439 330 -440L253 -517L176 -439V-428L253 -351ZM839 0C871 0 888 -17 888 -49V-139C812 -139 772 -146 772 -206V-745H756L680 -636L703 -209C711 -65 752 0 839 0ZM889 -139C856 -139 840 -123 840 -91V0C900 0 962 -14 1005 -41L1031 -134C1034 -32 1098 0 1175 0C1207 0 1224 -17 1224 -49V-139C1145 -139 1077 -158 1075 -243L1073 -311H1055L1038 -216C1034 -194 1032 -174 1031 -156C998 -149 936 -139 889 -139ZM1158 -470C1158 -471 1158 -481 1158 -482L1086 -554L1021 -488L956 -554L884 -481V-471L956 -398L1021 -463L1086 -398ZM1240 -304C1273 -244 1307 -191 1347 -145C1315 -141 1277 -139 1224 -139L1176 -105V0C1221 0 1260 -7 1301 -20L1410 -85C1477 -32 1558 0 1666 0C1703 0 1714 -13 1714 -37V-139H1627C1588 -139 1555 -140 1526 -142C1603 -185 1635 -242 1635 -302C1635 -402 1552 -447 1452 -447C1394 -447 1332 -432 1288 -415L1240 -314ZM1322 -284 1304 -312C1349 -318 1408 -324 1458 -324C1539 -324 1615 -306 1615 -268C1615 -229 1500 -186 1434 -163C1390 -183 1357 -219 1322 -284ZM1529 -619C1530 -619 1530 -630 1529 -631L1452 -708L1375 -630V-619L1452 -542ZM1715 -139C1687 -139 1667 -119 1667 -91V0C1714 0 1759 -21 1782 -35C1824 -133 1857 -308 1857 -426V-525L1885 -562L1846 -748H1831L1765 -659L1788 -144C1759 -141 1734 -139 1715 -139Z"/></svg></span></span> <span class="s">العربية والإنجليزية على كل عبوة.</span></li>
+    <li><span class="n"><span class="vh">0</span><span class="w" aria-hidden="true"><svg class="t" viewBox="40 -760 577 1000" style="--w:0.577;--b:-0.240em"><path d="M329 12C713 12 713 -712 329 -712C-56 -712 -56 12 329 12ZM329 -8C120 -8 120 -692 329 -692C537 -692 537 -8 329 -8Z"/></svg></span></span> <span class="l"><span class="vh">زيوت معدنية أو بارابين</span><span class="w" aria-hidden="true"><svg class="t" viewBox="37 -760 1820 1025" style="--w:1.820;--b:-0.265em"><path d="M682 -434H667L616 -317C652 -273 701 -207 719 -164C647 -147 472 -125 329 -125C165 -125 73 -155 73 -288C73 -312 77 -343 82 -380H67C45 -303 37 -242 37 -196C37 -41 128 13 297 13C436 13 611 -24 688 -44L728 -152C741 -187 746 -223 744 -259L764 -307ZM510 -452C510 -453 510 -463 510 -464L438 -536L373 -470L307 -536L235 -463V-453L307 -380L373 -446L438 -380ZM1207 0C1239 0 1256 -17 1256 -49V-139H1171C1167 -311 1084 -386 1000 -386C916 -386 833 -303 833 -159C833 -60 882 0 963 0H1141C1081 96 947 163 810 173V188L1003 265C1071 187 1130 106 1156 0ZM848 -197C848 -237 896 -258 956 -258C1027 -258 1111 -220 1141 -139H963C892 -139 848 -162 848 -197ZM1209 0C1281 0 1350 -18 1406 -47L1441 -143C1454 -179 1460 -215 1458 -250L1478 -298L1400 -419C1398 -421 1397 -423 1396 -425H1381L1330 -305C1374 -253 1419 -191 1433 -158C1378 -147 1314 -139 1258 -139C1226 -139 1209 -122 1209 -90ZM1445 173C1445 172 1445 162 1445 161L1373 89L1308 155L1242 89L1170 162V172L1242 245L1308 179L1373 245ZM1687 -269C1738 -206 1797 -133 1816 -77C1772 47 1652 122 1483 138V153L1675 231C1765 131 1836 -21 1836 -146C1836 -158 1835 -170 1833 -182L1857 -238L1752 -387H1737ZM1819 -563C1820 -563 1820 -574 1819 -575L1742 -652L1665 -574V-563L1742 -486Z"/></svg> <svg class="t" viewBox="38 -760 2551 1005" style="--w:2.551;--b:-0.245em"><path d="M300 -75 338 -182C361 -64 395 0 475 0C507 0 523 -16 523 -49V-139C445 -139 409 -149 396 -240L353 -559H338L295 -449L185 -386C82 -330 38 -250 38 -175C38 -103 79 -44 165 -44C202 -44 249 -54 300 -75ZM191 -172C119 -172 81 -201 60 -240L309 -355L334 -207C335 -203 335 -199 336 -195C284 -178 231 -172 191 -172ZM337 -673C337 -674 337 -684 337 -685L265 -757L200 -691L135 -757L63 -684V-674L135 -601L200 -666L265 -601ZM525 -139C492 -139 476 -123 476 -91V0C536 0 598 -14 641 -41L667 -134C670 -32 734 0 811 0C843 0 860 -17 860 -49V-139C781 -139 713 -158 711 -243L709 -311H691L674 -216C670 -194 668 -174 667 -156C634 -149 572 -139 525 -139ZM764 173C764 172 764 162 764 161L692 89L627 155L562 89L490 162V172L562 245L627 180L692 245ZM999 -425H984L933 -305C977 -253 1022 -191 1036 -158C981 -147 917 -139 861 -139C829 -139 812 -122 812 -90V0C884 0 953 -18 1009 -47L1044 -143C1057 -179 1063 -215 1061 -250L1081 -298L1003 -419C1001 -421 1000 -423 999 -425ZM1026 -590C1027 -590 1027 -601 1026 -602L949 -679L872 -601V-590L949 -513ZM1157 -223H1142C1138 -182 1134 -133 1134 -108C1134 -19 1174 4 1235 4C1303 4 1378 -24 1420 -48L1452 -149L1458 -134C1497 -34 1526 0 1582 0C1614 0 1631 -17 1631 -49V-139C1567 -139 1541 -151 1520 -212L1424 -497H1409L1355 -395L1447 -160C1397 -149 1332 -135 1269 -135C1187 -135 1164 -160 1157 -223ZM1647 -304C1680 -244 1714 -191 1754 -145C1722 -141 1684 -139 1631 -139L1583 -105V0C1628 0 1667 -7 1708 -20L1817 -85C1884 -32 1965 0 2073 0C2110 0 2121 -13 2121 -37V-139H2034C1995 -139 1962 -140 1933 -142C2010 -185 2042 -242 2042 -302C2042 -402 1959 -447 1859 -447C1801 -447 1739 -432 1695 -415L1647 -314ZM1729 -284 1711 -312C1756 -318 1815 -324 1865 -324C1946 -324 2022 -306 2022 -268C2022 -229 1907 -186 1841 -163C1797 -183 1764 -219 1729 -284ZM2201 -144C2182 -140 2160 -139 2122 -139C2090 -139 2074 -123 2074 -91V0C2113 0 2148 -6 2166 -14L2210 -107L2274 -75C2344 -40 2412 -19 2508 -5C2536 -53 2557 -90 2573 -135L2576 -143C2619 -273 2553 -411 2446 -411C2372 -411 2308 -342 2254 -243ZM2254 -215 2262 -229C2286 -271 2324 -305 2371 -305C2445 -305 2524 -234 2539 -127C2469 -139 2358 -170 2254 -215Z"/></svg> <svg class="t" viewBox="16 -938 624 1178" style="--w:0.624;--b:-0.240em"><path d="M209 229C306 123 377 4 377 -150C377 -299 310 -417 206 -417C121 -417 39 -336 39 -202C39 -99 88 -40 168 -40C229 -40 313 -70 360 -122C360 -118 361 -114 361 -109C361 4 221 121 16 137V152ZM185 -167C95 -167 54 -189 54 -226C54 -265 102 -289 153 -289C223 -289 302 -246 339 -184C307 -176 245 -167 185 -167ZM577 -668H560L559 -666V-668L488 -576L515 16H535L571 -137C579 -165 583 -195 583 -225V-445L618 -487ZM428 -701 433 -693 612 -745 640 -804 633 -812 597 -804 598 -805C582 -802 568 -800 555 -800C493 -800 472 -836 475 -851C478 -863 506 -875 530 -875C560 -875 578 -855 592 -834L604 -836L605 -840C624 -888 600 -938 554 -938C511 -938 481 -896 467 -864C448 -820 455 -784 486 -760C480 -755 475 -749 468 -743Z"/></svg> <svg class="t" viewBox="9 -760 2161 1012" style="--w:2.161;--b:-0.252em"><path d="M479 -389H464L415 -273C477 -189 521 -109 538 -51C488 -22 361 14 250 14C92 14 43 -59 43 -150C43 -195 55 -257 64 -298H51C33 -241 9 -161 9 -90C9 29 65 149 238 149C339 149 457 108 508 70L551 -49C564 -85 569 -124 566 -165C574 -162 582 -161 591 -161C651 -161 683 -224 720 -297L732 -325L806 -307V-418H778C721 -327 684 -279 627 -279C582 -279 540 -310 479 -389ZM338 -464C339 -464 339 -475 338 -476L261 -553L184 -475V-464L261 -387ZM873 0C905 0 921 -16 921 -48V-139C834 -139 808 -142 808 -221V-418H781L727 -336V-325L747 -161C760 -55 803 0 871 0ZM844 173C844 172 844 162 844 161L772 89L707 155L641 89L569 162V172L641 245L707 179L772 245ZM1080 -425H1065L1015 -306C1058 -249 1101 -192 1117 -158C1060 -147 985 -139 922 -139C890 -139 873 -122 873 -90V0C953 0 1034 -18 1090 -47L1125 -143C1138 -179 1144 -215 1142 -250L1162 -298L1084 -419C1082 -421 1081 -423 1080 -425ZM1069 175C1070 175 1070 164 1069 163L992 86L915 164V175L992 252ZM1347 -748H1332L1265 -659L1290 16H1307L1346 -137C1354 -166 1358 -195 1358 -225V-524L1386 -562ZM1491 -269C1542 -206 1601 -133 1620 -77C1576 47 1456 122 1287 138V153L1479 231C1569 131 1640 -21 1640 -146C1640 -158 1639 -170 1637 -182L1661 -238L1556 -387H1541ZM1900 0C1932 0 1949 -17 1949 -49V-139C1873 -139 1833 -146 1833 -206V-745H1817L1741 -636L1764 -209C1772 -65 1813 0 1900 0ZM1901 0C1973 0 2042 -18 2098 -47L2133 -143C2146 -179 2152 -215 2150 -250L2170 -298L2092 -419C2090 -421 2089 -423 2088 -425H2073L2022 -305C2066 -253 2111 -191 2125 -158C2070 -147 2006 -139 1950 -139C1918 -139 1901 -122 1901 -90ZM2077 175C2078 175 2078 164 2077 163L2000 86L1923 164V175L2000 252Z"/></svg></span></span> <span class="s">في زيوتنا، وكلٌّ منها مدعّم <span class="nw">بفيتامين&nbsp;<bdi>E</bdi></span>.</span></li>
+  </ul>
+</section>
+
+<section class="letter page" aria-labelledby="word-h">
+  <h2 id="word-h"><span class="vh">لا شيء بين السطور.</span><span class="w" aria-hidden="true"><svg class="t" viewBox="-9 -760 529 1000" style="--w:0.529;--b:-0.240em"><path d="M24 -654 10 -647 -7 -560C-16 -510 4 -478 53 -466L136 -444L161 -463C323 -377 445 -262 480 -155C415 -143 316 -139 201 -139H166L118 -11L123 0H146C299 0 411 -23 467 -46L489 -128C530 -306 326 -530 24 -654ZM481 -748H466L406 -661L426 -346C392 -268 303 -213 200 -125L216 -112C389 -248 484 -296 493 -526L520 -562Z"/></svg> <svg class="t" viewBox="19 -760 1619 1257" style="--w:1.619;--b:-0.497em"><path d="M19 57 26 68 368 -33 422 -142 414 -152 308 -131C302 -130 296 -129 291 -128C276 -126 262 -125 248 -125C142 -125 87 -181 87 -217C87 -258 166 -282 208 -282C261 -282 302 -244 328 -206L340 -208L344 -217C376 -303 341 -392 250 -392C143 -392 62 -270 62 -167C62 -115 82 -76 121 -49C109 -39 98 -28 86 -17ZM749 -148C749 -83 782 -44 851 -31L1020 5C936 55 787 114 674 114C537 114 481 35 481 -73C481 -122 492 -179 505 -225H488C466 -154 449 -68 449 8C449 169 526 252 669 252C804 252 935 178 1005 116L1035 -7C1051 -75 1026 -115 958 -130L765 -175C775 -240 898 -281 1001 -281C1038 -281 1073 -276 1097 -269L1103 -190C1111 -69 1124 -1 1220 0C1253 0 1269 -16 1269 -49V-139C1173 -139 1167 -194 1137 -324C1124 -373 1092 -412 1017 -412C884 -412 749 -290 749 -148ZM809 425C809 424 809 414 809 413L737 341L672 407L607 341L535 414V424L607 497L672 432L737 497ZM1578 -394H1563L1517 -277C1558 -228 1586 -190 1607 -136L1401 -182L1427 -282L1403 -288L1362 -145C1332 -140 1304 -139 1270 -139C1238 -139 1221 -122 1221 -90V0C1264 0 1293 -4 1328 -23L1345 -65L1581 -10L1619 -132C1650 -229 1647 -291 1578 -394ZM1493 -462C1493 -463 1493 -473 1493 -474L1421 -546L1356 -480L1291 -546L1219 -473V-463L1291 -390L1356 -455L1421 -390ZM1425 -605C1425 -605 1425 -615 1425 -616L1355 -685L1285 -615V-605L1355 -535Z"/></svg> <svg class="t" viewBox="9 -760 1153 1012" style="--w:1.153;--b:-0.252em"><path d="M479 -389H464L415 -273C477 -189 521 -109 538 -51C488 -22 361 14 250 14C92 14 43 -59 43 -150C43 -195 55 -257 64 -298H51C33 -241 9 -161 9 -90C9 29 65 149 238 149C339 149 457 108 508 70L551 -49C564 -85 569 -124 566 -165C574 -162 582 -161 591 -161C651 -161 683 -224 720 -297L732 -325L806 -307V-418H778C721 -327 684 -279 627 -279C582 -279 540 -310 479 -389ZM338 -464C339 -464 339 -475 338 -476L261 -553L184 -475V-464L261 -387ZM873 0C905 0 921 -16 921 -48V-139C834 -139 808 -142 808 -221V-418H781L727 -336V-325L747 -161C760 -55 803 0 871 0ZM844 173C844 172 844 162 844 161L772 89L707 155L641 89L569 162V172L641 245L707 179L772 245ZM1080 -425H1065L1015 -306C1058 -249 1101 -192 1117 -158C1060 -147 985 -139 922 -139C890 -139 873 -122 873 -90V0C953 0 1034 -18 1090 -47L1125 -143C1138 -179 1144 -215 1142 -250L1162 -298L1084 -419C1082 -421 1081 -423 1080 -425ZM1069 175C1070 175 1070 164 1069 163L992 86L915 164V175L992 252Z"/></svg> <svg class="t" viewBox="28 -760 2826 1025" style="--w:2.826;--b:-0.265em"><path d="M202 -71V-84L115 -171L28 -83V-72L115 17ZM406 -269C457 -206 516 -133 535 -77C491 47 371 122 202 138V153L394 231C484 131 555 -21 555 -146C555 -158 554 -170 552 -182L576 -238L471 -387H456ZM1013 0C1045 0 1062 -17 1062 -49V-139H977C973 -311 890 -386 806 -386C722 -386 639 -303 639 -159C639 -60 688 0 769 0H947C887 96 753 163 616 173V188L809 265C877 187 936 106 962 0ZM654 -197C654 -237 702 -258 762 -258C833 -258 917 -220 947 -139H769C698 -139 654 -162 654 -197ZM1191 -371C1202 -408 1207 -447 1207 -486V-522L1237 -562L1198 -748H1183L1182 -746V-748L1121 -660L1138 -215C1120 -191 1102 -165 1084 -139H1054C1028 -139 1015 -126 1015 -100V0H1156C1271 0 1397 -15 1500 -43C1547 -17 1598 0 1661 0C1693 0 1710 -17 1710 -49V-139C1663 -139 1624 -142 1591 -149L1605 -175C1657 -269 1584 -411 1433 -411C1330 -411 1243 -344 1161 -243L1155 -246ZM1371 -293C1484 -293 1558 -227 1593 -180C1501 -155 1362 -139 1212 -139H1103C1180 -239 1269 -293 1371 -293ZM2397 0C2429 0 2445 -16 2445 -48V-139C2371 -139 2296 -147 2295 -232L2293 -311H2272L2255 -206C2254 -199 2253 -191 2252 -185L2246 -147L2105 -174L2131 -273L2106 -278L2072 -158C2045 -142 2011 -135 1982 -135C1943 -135 1887 -148 1846 -170L1889 -247L1868 -260L1801 -152C1771 -142 1754 -139 1712 -139C1679 -139 1663 -123 1663 -90V0C1700 0 1733 -5 1765 -25L1787 -65C1822 -26 1870 0 1931 0C1986 0 2028 -21 2048 -55L2221 -18L2250 -117C2260 -28 2323 0 2397 0ZM2447 -139C2419 -139 2399 -119 2399 -91V0C2446 0 2491 -21 2514 -35C2556 -133 2589 -308 2589 -426V-525L2617 -562L2578 -748H2563L2497 -659L2520 -144C2491 -141 2466 -139 2447 -139ZM2815 -748H2800L2733 -659L2758 16H2775L2814 -137C2822 -166 2826 -195 2826 -225V-524L2854 -562Z"/></svg></span></h2>
+  <p>قامت بارا فارما على قناعة بسيطة: العناية بالجمال يجب أن تكون صادقة.</p>
+  <p>كل تركيبة نصنعها تبدأ بمكوّنات طبيعية، ووعود واضحة، والروتين الحقيقي للنساء والرجال الذين يستخدمونها. ومع إيلوريا، علامتنا الأولى، نحمل هذه القناعة إلى الصيدليات والمتاجر في أرجاء المملكة: عناية بالشعر والعينين والبشرة والجسم تفي بما تقول، وبكل جمال. نحن شركة سعودية فتيّة بطموحات بعيدة المدى، ننمو بشراكات قائمة على الثقة. شكراً <span class="nw">لأنكم تنمون معنا.</span></p>
+  <p class="sign"><span class="vh">د. خالد الشمري</span><span class="w" aria-hidden="true"><svg class="t" viewBox="28 -760 661 1000" style="--w:0.661;--b:-0.240em"><path d="M202 -71V-84L115 -171L28 -83V-72L115 17ZM505 -497H490L455 -370C576 -302 655 -209 669 -156C601 -144 494 -138 446 -138C328 -138 332 -176 322 -225H307C304 -187 301 -138 301 -114C301 -36 334 1 417 1C474 1 568 -17 636 -44L665 -109C709 -206 688 -289 629 -369L647 -402L507 -495C506 -496 506 -496 505 -497Z"/></svg> <svg class="t" viewBox="25 -760 1562 1000" style="--w:1.562;--b:-0.240em"><path d="M48 -223H33C29 -182 25 -133 25 -108C25 -19 65 4 126 4C194 4 269 -24 311 -48L343 -149L349 -134C388 -34 417 0 473 0C505 0 522 -17 522 -49V-139C458 -139 432 -151 411 -212L315 -497H300L246 -395L338 -160C288 -149 223 -135 160 -135C78 -135 55 -160 48 -223ZM523 -139C495 -139 475 -119 475 -91V0C522 0 567 -21 590 -35C632 -133 665 -308 665 -426V-525L693 -562L654 -748H639L573 -659L596 -144C567 -141 542 -139 523 -139ZM960 0C992 0 1009 -17 1009 -49V-139C933 -139 893 -146 893 -206V-745H877L801 -636L824 -209C832 -65 873 0 960 0ZM1107 -294C1206 -294 1286 -219 1395 -181C1310 -151 1205 -139 1045 -139H1010C978 -139 961 -122 961 -90V0C1066 0 1145 -25 1231 -93C1271 -125 1324 -159 1440 -159H1552L1587 -252L1583 -263H1530C1358 -263 1271 -420 1150 -420C1110 -420 1075 -403 1041 -374L1009 -289L1015 -281C1049 -288 1081 -294 1107 -294ZM1215 -592C1216 -592 1216 -603 1215 -604L1138 -681L1061 -603V-592L1138 -515Z"/></svg> <svg class="t" viewBox="9 -760 2745 1166" style="--w:2.745;--b:-0.406em"><path d="M651 -361C661 -387 672 -418 672 -449C672 -509 629 -536 578 -536C461 -536 325 -390 314 -252C309 -186 336 -146 399 -132L618 -83C532 -27 383 22 253 22C128 22 43 -30 43 -152C43 -196 56 -255 69 -304H53C26 -226 9 -149 9 -80C9 99 124 161 250 161C386 161 540 87 608 21L634 -91C647 -141 635 -194 540 -216L328 -265L332 -273C355 -325 451 -418 543 -418C580 -418 617 -403 640 -361ZM383 334C383 333 383 323 383 322L311 250L246 316L181 250L109 323V333L181 406L246 341L311 406ZM789 -200 887 -46C850 44 761 148 576 163V175L768 255C838 170 890 66 904 -42C932 -11 955 0 985 0C1017 0 1034 -17 1034 -49V-139C960 -139 939 -142 908 -199L851 -307H836ZM1147 -194C1138 -178 1133 -163 1131 -148C1108 -141 1085 -139 1035 -139C1003 -139 987 -123 987 -91V0C1026 0 1061 -6 1079 -14L1131 -124C1135 -94 1156 -69 1192 -52C1258 -22 1326 0 1414 14L1457 -97C1482 -44 1512 0 1563 0C1583 -5 1605 -14 1611 -32V-139C1463 -139 1493 -392 1346 -392C1265 -392 1203 -299 1164 -226ZM1166 -199C1207 -256 1249 -285 1296 -285C1382 -285 1414 -190 1451 -109C1337 -133 1246 -165 1166 -199ZM2297 0C2329 0 2345 -16 2345 -48V-139C2271 -139 2196 -147 2195 -232L2193 -311H2172L2155 -206C2154 -199 2153 -191 2152 -185L2146 -147L2005 -174L2031 -273L2006 -278L1972 -158C1945 -142 1911 -135 1882 -135C1843 -135 1787 -148 1746 -170L1789 -247L1768 -260L1701 -152C1671 -142 1654 -139 1612 -139C1579 -139 1563 -123 1563 -90V0C1600 0 1633 -5 1665 -25L1687 -65C1722 -26 1770 0 1831 0C1886 0 1928 -21 1948 -55L2121 -18L2150 -117C2160 -28 2223 0 2297 0ZM2098 -463C2098 -464 2098 -474 2098 -475L2026 -547L1961 -481L1896 -547L1824 -474V-464L1896 -391L1961 -456L2026 -391ZM2030 -605C2030 -605 2030 -615 2030 -616L1960 -685L1890 -615V-605L1960 -535ZM2347 -139C2319 -139 2299 -119 2299 -91V0C2346 0 2391 -21 2414 -35C2456 -133 2489 -308 2489 -426V-525L2517 -562L2478 -748H2463L2397 -659L2420 -144C2391 -141 2366 -139 2347 -139ZM2715 -748H2700L2633 -659L2658 16H2675L2714 -137C2722 -166 2726 -195 2726 -225V-524L2754 -562Z"/></svg></span><span>الرئيس التنفيذي</span></p>
+</section>
+
+  </main>
+  <footer class="end" data-pool="open" data-dark><canvas aria-hidden="true"></canvas><div class="floor">
+    <a class="floor-name" href="#" aria-label="Para Pharma, إلى أعلى الصفحة"><img src="/assets/para-pharma.svg" width="600" height="127" alt="" loading="lazy"></a>
+    <div class="floor-talk">
+      <div class="floor-door"><h2><span class="vh">بابنا مفتوح.</span><svg class="t" aria-hidden="true" viewBox="28 -800 4252 1131" style="--w:4.252;--b:-0.331em"><path d="M202 -71V-84L115 -171L28 -83V-72L115 17ZM314 -332 321 -325C363 -336 392 -345 446 -345C500 -345 556 -336 610 -326C438 -257 300 -151 300 30C300 230 468 331 660 331L908 215V200H676C428 200 318 129 318 22C318 -145 589 -287 842 -299H861L883 -386L879 -396H818C649 -396 548 -471 453 -471C407 -471 368 -453 334 -421ZM1325 0C1357 0 1374 -17 1374 -49V-139H1289C1285 -311 1202 -386 1118 -386C1034 -386 951 -303 951 -159C951 -60 1000 0 1081 0H1259C1199 96 1065 163 928 173V188L1121 265C1189 187 1248 106 1274 0ZM966 -197C966 -237 1014 -258 1074 -258C1145 -258 1229 -220 1259 -139H1081C1010 -139 966 -162 966 -197ZM1376 -139C1343 -139 1327 -123 1327 -91V0C1387 0 1449 -14 1492 -41L1518 -134C1521 -32 1585 0 1662 0C1694 0 1711 -17 1711 -49V-139C1632 -139 1564 -158 1562 -243L1560 -311H1542L1525 -216C1521 -194 1519 -174 1518 -156C1485 -149 1423 -139 1376 -139ZM1645 -470C1645 -471 1645 -481 1645 -482L1573 -554L1508 -488L1443 -554L1371 -481V-471L1443 -398L1508 -463L1573 -398ZM2140 0C2172 0 2189 -17 2189 -49V-139C2130 -139 2078 -141 2034 -144C2081 -184 2111 -234 2111 -302C2111 -396 2054 -455 1970 -455C1855 -455 1756 -343 1756 -232C1756 -197 1766 -166 1783 -140C1760 -139 1737 -139 1712 -139C1679 -139 1663 -123 1663 -90V0C1701 0 1726 -3 1759 -12L1874 -61C1951 -19 2054 0 2140 0ZM2015 -626C2016 -626 2016 -637 2015 -638L1938 -715L1861 -637V-626L1938 -549ZM1771 -259C1800 -302 1860 -333 1924 -333C2011 -333 2075 -275 2065 -194L1943 -156C1853 -174 1802 -206 1771 -259ZM2269 -144C2250 -140 2228 -139 2190 -139C2158 -139 2142 -123 2142 -91V0C2181 0 2216 -6 2234 -14L2278 -107L2342 -75C2412 -40 2480 -19 2576 -5C2604 -53 2625 -90 2641 -135L2644 -143C2687 -273 2621 -411 2514 -411C2440 -411 2376 -342 2322 -243ZM2322 -215 2330 -229C2354 -271 2392 -305 2439 -305C2513 -305 2592 -234 2607 -127C2537 -139 2426 -170 2322 -215ZM3160 0C3192 0 3209 -17 3209 -49V-139C3133 -139 3093 -146 3093 -206V-745H3077L3001 -636L3024 -209C3032 -65 3073 0 3160 0ZM3210 -139C3177 -139 3161 -123 3161 -91V0C3221 0 3283 -14 3326 -41L3352 -134C3355 -32 3419 0 3496 0C3528 0 3545 -17 3545 -49V-139C3466 -139 3398 -158 3396 -243L3394 -311H3376L3359 -216C3355 -194 3353 -174 3352 -156C3319 -149 3257 -139 3210 -139ZM3419 -482C3420 -482 3420 -493 3419 -494L3342 -571L3265 -493V-482L3342 -405ZM3497 0C3569 0 3638 -18 3694 -47L3729 -143C3742 -179 3748 -215 3746 -250L3766 -298L3688 -419C3686 -421 3685 -423 3684 -425H3669L3618 -305C3662 -253 3707 -191 3721 -158C3666 -147 3602 -139 3546 -139C3514 -139 3497 -122 3497 -90ZM3673 175C3674 175 3674 164 3673 163L3596 86L3519 164V175L3596 252ZM4010 0C4042 0 4059 -17 4059 -49V-139C3983 -139 3943 -146 3943 -206V-745H3927L3851 -636L3874 -209C3882 -65 3923 0 4010 0ZM4011 0C4083 0 4152 -18 4208 -47L4243 -143C4256 -179 4262 -215 4260 -250L4280 -298L4202 -419C4200 -421 4199 -423 4198 -425H4183L4132 -305C4176 -253 4221 -191 4235 -158C4180 -147 4116 -139 4060 -139C4028 -139 4011 -122 4011 -90ZM4187 175C4188 175 4188 164 4187 163L4110 86L4033 164V175L4110 252Z"/></svg></h2><p>الصيدليات والسلاسل والموزّعون والمتاجر: يسعدنا أن نسمع منكم.</p></div>
+      <ul class="floor-who">
+        <li><a href="mailto:dr.khalid@parapharma.sa"><b>د. خالد الشمري</b> <span>الرئيس التنفيذي</span></a></li>
+        <li><a href="mailto:hany@parapharma.sa"><b>د. هاني م. فؤاد</b> <span>الرئيس التنفيذي للعمليات</span></a></li>
       </ul>
-    </nav>
-    <div class="langs" role="group" aria-label="اللغة، Language"><a href="/en/about/" lang="en" hreflang="en" aria-label="English"><b>English</b><i>EN</i></a><span lang="ar" aria-current="true">العربية</span></div>
-    <a class="el" href="https://eloriacare.com/ar" target="_blank" rel="noopener" aria-label="متجر إيلوريا"><img src="/img/eloria-wine.webp" width="720" height="170" alt=""></a>
-    <button class="menu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="site-nav"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 9h22"/><path d="M2 17h22"/></svg></button>
-  </div>
-</header>
-
-<main id="main">
-  <section class="hero" aria-label="من نحن">
-    <picture>
-      <source media="(max-width:1400px)" srcset="/img/about/who-we-are-1376.webp 1376w, /img/about/who-we-are.webp 2752w" sizes="100vw">
-      <img src="/img/about/who-we-are.webp" width="2752" height="1536" alt="امرأة سعودية تضحك قرب نافذة مشربية، وشالها الخمري يتطاير" fetchpriority="high">
-    </picture>
-    <div class="wrap">
-      <h1><span class="vh">تعرّف على بارا فارما</span><svg class="t" aria-hidden="true" viewBox="57 -834 6632 1094" style="--w:6.632;--b:-0.260em"><path d="M216 0C248 0 265 -17 265 -49V-139C189 -139 149 -146 149 -206V-745H133L57 -636L80 -209C88 -65 129 0 216 0ZM345 -144C326 -140 304 -139 266 -139C234 -139 218 -123 218 -91V0C257 0 292 -6 310 -14L354 -107L418 -75C488 -40 556 -19 652 -5C680 -53 701 -90 717 -135L720 -143C763 -273 697 -411 590 -411C516 -411 452 -342 398 -243ZM398 -215 406 -229C430 -271 468 -305 515 -305C589 -305 668 -234 683 -127C613 -139 502 -170 398 -215ZM831 -269C882 -206 941 -133 960 -77C916 47 796 122 627 138V153L819 231C909 131 980 -21 980 -146C980 -158 979 -170 977 -182L1001 -238L896 -387H881ZM1240 0C1272 0 1289 -17 1289 -49V-139C1213 -139 1173 -146 1173 -206V-745H1157L1081 -636L1104 -209C1112 -65 1153 0 1240 0ZM1290 -139C1258 -139 1241 -122 1241 -90V0H1283C1407 0 1524 -19 1612 -61L1631 -134C1701 -422 1581 -568 1468 -568C1385 -568 1304 -488 1304 -345C1304 -273 1344 -202 1436 -202C1511 -202 1581 -249 1615 -284C1626 -246 1629 -204 1625 -161C1566 -149 1462 -139 1351 -139ZM1539 -739C1540 -739 1540 -750 1539 -751L1462 -828L1385 -750V-739L1462 -662ZM1446 -315C1364 -315 1319 -342 1319 -373C1319 -406 1366 -440 1432 -440C1507 -440 1564 -397 1596 -334C1556 -324 1494 -315 1446 -315ZM2096 -748H2081L2014 -659L2039 16H2056L2095 -137C2103 -166 2107 -195 2107 -225V-524L2135 -562ZM2240 -269C2291 -206 2350 -133 2369 -77C2325 47 2205 122 2036 138V153L2228 231C2318 131 2389 -21 2389 -146C2389 -158 2388 -170 2386 -182L2410 -238L2305 -387H2290ZM2649 0C2681 0 2698 -17 2698 -49V-139C2622 -139 2582 -146 2582 -206V-745H2566L2490 -636L2513 -209C2521 -65 2562 0 2649 0ZM2650 0C2722 0 2791 -18 2847 -47L2882 -143C2895 -179 2901 -215 2899 -250L2919 -298L2841 -419C2839 -421 2838 -423 2837 -425H2822L2771 -305C2815 -253 2860 -191 2874 -158C2819 -147 2755 -139 2699 -139C2667 -139 2650 -122 2650 -90ZM2826 175C2827 175 2827 164 2826 163L2749 86L2672 164V175L2749 252ZM3540 -121 3546 -108 3837 -44C3744 10 3600 79 3460 79C3353 79 3239 40 3239 -111C3239 -162 3255 -229 3272 -285H3258C3228 -205 3206 -120 3206 -38C3206 122 3291 216 3449 216C3567 216 3711 164 3825 45L3850 -41C3879 -139 3811 -172 3646 -203L3569 -220ZM3569 -220 3594 -144C3625 -140 3654 -139 3680 -139C3759 -139 3819 -153 3871 -169L3929 -251L3932 -209C3940 -65 3981 0 4068 0C4100 0 4117 -17 4117 -49V-139C4041 -139 4001 -146 4001 -206V-745H3985L3909 -636V-633L3908 -635L3927 -266C3865 -236 3760 -219 3569 -220ZM4118 -139C4089 -139 4069 -133 4069 -100V0C4223 0 4414 -26 4540 -69L4594 -172L4587 -184L4549 -176C4478 -163 4420 -157 4372 -157C4193 -157 4155 -232 4155 -261C4155 -296 4211 -341 4313 -341C4393 -341 4456 -313 4492 -282L4503 -288C4492 -339 4459 -469 4332 -469C4209 -469 4141 -347 4141 -248C4141 -203 4155 -167 4177 -139C4158 -139 4138 -139 4118 -139ZM4943 -290C4943 -312 4947 -342 4951 -374H4936C4917 -304 4907 -244 4907 -194C4907 -32 5018 16 5165 16C5306 16 5495 -28 5568 -48L5590 -134C5659 -422 5540 -573 5426 -573C5344 -573 5263 -493 5263 -350C5263 -278 5303 -207 5395 -207C5469 -207 5539 -253 5573 -288C5584 -251 5588 -209 5584 -166C5582 -165 5580 -165 5578 -164C5503 -151 5351 -123 5208 -123C5049 -123 4943 -158 4943 -290ZM5498 -745C5499 -745 5499 -756 5498 -757L5421 -834L5344 -756V-745L5421 -668ZM5405 -320C5323 -320 5278 -347 5278 -378C5278 -411 5325 -445 5391 -445C5465 -445 5521 -402 5554 -338C5514 -329 5452 -320 5405 -320ZM5868 -568 5847 -525C5864 -503 5879 -477 5884 -458C5873 -457 5852 -458 5845 -458C5806 -460 5799 -485 5802 -530H5793C5783 -495 5763 -453 5719 -453C5689 -453 5673 -471 5681 -520H5673L5663 -485C5648 -433 5664 -394 5705 -394C5744 -394 5769 -431 5777 -465C5775 -439 5794 -405 5828 -405C5865 -405 5899 -444 5899 -492C5899 -519 5889 -549 5876 -568ZM5728 -200 5826 -46C5789 44 5700 148 5515 163V175L5707 255C5777 170 5829 66 5843 -42C5871 -11 5894 0 5924 0C5956 0 5973 -17 5973 -49V-139C5899 -139 5878 -142 5847 -199L5790 -307H5775ZM5989 -304C6022 -244 6056 -191 6096 -145C6064 -141 6026 -139 5973 -139L5925 -105V0C5970 0 6009 -7 6050 -20L6159 -85C6226 -32 6307 0 6415 0C6452 0 6463 -13 6463 -37V-139H6376C6337 -139 6304 -140 6275 -142C6352 -185 6384 -242 6384 -302C6384 -402 6301 -447 6201 -447C6143 -447 6081 -432 6037 -415L5989 -314ZM6071 -284 6053 -312C6098 -318 6157 -324 6207 -324C6288 -324 6364 -306 6364 -268C6364 -229 6249 -186 6183 -163C6139 -183 6106 -219 6071 -284ZM6602 -425H6587L6536 -305C6580 -253 6625 -191 6639 -158C6584 -147 6520 -139 6464 -139C6432 -139 6415 -122 6415 -90V0C6487 0 6556 -18 6612 -47L6647 -143C6660 -179 6666 -215 6664 -250L6684 -298L6606 -419C6604 -421 6603 -423 6602 -425ZM6689 -578C6689 -579 6689 -589 6689 -590L6617 -662L6552 -596L6486 -662L6414 -589V-579L6486 -506L6552 -572L6617 -506Z"/></svg></h1>
-      <a class="btn light" href="#story"><span>اقرأ قصتنا</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
-    </div>
-  </section>
-
-  <div class="wrap crumb"><a href="/">الرئيسية</a> / <b>من نحن</b></div>
-
-  <section class="panel" id="story">
-    <div class="wrap">
-      <div class="head">
-        <h2>بارا فارما شركة سعودية لمستحضرات التجميل.</h2>
-        <p>نأخذ طقوس العناية التي تثق بها النساء والرجال، ونجعلها بسيطة وصادقة وفي المتناول.</p>
-        <p class="lead">شركة سعودية فتيّة تركّز على علامة واحدة: إيلوريا.</p>
-      </div>
-      <div class="media"><img src="/img/about/about-story.webp" width="1960" height="1094" loading="lazy" alt="أختان سعوديتان تضحكان في مجلس البيت، الصغرى تمشّط شعر الكبرى"></div>
-      <div class="copy">
-        <p><b>رؤيتنا</b> أن نكون الاسم الأكثر ثقةً في العناية اليومية بالجمال في المملكة، وأول ما تمتد إليه أيدي النساء والرجال في البيت وعلى رفّ كل صيدلية في أرجاء المملكة.</p>
-        <p><b>رسالتنا</b> أن نصنع عناية طبيعية وصادقة بالجمال يعتمد عليها النساء والرجال كل يوم، ونجعلها في متناولهم عبر الصيدليات والمتاجر التي يثقون بها.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="values wrap" aria-labelledby="values-h">
-    <h2 id="values-h">أربع قيم تحملنا.</h2>
-    <p class="sub">إن غابت واحدة، لم يبقَ شيء قائماً.</p>
-    <ul class="cards">
-      <li class="card"><img src="/img/about/value-care.webp" width="1200" height="1607" loading="lazy" alt="أم تدلّك شعر ابنتها بقطرات من الزيت"><div class="txt"><h3>العناية</h3><p>صُنعت للروتين اليومي الحقيقي: الشعر والعينان والبشرة والجسم.</p></div></li>
-      <li class="card"><img src="/img/about/value-nature.webp" width="1200" height="1607" loading="lazy" alt="زهر اللوز وأغصان الروزماري وحبات اللوز والأرجان"><div class="txt"><h3>الطبيعة</h3><p>الروزماري والأرجان واللوز الحلو، وكلٌّ منها مدعّم بفيتامين E.</p></div></li>
-      <li class="card"><img src="/img/about/value-honesty.webp" width="1200" height="1607" loading="lazy" alt="امرأة سعودية تضحك وتنظر مباشرة إلى الكاميرا"><div class="txt"><h3>الصدق</h3><p>كل وعدٍ مطبوع على العبوة، بالعربية والإنجليزية.</p></div></li>
-      <li class="card"><img src="/img/about/value-quality.webp" width="1200" height="1607" loading="lazy" alt="زيت أرجان ذهبي يُسكب ببطء في وعاء نحاسي"><div class="txt"><h3>الجودة</h3><p>زيوتنا خالية من الزيوت المعدنية والبارابين، ونمنحها الوقت الذي تحتاجه التركيبة الجيدة.</p></div></li>
-    </ul>
-  </section>
-
-  <section class="figures" aria-label="بارا فارما في لمحة">
-    <div class="wrap">
-      <ul>
-        <li><span class="n">1</span><span class="l">شركة سعودية</span><span class="s">بارا فارما، ومقرّها الرياض.</span></li>
-        <li><span class="n">9</span><span class="l">منتجات أساسية</span><span class="s">للشعر والعينين والبشرة والجسم.</span></li>
-        <li><span class="n">3</span><span class="l">زيوت طبيعية</span><span class="s">الروزماري والأرجان واللوز الحلو.</span></li>
-        <li><span class="n">2</span><span class="l">لغتان</span><span class="s">العربية والإنجليزية على كل عبوة.</span></li>
-        <li><span class="n">0</span><span class="l">زيوت معدنية أو بارابين</span><span class="s">في زيوتنا، وكلٌّ منها مدعّم <span class="nw">بفيتامين&nbsp;<bdi>E</bdi></span>.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="word wrap" aria-labelledby="word-h">
-    <div class="leader solo">
-      <div>
-        <h2 id="word-h">لا شيء بين السطور.</h2>
-        <p class="belief">قامت بارا فارما على قناعة بسيطة: العناية بالجمال يجب أن تكون صادقة.</p>
-        <p class="letter">كل تركيبة نصنعها تبدأ بمكوّنات طبيعية، ووعود واضحة، والروتين الحقيقي للنساء والرجال الذين يستخدمونها. ومع إيلوريا، علامتنا الأولى، نحمل هذه القناعة إلى الصيدليات والمتاجر في أرجاء المملكة: عناية بالشعر والعينين والبشرة والجسم تفي بما تقول، وبكل جمال. نحن شركة سعودية فتيّة بطموحات بعيدة المدى، ننمو بشراكات قائمة على الثقة. شكراً <span class="nw">لأنكم تنمون معنا.</span></p>
-        <p class="sign">د. خالد الشمري<span>الرئيس التنفيذي</span></p>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <div class="door">
-      <h2>بابنا مفتوح.</h2>
-      <p>الصيدليات والسلاسل والموزّعون والمتاجر: يسعدنا أن نسمع منكم.</p>
-    </div>
-    <div>
-      <h3>تواصل معنا</h3>
-      <ul>
-        <li><a href="mailto:dr.khalid@parapharma.sa">د. خالد الشمري، الرئيس التنفيذي</a></li>
-        <li><a href="mailto:hany@parapharma.sa">د. هاني م. فؤاد، الرئيس التنفيذي للعمليات</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>العنوان</h3>
       <address>طريق الأمير سلطان بن عبدالعزيز<br>حي السليمانية، الرياض 12232<br>المملكة العربية السعودية</address>
     </div>
-  </div>
-
-  <div class="wrap legal">
-    <span class="pages"><a href="/about/">من نحن</a><a href="/products/">منتجاتنا</a><a href="/contact/">تواصل معنا</a></span>
-    <span>السجل التجاري <span class="ltr">7054747923</span></span><span>الرقم الضريبي <span class="ltr">314891384500003</span></span>
-  </div>
-</footer>
+    <div class="floor-legal"><span class="floor-pages"><a href="/about/">من نحن</a><a href="/products/">منتجاتنا</a><a href="/contact/">تواصل معنا</a></span><span>السجل التجاري <bdi>7054747923</bdi></span><span>الرقم الضريبي <bdi>314891384500003</bdi></span></div>
+  </div></footer>
+</div>
 
 <script>
 (() => {
-  const head = document.querySelector('header'), b = head.querySelector('.menu');
-  const set = (on) => { head.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
-  b.addEventListener('click', () => set(!head.classList.contains('open')));
-  document.addEventListener('click', (e) => { if (!head.contains(e.target)) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); b.focus(); } });
-  const moved = () => head.classList.toggle('moved', scrollY > 8); addEventListener('scroll', moved, {passive: true}); moved();
+  const ui = document.getElementById('site'), menu = ui.querySelector('#pp-menu-toggle'), nav = ui.querySelector('#pp-navigation'), head = ui.querySelector('.pp-header'), dark = [...ui.querySelectorAll('[data-dark]')];
+  // At the top the header belongs to the picture and leaves with it. Further down it waits outside and comes back on the way up, in the colours of what is under it.
+  let was = scrollY, turnAt = scrollY, down = true, asked = 0;
+  const place = () => {
+    asked = 0; const y = Math.max(0, scrollY), h = innerHeight;
+    if (y !== was) { const dir = y > was; if (dir !== down) { down = dir; turnAt = was; } was = y; }
+    const is = ui.dataset.head || 'top', now = y <= 1 || is === 'top' && y < h * .6 ? 'top' : down || is !== 'shown' && turnAt - y < 36 ? 'away' : 'shown';
+    if (ui.dataset.head !== now) ui.dataset.head = now;
+    const line = now === 'top' ? head.offsetTop + head.offsetHeight / 2 - y : h * .06, tone = dark.some(e => { const r = e.getBoundingClientRect(); return r.top <= line && r.bottom > line; }) ? 'dark' : 'light';
+    if (ui.dataset.tone !== tone) ui.dataset.tone = tone;
+  };
+  const ask = () => { asked = asked || requestAnimationFrame(place); };
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); place();
+  const show = open => { if (open) ui.dataset.menu = 'open'; else delete ui.dataset.menu; menu.setAttribute('aria-expanded', String(open)); };
+  menu.addEventListener('click', () => show(ui.dataset.menu !== 'open'));
+  const outside = e => { if (ui.dataset.menu === 'open' && !menu.contains(e.target) && !nav.contains(e.target)) show(false); };
+  document.addEventListener('pointerdown', outside); document.addEventListener('focusin', outside);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.dataset.menu === 'open') { show(false); menu.focus({preventScroll: true}); } });
+  addEventListener('pageshow', () => show(false));
+  // The other language opens at the same place: the same part of the page stands in the middle of the window, and the header stays.
+  const parts = () => [...ui.querySelectorAll('main > *, .end')], mid = () => innerHeight / 2;
+  ui.querySelectorAll('.pp-lang').forEach(a => a.addEventListener('click', () => {
+    const l = parts(); let i = l.length; while (--i > 0 && l[i].getBoundingClientRect().top > mid());
+    const r = l[i].getBoundingClientRect(); try { sessionStorage.ppPlace = JSON.stringify([a.pathname, i, (mid() - r.top) / r.height, scrollY > innerHeight * .1]); } catch {}
+  }));
+  const back = () => { try {
+    const p = JSON.parse(sessionStorage.ppPlace || 'null'), e = p && parts()[p[1]]; delete sessionStorage.ppPlace; if (!e || p[0] !== location.pathname || !p[3]) return;
+    const r = e.getBoundingClientRect(); scrollTo({top: scrollY + r.top + p[2] * r.height - mid(), behavior: 'instant'}); was = turnAt = scrollY; down = false; ui.dataset.head = 'shown'; place();
+  } catch {} };
+  if (document.prerendering) document.addEventListener('prerenderingchange', back, {once: true}); else back();
+  // The pool at the end of the page is made when the visitor comes near it.
+  const end = ui.querySelector('.end');
+  if (end && !(navigator.connection || {}).saveData) new IntersectionObserver((e, o) => { if (!e.some(x => x.isIntersecting)) return; o.disconnect(); const s = document.createElement('script'); s.src = '/pool.js?v=641afc1d'; document.body.append(s); }, {rootMargin: '110% 0px'}).observe(end);
 })();
 </script>
 </body>
