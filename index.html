@@ -116,7 +116,8 @@
 .floor-who{list-style:none;margin:0;padding:0;display:grid;gap:.9em}
 .floor-who a{display:block}
 .floor-who b,.floor-who span{display:block}
-.floor-who b{font-weight:500;font-size:1.12em;text-decoration:underline;text-decoration-color:#ebc46e80;text-decoration-thickness:1.5px;text-underline-offset:.4em}
+/* Safari leaves out the line under a text whose shadow has two layers: here the shadow is one layer */
+.floor-who b{text-shadow:0 0 8px #24040fe6;font-weight:500;font-size:1.12em;text-decoration:underline;text-decoration-color:#ebc46e80;text-decoration-thickness:1.5px;text-underline-offset:.4em}
 .floor address{font-style:normal}
 .floor a{text-decoration:none;color:inherit}
 .floor-name{display:block;position:relative;margin-top:calc(var(--lamp,80) * 1px);width:100%;aspect-ratio:575.3/102.5}
@@ -324,7 +325,8 @@ html[data-turn]::view-transition-old(root),html[data-turn]::view-transition-new(
 .water-head p,.good-say{text-shadow:0 0 12px #24040fc7,0 0 4px #24040f8c}
 .good-go{display:inline-flex;align-items:center;min-height:46px;margin-top:.2em;color:#fbe4ab;font-weight:500}
 .good-go:after{content:"";position:absolute}
-.good-go{text-decoration:underline;text-decoration-color:#ebc46e80;text-decoration-thickness:1.5px;text-underline-offset:.42em;transition:text-decoration-color .3s,color .3s}
+/* Safari leaves out the line under a text whose shadow has two layers: here the shadow is one layer */
+.good-go{text-shadow:0 0 8px #24040fe6;text-decoration:underline;text-decoration-color:#ebc46e80;text-decoration-thickness:1.5px;text-underline-offset:.42em;transition:text-decoration-color .3s,color .3s}
 @media(hover:hover){.good-go:hover{color:#ffe7ae;text-decoration-color:var(--gold)}.pp-follow:hover{color:var(--gold)}}
 @media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
  .pp-follow{display:none}
